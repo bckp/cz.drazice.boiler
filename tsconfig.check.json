@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "app.ts",
+    "src/**/*.ts",
+    "drivers/**/*.ts",
+    "test/**/*.ts",
+    "vitest.config.mts"
+  ]
+}

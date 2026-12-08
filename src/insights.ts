@@ -1,0 +1,45 @@
+import type Homey from "homey";
+import type { Metric, Translate } from "./presentation";
+
+const HEARTBEAT_MS = 60_000;
+
+export class History {
+  private readonly logs = new Map<string, Homey.InsightsLog>();
+  private readonly recorded = new Map<string, Metric>();
+
+  constructor(
+    private readonly homey: Homey.Homey,
+    private readonly key: string,
+    private readonly name: string,
+    private readonly t: Translate,
+  ) {}
+
+  async add(metric: Metric, stillValid: () => boolean): Promise<void> {
+    const prior = this.recorded.get(metric.key);
+    if (
+      prior &&
+      (metric.at <= prior.at ||
+        (metric.value === prior.value && metric.at - prior.at < HEARTBEAT_MS))
+    )
+      return;
+    let log = this.logs.get(metric.key);
+    if (!log) {
+      const id = this.id(metric.key);
+      log = await this.homey.insights.getLog(id).catch(() =>
+        this.homey.insights.createLog(id, {
+          title: `${this.name} · ${this.t(`metric.${metric.key}`)}`,
+          type: typeof metric.value === "boolean" ? "boolean" : "number",
+          units: metric.units,
+        }),
+      );
+      this.logs.set(metric.key, log);
+    }
+    if (!stillValid()) return;
+    await log.createEntry(metric.value);
+    this.recorded.set(metric.key, metric);
+  }
+
+  private id(metric: string): string {
+    return `drazice${this.key}${metric.toLowerCase()}`;
+  }
+}

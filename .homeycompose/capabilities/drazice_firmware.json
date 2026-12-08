@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Firmware version",
+    "cs": "Verze firmwaru"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/info.svg"
+}

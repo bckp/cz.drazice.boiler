@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Last complete update (UTC)",
+    "cs": "Poslední úplná aktualizace (UTC)"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg"
+}

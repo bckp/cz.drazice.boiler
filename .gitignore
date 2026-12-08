@@ -1,0 +1,8 @@
+/node_modules/
+/.homeybuild/
+/coverage/
+/env.json
+.env
+.env.*
+!.env.example
+.DS_Store

@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Telemetry freshness",
+    "cs": "Aktuálnost telemetrie"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg"
+}

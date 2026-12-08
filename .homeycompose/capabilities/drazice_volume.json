@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Configured tank volume",
+    "cs": "Nastavený objem nádrže"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/water.svg",
+  "units": {
+    "en": "L",
+    "cs": "L"
+  },
+  "decimals": 0
+}

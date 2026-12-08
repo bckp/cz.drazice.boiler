@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Reported model",
+    "cs": "Hlášený model"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/info.svg"
+}

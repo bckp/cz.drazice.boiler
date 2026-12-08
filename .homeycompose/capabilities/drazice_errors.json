@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Reported faults",
+    "cs": "Hlášené závady"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/warning.svg"
+}

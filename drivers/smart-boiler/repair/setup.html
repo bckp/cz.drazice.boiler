@@ -1,0 +1,45 @@
+<style>
+  #boiler-setup [hidden] {
+    display: none !important;
+  }
+</style>
+<div class="homey-form" id="boiler-setup" data-repair="true">
+  <p id="intro"></p>
+  <div class="homey-form-group" id="discovery">
+    <button
+      class="homey-button-secondary-full"
+      id="scan"
+      data-i18n="pair.scan"
+    ></button>
+    <select
+      class="homey-form-select"
+      id="devices"
+      aria-labelledby="scan"
+      hidden
+    ></select>
+  </div>
+  <button
+    class="homey-button-primary-full"
+    id="connect"
+    data-i18n="pair.connect"
+  ></button>
+  <form class="homey-form-group" id="challenge" hidden>
+    <label class="homey-form-label" for="pin" data-i18n="pair.pin"></label>
+    <input
+      class="homey-form-input"
+      id="pin"
+      type="password"
+      inputmode="numeric"
+      autocomplete="off"
+      maxlength="10"
+      required
+    />
+    <button
+      class="homey-button-primary-full"
+      type="submit"
+      data-i18n="pair.submit"
+    ></button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script src="setup.js"></script>

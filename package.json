@@ -1,0 +1,50 @@
+{
+  "name": "drazice-smart-homey",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "Radovan Kepák",
+    "email": "homey@kepakovi.cz"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.check.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "build": "tsc",
+    "validate": "homey app validate --level publish",
+    "validate:verified": "homey app validate --level verified",
+    "audit": "npm audit --audit-level=high && npm audit --omit=dev --audit-level=low",
+    "package": "homey app build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@1.8.4",
+    "@types/node": "22.20.7",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "homey": "4.6.4",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "homey": {
+      "sharp": "0.35.6"
+    },
+    "tmp": "0.2.7",
+    "package-json": {
+      "got": "11.8.6"
+    },
+    "dockerode": {
+      "uuid": "11.1.1"
+    }
+  }
+}

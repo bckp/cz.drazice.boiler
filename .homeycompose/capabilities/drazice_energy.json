@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Energy since reset",
+    "cs": "Spotřeba od resetu"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg",
+  "units": {
+    "en": "kWh",
+    "cs": "kWh"
+  },
+  "decimals": 3
+}

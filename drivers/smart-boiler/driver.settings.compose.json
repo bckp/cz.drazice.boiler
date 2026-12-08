@@ -1,0 +1,211 @@
+[
+  {
+    "id": "poll_seconds",
+    "type": "number",
+    "label": {
+      "en": "Polling interval",
+      "cs": "Interval dotazování"
+    },
+    "value": 10,
+    "min": 5,
+    "max": 300,
+    "units": {
+      "en": "s",
+      "cs": "s"
+    }
+  },
+  {
+    "id": "stale_seconds",
+    "type": "number",
+    "label": {
+      "en": "Telemetry age limit",
+      "cs": "Maximální stáří telemetrie"
+    },
+    "hint": {
+      "en": "Use at least twice the polling interval.",
+      "cs": "Použijte alespoň dvojnásobek intervalu dotazování."
+    },
+    "value": 60,
+    "min": 15,
+    "max": 1800,
+    "units": {
+      "en": "s",
+      "cs": "s"
+    }
+  },
+  {
+    "id": "pause_monitoring",
+    "type": "checkbox",
+    "label": {
+      "en": "Pause monitoring for the manufacturer app",
+      "cs": "Pozastavit monitoring pro aplikaci výrobce"
+    },
+    "value": false
+  },
+  {
+    "id": "sync_clock",
+    "type": "checkbox",
+    "label": {
+      "en": "Synchronize heater clock",
+      "cs": "Synchronizovat hodiny bojleru"
+    },
+    "hint": {
+      "en": "Homey corrects the heater clock when it differs by more than 30 seconds.",
+      "cs": "Homey srovná hodiny bojleru, když se rozcházejí o více než 30 sekund."
+    },
+    "value": false
+  },
+  {
+    "id": "clock_sync_interval",
+    "label": {
+      "en": "Clock check interval",
+      "cs": "Interval kontroly hodin"
+    },
+    "type": "dropdown",
+    "value": "6",
+    "values": [
+      {
+        "id": "1",
+        "label": {
+          "en": "Every hour",
+          "cs": "Každou hodinu"
+        }
+      },
+      {
+        "id": "6",
+        "label": {
+          "en": "Every 6 hours",
+          "cs": "Každých 6 hodin"
+        }
+      },
+      {
+        "id": "24",
+        "label": {
+          "en": "Once a day",
+          "cs": "Jednou denně"
+        }
+      }
+    ]
+  },
+  {
+    "id": "debug_logging",
+    "type": "checkbox",
+    "label": {
+      "en": "Detailed communication diagnostics",
+      "cs": "Podrobná diagnostika komunikace"
+    },
+    "value": false
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Power consumption",
+      "cs": "Příkon"
+    },
+    "children": [
+      {
+        "id": "heating_power_w",
+        "type": "number",
+        "label": { "en": "Power while heating", "cs": "Příkon při ohřevu" },
+        "value": 2200,
+        "min": 1,
+        "max": 10000,
+        "units": { "en": "W", "cs": "W" }
+      },
+      {
+        "id": "standby_power_w",
+        "type": "number",
+        "label": { "en": "Standby power", "cs": "Příkon v klidu" },
+        "value": 1,
+        "min": 0,
+        "max": 100,
+        "units": { "en": "W", "cs": "W" }
+      },
+      {
+        "id": "average_power",
+        "type": "label",
+        "label": {
+          "en": "Average from energy counter",
+          "cs": "Průměr z počítadla spotřeby"
+        },
+        "hint": {
+          "en": "Average power and time between the last two energy readings.",
+          "cs": "Průměrný příkon a doba mezi posledními dvěma odečty spotřeby."
+        },
+        "value": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Weekly program",
+      "cs": "Týdenní program"
+    },
+    "children": [
+      {
+        "id": "show_program_endpoints",
+        "label": {
+          "en": "Show program temperatures",
+          "cs": "Zobrazit teploty programu"
+        },
+        "type": "checkbox",
+        "value": false
+      },
+      {
+        "id": "program_endpoints",
+        "label": {
+          "en": "Program temperatures",
+          "cs": "Teploty programu"
+        },
+        "type": "label",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Diagnostics",
+      "cs": "Diagnostika"
+    },
+    "children": [
+      {
+        "id": "heater_model",
+        "label": {
+          "en": "Reported model",
+          "cs": "Hlášený model"
+        },
+        "type": "label",
+        "value": ""
+      },
+      {
+        "id": "heater_fault",
+        "label": {
+          "en": "Heater fault status",
+          "cs": "Stav poruch bojleru"
+        },
+        "type": "label",
+        "value": ""
+      },
+      {
+        "id": "last_error",
+        "label": {
+          "en": "Last communication error",
+          "cs": "Poslední chyba komunikace"
+        },
+        "type": "label",
+        "value": ""
+      },
+      {
+        "id": "communication_diagnostics",
+        "label": {
+          "en": "Communication details",
+          "cs": "Podrobnosti komunikace"
+        },
+        "type": "label",
+        "value": ""
+      }
+    ]
+  }
+]

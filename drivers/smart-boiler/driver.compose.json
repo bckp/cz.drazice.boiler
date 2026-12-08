@@ -1,0 +1,133 @@
+{
+  "name": {
+    "en": "OKHE SMART water heater",
+    "cs": "Bojler OKHE SMART"
+  },
+  "class": "waterheater",
+  "platforms": ["local"],
+  "connectivity": ["ble"],
+  "capabilities": [
+    "target_temperature.average",
+    "measure_temperature.average",
+    "heater_operation_mode.drazice",
+    "thermostat_mode.average",
+    "measure_temperature.upper",
+    "measure_temperature.lower",
+    "drazice_target",
+    "drazice_heating",
+    "drazice_energy",
+    "measure_power",
+    "drazice_state",
+    "drazice_freshness",
+    "measure_voltage.anode",
+    "drazice_hdo",
+    "drazice_tariff",
+    "drazice_anti_legionella",
+    "drazice_volume",
+    "drazice_clock",
+    "drazice_holiday",
+    "drazice_holiday_start",
+    "drazice_holiday_duration",
+    "drazice_rssi"
+  ],
+  "capabilitiesOptions": {
+    "target_temperature.average": {
+      "title": {
+        "en": "Manual target",
+        "cs": "Cíl ručního režimu"
+      },
+      "min": 40,
+      "max": 80,
+      "step": 1,
+      "decimals": 0,
+      "preventInsights": true
+    },
+    "measure_temperature.average": {
+      "title": {
+        "en": "Average water temperature",
+        "cs": "Průměrná teplota vody"
+      },
+      "decimals": 1,
+      "preventInsights": true
+    },
+    "heater_operation_mode.drazice": {
+      "title": {
+        "en": "Operating mode",
+        "cs": "Provozní režim"
+      },
+      "values": [
+        {
+          "id": "manual",
+          "title": { "en": "Manual", "cs": "Ruční" }
+        },
+        {
+          "id": "smart",
+          "title": { "en": "Smart", "cs": "SMART" }
+        },
+        {
+          "id": "antifreeze",
+          "title": { "en": "Frost protection", "cs": "Ochrana před mrazem" }
+        },
+        {
+          "id": "program",
+          "title": { "en": "Program", "cs": "Program" }
+        }
+      ],
+      "preventInsights": true
+    },
+    "drazice_heating": {
+      "uiState": true
+    },
+    "measure_power": {
+      "title": { "en": "Estimated power", "cs": "Odhadovaný příkon" },
+      "approximated": true,
+      "decimals": 1
+    },
+    "thermostat_mode.average": {
+      "title": { "en": "Heating activity", "cs": "Stav ohřevu" },
+      "uiComponent": null,
+      "setable": false,
+      "preventInsights": true
+    },
+    "measure_temperature.upper": {
+      "title": {
+        "en": "Upper water temperature",
+        "cs": "Horní teplota vody"
+      },
+      "preventInsights": true
+    },
+    "measure_temperature.lower": {
+      "title": {
+        "en": "Lower water temperature",
+        "cs": "Spodní teplota vody"
+      },
+      "preventInsights": true
+    },
+    "measure_voltage.anode": {
+      "title": {
+        "en": "Anode voltage",
+        "cs": "Napětí anody"
+      },
+      "preventInsights": true,
+      "decimals": 3
+    }
+  },
+  "energy": {
+    "excludedByDefault": true
+  },
+  "images": {
+    "small": "/drivers/smart-boiler/assets/images/small.png",
+    "large": "/drivers/smart-boiler/assets/images/large.png",
+    "xlarge": "/drivers/smart-boiler/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "setup"
+    }
+  ],
+  "repair": [
+    {
+      "id": "setup"
+    }
+  ]
+}

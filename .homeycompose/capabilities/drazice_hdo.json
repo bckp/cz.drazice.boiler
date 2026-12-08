@@ -1,0 +1,12 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "HDO decoder enabled",
+    "cs": "Dekodér HDO zapnutý"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/energy.svg"
+}

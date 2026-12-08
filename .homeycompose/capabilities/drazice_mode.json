@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Operating mode",
+    "cs": "Provozní režim"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/mode.svg"
+}

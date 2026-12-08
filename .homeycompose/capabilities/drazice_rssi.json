@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "BLE signal at connection",
+    "cs": "Síla BLE signálu při připojení"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/signal.svg",
+  "units": {
+    "en": "dBm",
+    "cs": "dBm"
+  },
+  "decimals": 0
+}

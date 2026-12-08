@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Heater name",
+    "cs": "Název bojleru"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/info.svg"
+}

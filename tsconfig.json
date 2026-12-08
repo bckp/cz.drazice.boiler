@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node", "homey"],
+    "rootDir": ".",
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./.homeybuild"
+  },
+  "include": ["app.ts", "src/**/*.ts", "drivers/**/*.ts"],
+  "exclude": ["node_modules", ".homeybuild"]
+}

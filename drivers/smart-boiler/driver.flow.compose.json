@@ -1,0 +1,868 @@
+{
+  "triggers": [
+    {
+      "id": "average_changed",
+      "title": {
+        "en": "Average temperature changed",
+        "cs": "Průměrná teplota se změnila"
+      },
+      "tokens": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Average water temperature (°C)",
+            "cs": "Průměrná teplota vody (°C)"
+          },
+          "example": 48.5
+        }
+      ]
+    },
+    {
+      "id": "upper_changed",
+      "title": {
+        "en": "Upper temperature changed",
+        "cs": "Horní teplota se změnila"
+      },
+      "tokens": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Water temperature (°C)",
+            "cs": "Teplota vody (°C)"
+          },
+          "example": 55
+        }
+      ]
+    },
+    {
+      "id": "lower_changed",
+      "title": {
+        "en": "Lower temperature changed",
+        "cs": "Spodní teplota se změnila"
+      },
+      "tokens": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Water temperature (°C)",
+            "cs": "Teplota vody (°C)"
+          },
+          "example": 55
+        }
+      ]
+    },
+    {
+      "id": "temperature_above",
+      "title": {
+        "en": "Water temperature crossed above a limit",
+        "cs": "Teplota vody překročila hranici"
+      },
+      "titleFormatted": {
+        "en": "[[sensor]] crossed above [[limit]] °C",
+        "cs": "[[sensor]] překročilo [[limit]] °C"
+      },
+      "hint": {
+        "en": "Crosses the threshold with a 0.5 °C margin on each side.",
+        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "sensor",
+          "values": [
+            {
+              "id": "upper",
+              "label": {
+                "en": "Upper sensor",
+                "cs": "Horní čidlo"
+              }
+            },
+            {
+              "id": "lower",
+              "label": {
+                "en": "Lower sensor",
+                "cs": "Spodní čidlo"
+              }
+            }
+          ],
+          "title": {
+            "en": "Temperature sensor",
+            "cs": "Teplotní čidlo"
+          }
+        },
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          },
+          "min": -40,
+          "max": 150,
+          "title": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Water temperature (°C)",
+            "cs": "Teplota vody (°C)"
+          },
+          "example": 55
+        }
+      ]
+    },
+    {
+      "id": "temperature_below",
+      "title": {
+        "en": "Water temperature crossed below a limit",
+        "cs": "Teplota vody klesla pod hranici"
+      },
+      "titleFormatted": {
+        "en": "[[sensor]] crossed below [[limit]] °C",
+        "cs": "[[sensor]] kleslo pod [[limit]] °C"
+      },
+      "hint": {
+        "en": "Crosses the threshold with a 0.5 °C margin on each side.",
+        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "sensor",
+          "values": [
+            {
+              "id": "upper",
+              "label": {
+                "en": "Upper sensor",
+                "cs": "Horní čidlo"
+              }
+            },
+            {
+              "id": "lower",
+              "label": {
+                "en": "Lower sensor",
+                "cs": "Spodní čidlo"
+              }
+            }
+          ],
+          "title": {
+            "en": "Temperature sensor",
+            "cs": "Teplotní čidlo"
+          }
+        },
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          },
+          "min": -40,
+          "max": 150,
+          "title": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "title": {
+            "en": "Water temperature (°C)",
+            "cs": "Teplota vody (°C)"
+          },
+          "example": 55
+        }
+      ]
+    },
+    {
+      "id": "heating_started",
+      "title": {
+        "en": "Heating became active",
+        "cs": "Ohřev byl zahájen"
+      }
+    },
+    {
+      "id": "heating_stopped",
+      "title": {
+        "en": "Heating became inactive",
+        "cs": "Ohřev byl ukončen"
+      }
+    },
+    {
+      "id": "heating_duration",
+      "title": {
+        "en": "Continuous heating reached a duration",
+        "cs": "Nepřetržitý ohřev dosáhl zadané doby"
+      },
+      "titleFormatted": {
+        "en": "Heating continued for [[minutes]] min",
+        "cs": "Ohřev trval souvisle [[minutes]] min"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "minutes",
+          "placeholder": {
+            "en": "Minutes",
+            "cs": "Minuty"
+          },
+          "min": 1,
+          "max": 1440,
+          "title": {
+            "en": "Minutes",
+            "cs": "Minuty"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "title": {
+            "en": "Observed heating duration (min)",
+            "cs": "Sledovaná doba ohřevu (min)"
+          },
+          "example": 60
+        }
+      ]
+    },
+    {
+      "id": "mode_changed",
+      "title": {
+        "en": "Operating mode changed",
+        "cs": "Provozní režim se změnil"
+      },
+      "tokens": [
+        {
+          "name": "mode",
+          "type": "string",
+          "title": {
+            "en": "Operating mode",
+            "cs": "Provozní režim"
+          },
+          "example": "SMART"
+        }
+      ]
+    },
+    {
+      "id": "error_reported",
+      "title": {
+        "en": "Heater reported a fault",
+        "cs": "Bojler ohlásil závadu"
+      },
+      "tokens": [
+        {
+          "name": "errors",
+          "type": "string",
+          "title": {
+            "en": "Reported faults",
+            "cs": "Hlášené závady"
+          },
+          "example": "Er02"
+        }
+      ]
+    },
+    {
+      "id": "error_changed",
+      "title": {
+        "en": "Heater fault status changed",
+        "cs": "Chybový stav bojleru se změnil"
+      },
+      "tokens": [
+        {
+          "name": "errors",
+          "type": "string",
+          "title": {
+            "en": "Reported faults",
+            "cs": "Hlášené závady"
+          },
+          "example": "Er02"
+        }
+      ]
+    },
+    {
+      "id": "link_lost",
+      "title": {
+        "en": "BLE connection was lost",
+        "cs": "BLE spojení bylo ztraceno"
+      }
+    },
+    {
+      "id": "link_restored",
+      "title": {
+        "en": "BLE connection was restored",
+        "cs": "BLE spojení bylo obnoveno"
+      }
+    },
+    {
+      "id": "telemetry_stale",
+      "title": {
+        "en": "Telemetry ceased to be fresh",
+        "cs": "Telemetrie přestala být aktuální"
+      }
+    },
+    {
+      "id": "telemetry_restored",
+      "title": {
+        "en": "Telemetry is fresh again",
+        "cs": "Telemetrie je opět aktuální"
+      }
+    },
+    {
+      "id": "signal_low",
+      "title": {
+        "en": "Observed BLE signal fell below a limit",
+        "cs": "Zjištěný BLE signál klesl pod hranici"
+      },
+      "hint": {
+        "en": "Compares signal readings at consecutive successful connections.",
+        "cs": "Porovnává signál při po sobě jdoucích úspěšných připojeních."
+      },
+      "titleFormatted": {
+        "en": "BLE signal fell below [[limit]] dBm",
+        "cs": "BLE signál klesl pod [[limit]] dBm"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "Signal (dBm)",
+            "cs": "Signál (dBm)"
+          },
+          "min": -127,
+          "max": -1,
+          "title": {
+            "en": "Signal (dBm)",
+            "cs": "Signál (dBm)"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "rssi",
+          "type": "number",
+          "title": {
+            "en": "BLE signal at connection",
+            "cs": "Síla BLE signálu při připojení"
+          },
+          "example": -82
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_heating",
+      "title": {
+        "en": "The heater !{{is|is not}} heating",
+        "cs": "Bojler !{{ohřívá|neohřívá}} vodu"
+      }
+    },
+    {
+      "id": "is_temperature_above",
+      "title": {
+        "en": "A water temperature is above a limit",
+        "cs": "Teplota vody je vyšší než hranice"
+      },
+      "titleFormatted": {
+        "en": "[[sensor]] !{{is|is not}} above [[limit]] °C",
+        "cs": "[[sensor]] !{{je|není}} nad [[limit]] °C"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "sensor",
+          "values": [
+            {
+              "id": "upper",
+              "label": {
+                "en": "Upper sensor",
+                "cs": "Horní čidlo"
+              }
+            },
+            {
+              "id": "lower",
+              "label": {
+                "en": "Lower sensor",
+                "cs": "Spodní čidlo"
+              }
+            }
+          ],
+          "title": {
+            "en": "Temperature sensor",
+            "cs": "Teplotní čidlo"
+          }
+        },
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          },
+          "min": -40,
+          "max": 150,
+          "title": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is_temperature_below",
+      "title": {
+        "en": "A water temperature is below a limit",
+        "cs": "Teplota vody je nižší než hranice"
+      },
+      "titleFormatted": {
+        "en": "[[sensor]] !{{is|is not}} below [[limit]] °C",
+        "cs": "[[sensor]] !{{je|není}} pod [[limit]] °C"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "sensor",
+          "values": [
+            {
+              "id": "upper",
+              "label": {
+                "en": "Upper sensor",
+                "cs": "Horní čidlo"
+              }
+            },
+            {
+              "id": "lower",
+              "label": {
+                "en": "Lower sensor",
+                "cs": "Spodní čidlo"
+              }
+            }
+          ],
+          "title": {
+            "en": "Temperature sensor",
+            "cs": "Teplotní čidlo"
+          }
+        },
+        {
+          "type": "number",
+          "name": "limit",
+          "placeholder": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          },
+          "min": -40,
+          "max": 150,
+          "title": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "is_available",
+      "title": {
+        "en": "The heater !{{is|is not}} available via BLE",
+        "cs": "Bojler !{{je|není}} dostupný přes BLE"
+      }
+    },
+    {
+      "id": "is_fresh",
+      "title": {
+        "en": "Telemetry !{{is|is not}} fresh",
+        "cs": "Telemetrie !{{je|není}} aktuální"
+      }
+    },
+    {
+      "id": "has_error",
+      "title": {
+        "en": "The heater !{{reports|does not report}} a fault",
+        "cs": "Bojler !{{hlásí|nehlásí}} závadu"
+      }
+    },
+    {
+      "id": "in_mode",
+      "title": {
+        "en": "The heater is in an operating mode",
+        "cs": "Bojler je v provozním režimu"
+      },
+      "titleFormatted": {
+        "en": "The heater !{{is|is not}} in [[mode]] mode",
+        "cs": "Bojler !{{je|není}} v režimu [[mode]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "stop",
+              "label": {
+                "en": "Stopped",
+                "cs": "Zastaveno"
+              }
+            },
+            {
+              "id": "manual",
+              "label": {
+                "en": "Manual",
+                "cs": "Ruční"
+              }
+            },
+            {
+              "id": "hdo",
+              "label": {
+                "en": "Manual with HDO",
+                "cs": "Ruční s HDO"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart",
+                "cs": "SMART"
+              }
+            },
+            {
+              "id": "smart_hdo",
+              "label": {
+                "en": "Smart with HDO",
+                "cs": "SMART s HDO"
+              }
+            },
+            {
+              "id": "antifreeze",
+              "label": {
+                "en": "Frost protection",
+                "cs": "Ochrana před mrazem"
+              }
+            },
+            {
+              "id": "program",
+              "label": {
+                "en": "Program",
+                "cs": "Program"
+              }
+            },
+            {
+              "id": "test",
+              "label": {
+                "en": "Test",
+                "cs": "Test"
+              }
+            },
+            {
+              "id": "holiday",
+              "label": {
+                "en": "Holiday",
+                "cs": "Dovolená"
+              }
+            }
+          ],
+          "title": {
+            "en": "Operating mode",
+            "cs": "Provozní režim"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_target_temperature",
+      "title": {
+        "en": "Set target temperature",
+        "cs": "Nastavit cílovou teplotu"
+      },
+      "titleFormatted": {
+        "en": "Set target temperature to [[temperature]] °C",
+        "cs": "Nastavit cílovou teplotu na [[temperature]] °C"
+      },
+      "hint": {
+        "en": "Enter a whole number from 40 to 80. Use MANUAL or MANUAL HDO mode.",
+        "cs": "Zadejte celé číslo od 40 do 80. Použijte ruční režim nebo ruční režim s HDO."
+      },
+      "args": [
+        {
+          "name": "temperature",
+          "type": "number",
+          "placeholder": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          },
+          "min": 40,
+          "max": 80,
+          "title": {
+            "en": "Temperature (°C)",
+            "cs": "Teplota (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_operating_mode",
+      "title": {
+        "en": "Set operating mode",
+        "cs": "Nastavit provozní režim"
+      },
+      "titleFormatted": {
+        "en": "Set operating mode to [[mode]]",
+        "cs": "Nastavit režim na [[mode]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "values": [
+            {
+              "id": "manual",
+              "label": {
+                "en": "Manual",
+                "cs": "Ruční"
+              }
+            },
+            {
+              "id": "smart",
+              "label": {
+                "en": "Smart",
+                "cs": "SMART"
+              }
+            },
+            {
+              "id": "antifreeze",
+              "label": {
+                "en": "Frost protection",
+                "cs": "Ochrana před mrazem"
+              }
+            },
+            {
+              "id": "program",
+              "label": {
+                "en": "Program",
+                "cs": "Program"
+              }
+            }
+          ],
+          "title": {
+            "en": "Operating mode",
+            "cs": "Provozní režim"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_hdo_decoder",
+      "title": {
+        "en": "Set HDO decoder",
+        "cs": "Nastavit dekodér HDO"
+      },
+      "titleFormatted": {
+        "en": "Set HDO decoder to [[state]]",
+        "cs": "Nastavit dekodér HDO na [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "cs": "Zapnuto"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "cs": "Vypnuto"
+              }
+            }
+          ],
+          "title": {
+            "en": "State",
+            "cs": "Stav"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_program_temperatures",
+      "title": {
+        "en": "Set program temperatures",
+        "cs": "Nastavit teploty programu"
+      },
+      "titleFormatted": {
+        "en": "Set program temperatures to [[low]] and [[high]] °C",
+        "cs": "Nastavit teploty programu na [[low]] a [[high]] °C"
+      },
+      "hint": {
+        "en": "Enter two whole numbers from 10 to 80 °C. The low temperature must be lower than the high temperature.",
+        "cs": "Zadejte dvě celá čísla od 10 do 80 °C. Dolní teplota musí být nižší než horní."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "low",
+          "placeholder": {
+            "en": "Low temperature (°C)",
+            "cs": "Dolní teplota (°C)"
+          },
+          "min": 10,
+          "max": 80,
+          "title": {
+            "en": "Low temperature (°C)",
+            "cs": "Dolní teplota (°C)"
+          }
+        },
+        {
+          "type": "number",
+          "name": "high",
+          "placeholder": {
+            "en": "High temperature (°C)",
+            "cs": "Horní teplota (°C)"
+          },
+          "min": 10,
+          "max": 80,
+          "title": {
+            "en": "High temperature (°C)",
+            "cs": "Horní teplota (°C)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schedule_holiday",
+      "title": {
+        "en": "Schedule holiday",
+        "cs": "Naplánovat dovolenou"
+      },
+      "titleFormatted": {
+        "en": "Start holiday in [[startsIn]] days for [[duration]] days",
+        "cs": "Naplánovat dovolenou za [[startsIn]] dnů na [[duration]] dnů"
+      },
+      "hint": {
+        "en": "Use 0 to start today. Enter the duration in days.",
+        "cs": "Pro začátek dnes zadejte 0. Délku zadejte ve dnech."
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "startsIn",
+          "placeholder": {
+            "en": "Days until start",
+            "cs": "Počet dnů do začátku"
+          },
+          "min": 0,
+          "max": 365,
+          "title": {
+            "en": "Days until start",
+            "cs": "Počet dnů do začátku"
+          }
+        },
+        {
+          "type": "number",
+          "name": "duration",
+          "placeholder": {
+            "en": "Duration in days",
+            "cs": "Délka ve dnech"
+          },
+          "min": 1,
+          "max": 365,
+          "title": {
+            "en": "Duration in days",
+            "cs": "Délka ve dnech"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel_holiday",
+      "title": {
+        "en": "Cancel holiday",
+        "cs": "Zrušit dovolenou"
+      }
+    },
+    {
+      "id": "set_anti_legionella",
+      "title": {
+        "en": "Set anti-legionella",
+        "cs": "Nastavit antilegionellu"
+      },
+      "titleFormatted": {
+        "en": "Set anti-legionella to [[state]]",
+        "cs": "Nastavit antilegionellu na [[state]]"
+      },
+      "hint": {
+        "en": "Requires heater firmware 1.6 or later.",
+        "cs": "Vyžaduje firmware bojleru 1.6 nebo novější."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "values": [
+            {
+              "id": "on",
+              "label": {
+                "en": "On",
+                "cs": "Zapnuto"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Off",
+                "cs": "Vypnuto"
+              }
+            }
+          ],
+          "title": {
+            "en": "State",
+            "cs": "Stav"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset_energy_counter",
+      "title": {
+        "en": "Reset heater energy counter",
+        "cs": "Vynulovat počítadlo spotřeby bojleru"
+      },
+      "hint": {
+        "en": "This clears the cumulative energy counter stored on the heater.",
+        "cs": "Tato akce vynuluje celkovou spotřebu uloženou v bojleru."
+      }
+    },
+    {
+      "id": "refresh_telemetry",
+      "title": {
+        "en": "Refresh telemetry now",
+        "cs": "Aktualizovat telemetrii nyní"
+      }
+    },
+    {
+      "id": "reconnect_ble",
+      "title": {
+        "en": "Reconnect over BLE",
+        "cs": "Obnovit BLE spojení"
+      }
+    }
+  ]
+}

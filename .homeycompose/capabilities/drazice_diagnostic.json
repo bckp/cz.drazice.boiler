@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Communication diagnostics",
+    "cs": "Diagnostika komunikace"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/info.svg"
+}

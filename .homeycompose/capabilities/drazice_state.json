@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "BLE connection",
+    "cs": "Připojení BLE"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/signal.svg"
+}

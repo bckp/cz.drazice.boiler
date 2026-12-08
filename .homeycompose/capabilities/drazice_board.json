@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Board revision",
+    "cs": "Revize desky"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/info.svg"
+}

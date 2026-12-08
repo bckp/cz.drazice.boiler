@@ -1,0 +1,29 @@
+{
+  "id": "cz.drazice.smart-monitor",
+  "version": "1.0.0",
+  "compatibility": ">=13.5.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": ["local"],
+  "name": {
+    "en": "Dražice SMART",
+    "cs": "Dražice SMART"
+  },
+  "description": {
+    "en": "Water temperature and heating control over Bluetooth.",
+    "cs": "Teplota vody a řízení ohřevu přes Bluetooth."
+  },
+  "category": ["climate"],
+  "permissions": ["homey:wireless:ble"],
+  "brandColor": "#12324B",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Radovan Kepák",
+    "email": "homey@kepakovi.cz"
+  },
+  "support": "mailto:homey@kepakovi.cz"
+}

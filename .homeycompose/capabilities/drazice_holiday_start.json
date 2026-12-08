@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Holiday starts in",
+    "cs": "Začátek dovolené za"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/calendar.svg",
+  "units": {
+    "en": "days",
+    "cs": "dní"
+  },
+  "decimals": 0
+}

@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Manual/HDO setpoint",
+    "cs": "Cílová teplota ručního režimu / HDO"
+  },
+  "getable": true,
+  "setable": false,
+  "insights": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/temperature.svg",
+  "units": {
+    "en": "°C",
+    "cs": "°C"
+  },
+  "decimals": 1
+}
