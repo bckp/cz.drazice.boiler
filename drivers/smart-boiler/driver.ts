@@ -68,6 +68,7 @@ class BoilerDriver extends Homey.Driver {
   async onPair(session: Homey.Driver.PairSession): Promise<void> {
     const pairing = new Pairing<PairDevice>();
     const localized = this.bind(session, pairing);
+    const debug = this.homey.env?.DRAZICE_DEBUG === "1";
     let candidates = new Map<string, Candidate>();
     session.setHandler("scan", async () => {
       try {
@@ -100,12 +101,16 @@ class BoilerDriver extends Homey.Driver {
               this.radio.transport(candidate),
               id,
               pin,
-              (error) => this.log("pair", error.code, error.detail),
-              signal,
-              (stage, detail) => {
-                if (detail) this.log("pair", stage, detail);
-                else this.log("pair", stage);
+              (error) => {
+                if (debug) this.log("pair", error.code, error.detail);
               },
+              signal,
+              debug
+                ? (stage, detail) => {
+                    if (detail) this.log("pair", stage, detail);
+                    else this.log("pair", stage);
+                  }
+                : undefined,
             );
             if (signal.aborted) throw new MonitorError("disconnected");
             const ticket = randomUUID();
@@ -114,7 +119,7 @@ class BoilerDriver extends Homey.Driver {
               id,
               expires: Date.now() + TICKET_MS,
             });
-            this.log("pair", "device_ready");
+            if (debug) this.log("pair", "device_ready");
             return {
               name: candidate.label || this.homey.__("pair.default_name"),
               data: { id: address },

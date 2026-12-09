@@ -13,7 +13,7 @@ import {
   type LinkEvent,
 } from "../../src/manager";
 import { FlowState } from "../../src/flow-state";
-import { threshold, duration } from "../../src/flow";
+import { FlowRules, threshold, duration } from "../../src/flow";
 import {
   averageTemperature,
   capabilityValues,
@@ -24,12 +24,13 @@ import {
 } from "../../src/presentation";
 import { History } from "../../src/insights";
 import { asMonitorError, MonitorError } from "../../src/errors";
+import { ProjectionUpdates } from "../../src/projection";
 import type { Measurements } from "../../src/session";
 import type BoilerDriver from "./driver";
 
 const DEFAULT_POLL = 10;
 const DEFAULT_STALE = 60;
-const DIAGNOSTIC_LOG_MS = 60_000;
+const FRESHNESS_LABEL_MS = 60_000;
 const TARGET_CONTROL = "target_temperature.average";
 const AVERAGE_TEMPERATURE = "measure_temperature.average";
 const MODE_CONTROL = "heater_operation_mode.drazice";
@@ -101,8 +102,12 @@ function powerOptions(
 class BoilerDevice extends Homey.Device {
   private manager?: ConnectionManager;
   private history?: History;
+  private rules?: FlowRules;
   private flows = new FlowState();
-  private lastReport = new Map<string, number>();
+  private readonly updates = new ProjectionUpdates(
+    () => this.enqueue(),
+    (error) => this.report(error),
+  );
   private previous: Measurements = {};
   private hadFresh = false;
   private lastFresh = false;
@@ -110,6 +115,7 @@ class BoilerDevice extends Homey.Device {
   private signalAt?: number;
   private projection?: Promise<void>;
   private projectionDue = false;
+  private projectionTimer?: ReturnType<typeof setTimeout>;
   private pendingEvents: (
     LinkEvent | "telemetry_stale" | "telemetry_restored"
   )[] = [];
@@ -126,11 +132,17 @@ class BoilerDevice extends Homey.Device {
   private readonly t = (key: string) => this.homey.__(key);
   private readonly timeZone = () => this.homey.clock.getTimezone();
 
+  private get debugLogging(): boolean {
+    return this.diagnostic || this.homey.env?.DRAZICE_DEBUG === "1";
+  }
+
   async onInit(): Promise<void> {
     const driver = this.driver as BoilerDriver;
     const address: unknown = this.getData().id;
     if (typeof address !== "string" || !/^[0-9a-f]{12}$/.test(address)) return;
     this.address = address;
+    const settings = this.getSettings();
+    this.diagnostic = settings.debug_logging === true;
     this.unavailableForProjection = !this.getAvailable();
     let id: unknown = this.getStoreValue("client_id");
     if (typeof id !== "string") {
@@ -139,7 +151,7 @@ class BoilerDevice extends Homey.Device {
         try {
           await this.setStoreValue("client_id", ticket);
           id = ticket;
-          this.log("pair", "device_initialized");
+          if (this.debugLogging) this.log("pair", "device_initialized");
         } catch {
           this.report(new MonitorError("storage", "pair_store"));
         }
@@ -150,8 +162,6 @@ class BoilerDevice extends Homey.Device {
         this.report(new MonitorError("storage", "ticket_cleanup")),
       );
     }
-    const settings = this.getSettings();
-    this.diagnostic = settings.debug_logging === true;
     this.showProgramEndpoints = settings.show_program_endpoints === true;
     this.power = powerOptions(settings) ?? DEFAULT_POWER;
     let config: Options;
@@ -165,6 +175,7 @@ class BoilerDevice extends Homey.Device {
       );
     }
     this.history = new History(this.homey, address, this.getName(), this.t);
+    this.rules = new FlowRules(this.homey, this, (error) => this.report(error));
     this.manager = new ConnectionManager(
       driver.radio.transport({ address }),
       typeof id === "string" && /^[A-F0-9]{6}$/.test(id) ? id : undefined,
@@ -286,6 +297,9 @@ class BoilerDevice extends Homey.Device {
 
   async onUninit(): Promise<void> {
     this.stopped = true;
+    clearTimeout(this.projectionTimer);
+    this.rules?.close();
+    this.updates.close();
     await this.manager?.stop();
     await this.projection;
   }
@@ -371,19 +385,12 @@ class BoilerDevice extends Homey.Device {
   }
 
   private report(error: MonitorError): void {
-    const label = [error.code, error.detail].filter(Boolean).join(":");
-    const now = Date.now();
-    if (
-      this.diagnostic ||
-      now - (this.lastReport.get(label) ?? -Infinity) >= DIAGNOSTIC_LOG_MS
-    ) {
-      this.lastReport.set(label, now);
-      this.error({
-        event: "boiler_monitor",
-        code: error.code,
-        operation: error.detail,
-      });
-    }
+    if (!this.debugLogging) return;
+    this.error({
+      event: "boiler_monitor",
+      code: error.code,
+      operation: error.detail,
+    });
   }
 
   private enqueue(event?: LinkEvent): void {
@@ -395,22 +402,48 @@ class BoilerDevice extends Homey.Device {
       this.pendingEvents.push("telemetry_restored");
     this.lastFresh = fresh;
     this.hadFresh ||= fresh;
+    this.planProjection(fresh);
     this.projectionDue = true;
     if (this.projection) return;
     this.projection = Promise.resolve()
       .then(async () => {
         while (this.projectionDue && !this.stopped) {
           this.projectionDue = false;
+          this.updates.retryAt = Infinity;
           await this.project();
+          this.updates.forget("homey_projection");
         }
       })
-      .catch(() =>
-        this.report(new MonitorError("transport", "homey_projection")),
-      )
+      .catch(() => this.updates.fail("homey_projection"))
       .finally(() => {
         this.projection = undefined;
         if (this.projectionDue) this.enqueue();
+        else if (Number.isFinite(this.updates.retryAt))
+          this.planProjection(this.fresh(), this.updates.retryAt);
       });
+  }
+
+  private planProjection(fresh: boolean, retryAt = Infinity): void {
+    clearTimeout(this.projectionTimer);
+    const manager = this.manager;
+    if (!manager || this.stopped) return;
+    const { telemetry, diagnostics } = manager;
+    const now = Date.now();
+    const age = fresh ? undefined : telemetry.ageMs;
+    const signalExpiry =
+      manager.available && diagnostics.rssi
+        ? diagnostics.rssi.at + telemetry.staleMs
+        : now;
+    const delay = Math.min(
+      telemetry.nextReadingChange(now) - now,
+      signalExpiry > now ? signalExpiry - now : Infinity,
+      age === undefined
+        ? Infinity
+        : FRESHNESS_LABEL_MS - (age % FRESHNESS_LABEL_MS),
+      Math.max(0, retryAt - now),
+    );
+    if (Number.isFinite(delay))
+      this.projectionTimer = setTimeout(() => this.enqueue(), delay);
   }
 
   private async trigger(
@@ -419,13 +452,12 @@ class BoilerDevice extends Homey.Device {
     state: Record<string, unknown> = {},
   ): Promise<void> {
     if (this.stopped) return;
-    try {
-      await this.homey.flow
-        .getDeviceTriggerCard(id)
-        .trigger(this, tokens, state);
-    } catch {
-      this.report(new MonitorError("transport", `flow_${id}`));
-    }
+    await this.updates.publish(
+      `flow_${id}`,
+      () =>
+        this.homey.flow.getDeviceTriggerCard(id).trigger(this, tokens, state),
+      false,
+    );
   }
 
   private async project(): Promise<void> {
@@ -485,31 +517,37 @@ class BoilerDevice extends Homey.Device {
       drazice_freshness: freshnessLabel(telemetry, this.t),
       drazice_rssi: signal?.value,
     };
-    const projectionFailures = await Promise.all(
-      Object.entries(values).map(async ([key, value]) => {
-        if (value === undefined) return false;
-        const current: unknown = this.getCapabilityValue(key);
-        if (current === value || (current === undefined && value === null))
-          return false;
-        try {
-          await this.setCapabilityValue(key, value);
-          return false;
-        } catch {
-          this.report(new MonitorError("transport", `capability_${key}`));
-          return current !== null && current !== undefined;
-        }
-      }),
-    );
-    const blocked = projectionFailures.some(Boolean);
+    const updates: Promise<boolean>[] = [];
+    for (const [key, value] of Object.entries(values)) {
+      const current: unknown =
+        value === undefined ? undefined : this.getCapabilityValue(key);
+      const operation = `capability_${key}`;
+      if (
+        value === undefined ||
+        current === value ||
+        (current === undefined && value === null)
+      ) {
+        this.updates.forget(operation);
+        continue;
+      }
+      updates.push(
+        this.updates
+          .publish(operation, () => this.setCapabilityValue(key, value))
+          .then(
+            (published) =>
+              !published && current !== null && current !== undefined,
+          ),
+      );
+    }
+    const blocked =
+      updates.length > 0 && (await Promise.all(updates)).some(Boolean);
     if (blocked !== this.unavailableForProjection) {
-      try {
+      await this.updates.publish("capability_availability", async () => {
         if (blocked) await this.setUnavailable(this.t("error.no_reading"));
         else await this.setAvailable();
         this.unavailableForProjection = blocked;
-      } catch {
-        this.report(new MonitorError("transport", "capability_availability"));
-      }
-    }
+      });
+    } else this.updates.forget("capability_availability");
     await this.projectSettings(samples, diagnostics.lastError, diagnostic);
 
     for (const event of this.pendingEvents.splice(0)) {
@@ -522,12 +560,20 @@ class BoilerDevice extends Homey.Device {
     }
     await this.observe(this.live());
 
+    const history = this.history;
+    if (!history) return;
     const metrics = insightMetrics(this.live());
     if (signal) metrics.push({ key: "rssi", units: "dBm", ...signal });
-    await Promise.all(
-      metrics.map(async (metric) => {
-        try {
-          await this.history?.add(
+    const entries: Promise<boolean>[] = [];
+    for (const metric of metrics) {
+      const operation = `insights_${metric.key}`;
+      if (!history.needsEntry(metric)) {
+        this.updates.forget(operation);
+        continue;
+      }
+      entries.push(
+        this.updates.publish(operation, () =>
+          history.add(
             metric,
             () =>
               !this.stopped &&
@@ -541,12 +587,11 @@ class BoilerDevice extends Homey.Device {
                       ? "holiday"
                       : metric.key,
                   )?.at === metric.at),
-          );
-        } catch {
-          this.report(new MonitorError("transport", `insights_${metric.key}`));
-        }
-      }),
-    );
+          ),
+        ),
+      );
+    }
+    if (entries.length) await Promise.all(entries);
   }
 
   private async projectSettings(
@@ -580,12 +625,13 @@ class BoilerDevice extends Homey.Device {
           : unavailable,
       }).filter(([key, value]) => current[key] !== value),
     );
-    if (!Object.keys(patch).length) return;
-    try {
-      await this.setSettings(patch);
-    } catch {
-      this.report(new MonitorError("transport", "diagnostic_settings"));
+    if (!Object.keys(patch).length) {
+      this.updates.forget("diagnostic_settings");
+      return;
     }
+    await this.updates.publish("diagnostic_settings", () =>
+      this.setSettings(patch),
+    );
   }
 
   private async observe(samples: Measurements): Promise<void> {
@@ -655,7 +701,7 @@ class BoilerDevice extends Homey.Device {
     ) {
       this.signalAt = current.at;
       if (this.previousSignal) {
-        for (const args of await this.arguments("signal_low")) {
+        for (const args of (await this.rules?.read("signal_low")) ?? []) {
           const limit = args.limit;
           if (
             typeof limit === "number" &&
@@ -681,33 +727,22 @@ class BoilerDevice extends Homey.Device {
       ["temperature_above", true],
       ["temperature_below", false],
     ] as const) {
-      const rules = (await this.arguments(id))
-        .map(threshold)
-        .filter((rule) => rule !== undefined);
+      const args = await this.rules?.read(id);
+      if (!args) continue;
+      const rules = args.map(threshold).filter((rule) => rule !== undefined);
       for (const match of this.flows.thresholds(rules, this.live(), rising)) {
         await this.trigger(id, { temperature: match.value }, match);
       }
     }
-    const rules = (await this.arguments("heating_duration"))
-      .map(duration)
-      .filter((rule) => rule !== undefined);
+    const args = await this.rules?.read("heating_duration");
+    if (!args) return;
+    const rules = args.map(duration).filter((rule) => rule !== undefined);
     for (const match of this.flows.heating(
       rules,
       this.live().heating,
       this.manager?.telemetry.staleMs ?? 0,
     )) {
       await this.trigger("heating_duration", { minutes: match.elapsed }, match);
-    }
-  }
-
-  private async arguments(id: string): Promise<Record<string, unknown>[]> {
-    try {
-      return await this.homey.flow
-        .getDeviceTriggerCard(id)
-        .getArgumentValues(this);
-    } catch {
-      this.report(new MonitorError("transport", `flow_arguments_${id}`));
-      return [];
     }
   }
 }

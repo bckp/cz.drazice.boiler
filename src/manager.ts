@@ -92,12 +92,13 @@ export class ConnectionManager {
   private flight?: Promise<void>;
   private writing = false;
   private queuedWrites = 0;
+  private lastWrite?: Promise<void>;
   private clockSyncBlocked = false;
   private clockDue = 0;
   private clockZone?: string;
   private closing?: Promise<void>;
   private timer?: ReturnType<typeof setTimeout>;
-  private watchdog?: ReturnType<typeof setInterval>;
+  private started = false;
   private failures = 0;
   private notBefore = 0;
   private stopped = false;
@@ -119,8 +120,8 @@ export class ConnectionManager {
   }
 
   start(): void {
-    if (this.watchdog || this.stopped) return;
-    this.watchdog = setInterval(() => this.change(), 1_000);
+    if (this.started || this.stopped) return;
+    this.started = true;
     if (this.options.paused) this.transition("paused");
     else this.plan(0);
   }
@@ -280,7 +281,10 @@ export class ConnectionManager {
         !this.stopped &&
         !this.options.paused &&
         !this.repairing &&
-        this.available
+        this.available &&
+        (Object.keys(supplemental.samples).length > 0 ||
+          supplemental.invalid.length > 0 ||
+          supplemental.errors.length > 0)
       ) {
         this.telemetry.accept(supplemental);
         for (const error of supplemental.errors) this.logFailure(error);
@@ -402,8 +406,10 @@ export class ConnectionManager {
     change: (session: BoilerSession) => Promise<SettingReadback>,
   ): Promise<void> {
     const session = this.writableSession();
+    const previous = this.lastWrite;
     this.queuedWrites++;
-    try {
+    const write = (async () => {
+      if (previous) await previous.catch(() => {});
       while (this.flight) await this.flight.catch(() => {});
       if (this.writableSession() !== session)
         throw new MonitorError("disconnected");
@@ -411,7 +417,12 @@ export class ConnectionManager {
         () => this.writeAndPublish(session, operation, change),
         true,
       );
+    })();
+    this.lastWrite = write;
+    try {
+      await write;
     } finally {
+      if (this.lastWrite === write) this.lastWrite = undefined;
       this.queuedWrites--;
     }
   }
@@ -536,7 +547,6 @@ export class ConnectionManager {
     this.stopped = true;
     this.repairAbort?.abort();
     clearTimeout(this.timer);
-    clearInterval(this.watchdog);
     await this.detach();
     await this.flight?.catch(() => {});
   }

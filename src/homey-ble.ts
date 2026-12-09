@@ -40,11 +40,13 @@ export class HomeyRadio {
 
   private discover(): Promise<Advertisement[]> {
     if (!this.scan) {
-      this.scan = this.ble.discover().finally(() => {
+      const scan = this.ble.discover().finally(() => {
         this.scan = undefined;
       });
+      // The SDK scan can outlive our deadline. Share its result even after timeout.
+      this.scan = deadline(scan, FIND_MS, "discover");
     }
-    return deadline(this.scan, FIND_MS, "discover");
+    return this.scan;
   }
 
   async candidates(): Promise<Candidate[]> {

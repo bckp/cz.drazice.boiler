@@ -1,8 +1,99 @@
 import type Homey from "homey";
 import { modes, type Mode, type SettingName } from "./codec";
-import { MonitorError } from "./errors";
+import { deadline, MonitorError } from "./errors";
 import type { ThresholdRule, DurationRule } from "./flow-state";
 import type BoilerDevice from "../drivers/smart-boiler/device";
+
+type RuleId =
+  "temperature_above" | "temperature_below" | "heating_duration" | "signal_low";
+type RuleArgs = Record<string, unknown>[];
+type RuleCard = {
+  card: ReturnType<Homey.Homey["flow"]["getDeviceTriggerCard"]>;
+  revision: number;
+};
+type RuleCache = {
+  source: RuleCard;
+  revision?: number;
+  args?: RuleArgs;
+  pending?: Promise<RuleArgs | undefined>;
+  retryAt?: number;
+};
+const cardsByHomey = new WeakMap<Homey.Homey, Map<RuleId, RuleCard>>();
+const RULE_READ_MS = 2_000;
+const RULE_RETRY_MS = 5_000;
+
+export class FlowRules {
+  private readonly cache = new Map<RuleId, RuleCache>();
+  private closed = false;
+
+  constructor(
+    private readonly homey: Homey.Homey,
+    private readonly device: Homey.Device,
+    private readonly report: (error: MonitorError) => void,
+  ) {}
+
+  read(id: RuleId): RuleArgs | Promise<RuleArgs | undefined> | undefined {
+    if (this.closed) return;
+    let entry = this.cache.get(id);
+    if (!entry) {
+      let cards = cardsByHomey.get(this.homey);
+      if (!cards) {
+        cards = new Map();
+        cardsByHomey.set(this.homey, cards);
+      }
+      let source = cards.get(id);
+      if (!source) {
+        const card = this.homey.flow.getDeviceTriggerCard(id);
+        const shared = { card, revision: 0 };
+        card.on("update", () => {
+          shared.revision++;
+        });
+        cards.set(id, shared);
+        source = shared;
+      }
+      entry = { source };
+      this.cache.set(id, entry);
+    }
+    const { source } = entry;
+    if (entry.revision === source.revision) return entry.args;
+    if (entry.pending) return entry.pending;
+    if (Date.now() < (entry.retryAt ?? 0)) return;
+
+    const cache = entry;
+    const revision = source.revision;
+    const raw = Promise.resolve().then(() =>
+      source.card.getArgumentValues(this.device),
+    );
+    const response = deadline(raw, RULE_READ_MS, `flow_arguments_${id}`).then(
+      (args: RuleArgs) => {
+        if (this.closed || source.revision !== revision) return;
+        cache.args = args;
+        cache.revision = revision;
+        return args;
+      },
+      (error: unknown) => {
+        if (this.closed) return;
+        cache.retryAt = Date.now() + RULE_RETRY_MS;
+        this.report(
+          error instanceof MonitorError
+            ? error
+            : new MonitorError("transport", `flow_arguments_${id}`),
+        );
+        return undefined;
+      },
+    );
+    cache.pending = response;
+    void Promise.allSettled([raw, response]).then(() => {
+      cache.pending = undefined;
+    });
+    return response;
+  }
+
+  close(): void {
+    this.closed = true;
+    this.cache.clear();
+  }
+}
 
 export function threshold(
   args: Record<string, unknown>,

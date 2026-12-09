@@ -12,4 +12,6 @@
 | The app keeps retrying            | Note the last error and connection state. If a BLE SDK operation never completes, restart the app, then Homey if needed. The app blocks overlapping operations against a heater until cleanup completes |
 | Czech labels are missing          | Homey may fall back to English on clients that do not expose Czech as a selectable language. Both locale resources and Compose translations are included                                                |
 
-Enable **Detailed communication diagnostics** in the device settings. Record the Homey model and firmware. Find the heater model in device settings. Record the link state, telemetry age, last error, GATT UUIDs and fresh parameters. Include signal strength if available and whether any other BLE client was present. For a supervised debug session use Homey's supported developer logs for the test app. Normal repeat errors of the same type are logged at most once a minute. Debug logs contain error classes and operations without raw packets, PIN, client identifier, or serial number. Redact any personal device names or addresses from screenshots and external traces.
+The app starts with logging off. Find the last communication error and telemetry age in the device settings.
+
+For device debug logs, enable Detailed communication diagnostics in the device settings. To also log pairing events, set `DRAZICE_DEBUG` to `"1"` in the app's local `env.json` before `homey app run`. The logs show error codes and operation names. Keep the PIN and device address private when you share a trace.

@@ -137,6 +137,14 @@ describe("boiler session", () => {
       68, 53, 5, 4, 9, 6, 8, 7, 3, 2, 83, 20, 33, 15, 10, 82, 60, 76, 94, 93,
     ]);
     expect(boiler.maxWrites).toBe(1);
+    expect((await session.collectOptional(0, 0)).samples).toEqual({});
+    boiler.emit(textFrame(Op.clock, "invalid"));
+    expect((await session.collectOptional(0, 0)).invalid).toEqual(["clock"]);
+    expect((await session.collectOptional(0, 0)).invalid).toEqual([]);
+    boiler.emit(textFrame(Op.clock, "1.07:46:00"));
+    expect((await session.collectOptional(0, 0)).samples.clock?.value).toBe(
+      "1.07:46:00",
+    );
     expect(pin).toHaveBeenCalledOnce();
     await session.close();
     await verify(boiler, "FE1234", pin, vi.fn());

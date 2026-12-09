@@ -56,6 +56,34 @@ function mockRadio() {
 
 afterEach(() => vi.useRealTimers());
 
+it("shares the SDK scan deadline across attempts and resumes after the late scan completes", async () => {
+  vi.useFakeTimers();
+  const { radio, discover, advert } = mockRadio();
+  let resolve: (ads: (typeof advert)[]) => void = () => {};
+  const promise = new Promise<(typeof advert)[]>((accept) => {
+    resolve = accept;
+  });
+  discover.mockReturnValueOnce(promise);
+  const first = expect(radio.candidates()).rejects.toMatchObject({
+    code: "timeout",
+    detail: "discover",
+  });
+  await vi.advanceTimersByTimeAsync(14_000);
+  const second = expect(radio.candidates()).rejects.toMatchObject({
+    code: "timeout",
+    detail: "discover",
+  });
+  await vi.advanceTimersByTimeAsync(1_000);
+  await Promise.all([first, second]);
+  await expect(radio.candidates()).rejects.toMatchObject({ code: "timeout" });
+  expect(discover).toHaveBeenCalledOnce();
+
+  resolve([advert]);
+  await vi.advanceTimersByTimeAsync(0);
+  await expect(radio.candidates()).resolves.toHaveLength(1);
+  expect(discover).toHaveBeenCalledTimes(2);
+});
+
 it("normalizes and pins the physical address, with discovery and GATT checks", async () => {
   const { radio, discover, advert, peripheral, write, receive } = mockRadio();
   expect(addressKey("11-22-33-AA-BB-CC")).toBe(address);

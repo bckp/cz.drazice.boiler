@@ -14,14 +14,17 @@ export class History {
     private readonly t: Translate,
   ) {}
 
-  async add(metric: Metric, stillValid: () => boolean): Promise<void> {
+  needsEntry(metric: Metric): boolean {
     const prior = this.recorded.get(metric.key);
-    if (
-      prior &&
-      (metric.at <= prior.at ||
-        (metric.value === prior.value && metric.at - prior.at < HEARTBEAT_MS))
-    )
-      return;
+    return (
+      !prior ||
+      (metric.at > prior.at &&
+        (metric.value !== prior.value || metric.at - prior.at >= HEARTBEAT_MS))
+    );
+  }
+
+  async add(metric: Metric, stillValid: () => boolean): Promise<void> {
+    if (!this.needsEntry(metric)) return;
     let log = this.logs.get(metric.key);
     if (!log) {
       const id = this.id(metric.key);

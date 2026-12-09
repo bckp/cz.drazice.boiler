@@ -96,6 +96,17 @@ export class Telemetry {
       return sample;
   }
 
+  nextReadingChange(now: number): number {
+    let next = Infinity;
+    for (const field of Object.keys(this.history) as Field[]) {
+      const sample = this.history[field];
+      if (!sample || this.invalid.has(field)) continue;
+      const change = sample.at > now ? sample.at : sample.at + this.staleMs;
+      if (change > now) next = Math.min(next, change);
+    }
+    return next;
+  }
+
   private copyIfFresh<K extends Field>(
     field: K,
     result: Measurements,

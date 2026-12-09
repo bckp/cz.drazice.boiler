@@ -20,7 +20,7 @@ function pairingSession() {
   };
 }
 
-it("reserves the heater and issues a one-use ticket without either temperature probe", async () => {
+it.each([false, true])("pairs without probes (debug %s)", async (debug) => {
   const address = "112233aabbcc";
   const boiler = new BoilerSimulator();
   boiler.ignore.add(Op.upper);
@@ -28,7 +28,10 @@ it("reserves the heater and issues a one-use ticket without either temperature p
   boiler.values.set(Op.heating, "invalid");
   const log = vi.fn();
   const driver = Object.assign(new BoilerDriver(), {
-    homey: { __: (key: string) => key },
+    homey: {
+      __: (key: string) => key,
+      env: debug ? { DRAZICE_DEBUG: "1" } : {},
+    },
     getDevices: () => [],
     log,
     radio: {
@@ -78,6 +81,10 @@ it("reserves the heater and issues a one-use ticket without either temperature p
   expect(boiler.active).toBe(false);
   expect(boiler.operations).not.toContain(Op.upper);
   expect(boiler.operations).not.toContain(Op.lower);
+  if (!debug) {
+    expect(log).not.toHaveBeenCalled();
+    return;
+  }
   expect(log.mock.calls).toEqual([
     ["pair", "ble_connect"],
     ["pair", "gatt_ready"],

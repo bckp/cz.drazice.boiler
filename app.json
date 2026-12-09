@@ -32,6 +32,10 @@
     "name": "Radovan Kepák",
     "email": "homey@kepakovi.cz"
   },
+  "source": "https://github.com/bckp/cz.drazice.boiler",
+  "bugs": {
+    "url": "https://github.com/bckp/cz.drazice.boiler/issues"
+  },
   "support": "mailto:homey@kepakovi.cz",
   "flow": {
     "triggers": [

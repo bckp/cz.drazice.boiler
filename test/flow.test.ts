@@ -1,8 +1,9 @@
 import type Homey from "homey";
+import { EventEmitter } from "node:events";
 import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { FlowState } from "../src/flow-state";
-import { duration, registerFlow, threshold } from "../src/flow";
+import { duration, FlowRules, registerFlow, threshold } from "../src/flow";
 import {
   capabilityValues,
   freshnessLabel,
@@ -11,6 +12,63 @@ import {
 } from "../src/presentation";
 import type { Measurements } from "../src/session";
 import { Telemetry } from "../src/telemetry";
+
+it("reuses device Flow arguments until the shared card changes", async () => {
+  const getArgumentValues = vi.fn(async () => [] as Record<string, unknown>[]);
+  const card = Object.assign(new EventEmitter(), { getArgumentValues });
+  const homey = {
+    flow: { getDeviceTriggerCard: () => card },
+  } as unknown as Homey.Homey;
+  const first = new FlowRules(homey, {} as Homey.Device, vi.fn());
+  const second = new FlowRules(homey, {} as Homey.Device, vi.fn());
+  expect(await first.read("heating_duration")).toEqual([]);
+  expect(await second.read("heating_duration")).toEqual([]);
+  expect(first.read("heating_duration")).toEqual([]);
+  expect(getArgumentValues).toHaveBeenCalledTimes(2);
+  expect(card.listenerCount("update")).toBe(1);
+
+  getArgumentValues.mockResolvedValue([{ minutes: 45 }]);
+  card.emit("update");
+  expect(await first.read("heating_duration")).toEqual([{ minutes: 45 }]);
+  expect(getArgumentValues).toHaveBeenCalledTimes(3);
+  first.close();
+  expect(first.read("heating_duration")).toBeUndefined();
+  expect(await second.read("heating_duration")).toEqual([{ minutes: 45 }]);
+});
+
+it("releases a Flow projection on timeout and drops a late result for an old revision", async () => {
+  vi.useFakeTimers();
+  let resolve: (args: { minutes: number }[]) => void = () => {};
+  const promise = new Promise<{ minutes: number }[]>((accept) => {
+    resolve = accept;
+  });
+  const getArgumentValues = vi
+    .fn(async () => [{ minutes: 45 }])
+    .mockReturnValueOnce(promise);
+  const card = Object.assign(new EventEmitter(), { getArgumentValues });
+  const homey = {
+    flow: { getDeviceTriggerCard: () => card },
+  } as unknown as Homey.Homey;
+  const report = vi.fn();
+  const rules = new FlowRules(homey, {} as Homey.Device, report);
+  try {
+    const read = rules.read("heating_duration");
+    card.emit("update");
+    await vi.advanceTimersByTimeAsync(2_000);
+    await expect(read).resolves.toBeUndefined();
+    expect(rules.read("heating_duration")).toBe(read);
+    expect(getArgumentValues).toHaveBeenCalledOnce();
+    expect(report).toHaveBeenCalledWith(
+      expect.objectContaining({ code: "timeout" }),
+    );
+    resolve([{ minutes: 30 }]);
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(await rules.read("heating_duration")).toEqual([{ minutes: 45 }]);
+  } finally {
+    rules.close();
+    vi.useRealTimers();
+  }
+});
 
 it("uses direction-specific hysteresis, resets on missing samples and suppresses duplicate rules", () => {
   const state = new FlowState();

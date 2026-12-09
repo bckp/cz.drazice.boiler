@@ -50,6 +50,7 @@ it("keeps last displayed observations across missing samples and updates them wh
       __: (key: string) => key,
       flow: {
         getDeviceTriggerCard: (id: string) => ({
+          on: () => {},
           trigger: async (
             _device: BoilerDevice,
             tokens: { temperature?: number },
@@ -220,6 +221,7 @@ it("keeps last displayed observations across missing samples and updates them wh
     expect(values.get("measure_temperature.average")).toBe(47);
     expect(values.has("drazice_last_update")).toBe(false);
     expect(device.live().lower).toBeUndefined();
+    expect(device.error).not.toHaveBeenCalled();
     await vi.waitFor(() => {
       expect(events).toContain("heating_started");
       expect(values.get(activityCapability)).toBe("heat");
@@ -245,6 +247,12 @@ it("keeps last displayed observations across missing samples and updates them wh
     const count = entries.length;
     await vi.waitFor(() => expect(events).toContain("telemetry_stale"));
     expect(entries).toHaveLength(count);
+
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    const settingsReads = vi.spyOn(device, "getSettings");
+    await new Promise<void>((resolve) => setTimeout(resolve, 1_100));
+    expect(settingsReads).not.toHaveBeenCalled();
+    settingsReads.mockRestore();
 
     boiler.reject.delete(Op.lower);
     boiler.values.set(Op.lower, "35.5");

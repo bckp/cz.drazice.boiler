@@ -85,9 +85,9 @@ export class BoilerSession {
   private readonly abort = new AbortController();
   private readonly due = new Map<Field, number>();
   private optionalIndex = 0;
-  private clock?: Sample<"clock">;
+  private clock?: Sample<"clock"> | null;
+  private publishedClock?: Sample<"clock"> | null;
   private readonly clockUpdates = new EventEmitter<{ clock: [] }>();
-  private clockInvalid = false;
   private firmware?: Values["firmware"];
 
   constructor(
@@ -121,11 +121,9 @@ export class BoilerSession {
       if (this.accepted && reply.op === Op.clock) {
         try {
           this.clock = { value: readValue("clock", reply), at: reply.at };
-          this.clockInvalid = false;
           this.clockUpdates.emit("clock");
         } catch (error) {
-          this.clock = undefined;
-          this.clockInvalid = true;
+          this.clock = null;
           this.report(asMonitorError(error));
         }
       }
@@ -156,17 +154,18 @@ export class BoilerSession {
     void response.catch(() => {});
     const started = performance.now();
     this.nextWrite = started + COMMAND_GAP_MS;
+    const trace = field ? this.traceRead : undefined;
     let writtenAt: number | undefined;
     let receivedAt: number | undefined;
     try {
       await this.link.write(frame);
-      writtenAt = performance.now();
+      if (trace) writtenAt = performance.now();
       const received = await deadline(response, ms, "reply");
-      receivedAt = performance.now();
+      if (trace) receivedAt = performance.now();
       return received;
     } finally {
       this.pending = undefined;
-      if (field && this.traceRead) {
+      if (trace) {
         const write =
           writtenAt === undefined
             ? "failed"
@@ -175,7 +174,7 @@ export class BoilerSession {
           receivedAt === undefined || writtenAt === undefined
             ? "unconfirmed"
             : `${Math.round(receivedAt - writtenAt)}ms`;
-        this.traceRead(`${field} write=${write} reply=${reply}`);
+        trace(`${field} write=${write} reply=${reply}`);
       }
     }
   }
@@ -501,8 +500,11 @@ export class BoilerSession {
           collection.invalid.push("antiLegionella");
       }
     }
-    if (this.clock) collection.samples.clock = this.clock;
-    if (this.clockInvalid) collection.invalid.push("clock");
+    if (this.clock !== this.publishedClock) {
+      this.publishedClock = this.clock;
+      if (this.clock) collection.samples.clock = this.clock;
+      else collection.invalid.push("clock");
+    }
     return collection;
   }
 
