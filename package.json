@@ -1,6 +1,6 @@
 {
   "name": "drazice-smart-homey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "MIT",
   "author": {
@@ -20,6 +20,8 @@
     "build": "tsc",
     "validate": "homey app validate --level publish",
     "validate:verified": "homey app validate --level verified",
+    "sync-version": "node scripts/sync-version.mjs",
+    "publish-app": "node scripts/sync-version.mjs --publish",
     "audit": "npm audit --audit-level=high && npm audit --omit=dev --audit-level=low",
     "package": "homey app build"
   },

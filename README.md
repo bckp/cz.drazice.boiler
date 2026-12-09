@@ -27,6 +27,12 @@ To watch the pairing log, run the app in development mode on the selected test H
 
 Keep the terminal open during pairing. Look for lines that contain `pair`. They show the Bluetooth connection, authentication, and which readings arrived. Press Control-C to end the debug session. The CLI removes the debug app when you end the session.
 
+## Release version
+
+Run `npm run publish-app` to publish with the Homey CLI and synchronize the version files. If you update the version outside that command, run `npm run sync-version`. The script takes the version from `.homeycompose/app.json`.
+
+If Homey creates an English release note, add its Czech translation in `.homeychangelog.json`.
+
 ## Pair a heater
 
 1. Close the manufacturer app and any other BLE client connected to the heater. Stand within Bluetooth range of Homey and keep the heater display visible.

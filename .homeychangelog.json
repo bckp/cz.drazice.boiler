@@ -2,5 +2,9 @@
   "1.0.0": {
     "en": "First release for Dražice OKHE SMART. Read water temperature, heating activity, faults and energy use. Set the target temperature and operating mode from Homey.",
     "cs": "První vydání pro Dražice OKHE SMART. Sledujte teplotu vody, ohřev, poruchy a spotřebu. Nastavte cílovou teplotu a provozní režim z Homey."
+  },
+  "1.0.1": {
+    "en": "Optimalizations",
+    "cs": "Optimalizace"
   }
 }
