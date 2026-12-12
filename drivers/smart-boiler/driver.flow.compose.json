@@ -355,8 +355,8 @@
           "name": "rssi",
           "type": "number",
           "title": {
-            "en": "BLE signal at connection",
-            "cs": "Síla BLE signálu při připojení"
+            "en": "BLE signal strength",
+            "cs": "Síla signálu BLE"
           },
           "example": -82
         }
@@ -547,8 +547,8 @@
             {
               "id": "antifreeze",
               "label": {
-                "en": "Frost protection",
-                "cs": "Ochrana před mrazem"
+                "en": "Frost protection (5 °C)",
+                "cs": "Ochrana před mrazem (5 °C)"
               }
             },
             {
@@ -645,8 +645,8 @@
             {
               "id": "antifreeze",
               "label": {
-                "en": "Frost protection",
-                "cs": "Ochrana před mrazem"
+                "en": "Frost protection (5 °C)",
+                "cs": "Ochrana před mrazem (5 °C)"
               }
             },
             {

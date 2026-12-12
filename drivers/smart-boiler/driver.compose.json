@@ -28,19 +28,20 @@
     "drazice_holiday",
     "drazice_holiday_start",
     "drazice_holiday_duration",
-    "drazice_rssi"
+    "drazice_rssi",
+    "drazice_manual"
   ],
   "capabilitiesOptions": {
     "target_temperature.average": {
       "title": {
-        "en": "Manual target",
-        "cs": "Cíl ručního režimu"
+        "en": "Target temperature",
+        "cs": "Cílová teplota"
       },
       "min": 40,
       "max": 80,
       "step": 1,
       "decimals": 0,
-      "preventInsights": true
+      "preventInsights": false
     },
     "measure_temperature.average": {
       "title": {
@@ -48,7 +49,7 @@
         "cs": "Průměrná teplota vody"
       },
       "decimals": 1,
-      "preventInsights": true
+      "preventInsights": false
     },
     "heater_operation_mode.drazice": {
       "title": {
@@ -66,7 +67,10 @@
         },
         {
           "id": "antifreeze",
-          "title": { "en": "Frost protection", "cs": "Ochrana před mrazem" }
+          "title": {
+            "en": "Frost protection (5 °C)",
+            "cs": "Ochrana před mrazem (5 °C)"
+          }
         },
         {
           "id": "program",
@@ -77,6 +81,9 @@
     },
     "drazice_heating": {
       "uiState": true
+    },
+    "drazice_manual": {
+      "uiState": false
     },
     "measure_power": {
       "title": { "en": "Estimated power", "cs": "Odhadovaný příkon" },
@@ -94,21 +101,21 @@
         "en": "Upper water temperature",
         "cs": "Horní teplota vody"
       },
-      "preventInsights": true
+      "preventInsights": false
     },
     "measure_temperature.lower": {
       "title": {
         "en": "Lower water temperature",
         "cs": "Spodní teplota vody"
       },
-      "preventInsights": true
+      "preventInsights": false
     },
     "measure_voltage.anode": {
       "title": {
         "en": "Anode voltage",
         "cs": "Napětí anody"
       },
-      "preventInsights": true,
+      "preventInsights": false,
       "decimals": 3
     }
   },

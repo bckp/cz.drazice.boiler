@@ -43,9 +43,25 @@ If Homey creates an English release note, add its Czech translation in `.homeych
 
 ## Device and automation
 
-The device shows link state and freshness separately. If data are stale, the freshness field shows their age, for example `5 min old`. The device keeps the last displayed readings. The app’s Flow cards and Insights use fresh readings only.
+The device shows link state and freshness separately. If data are stale, the freshness field shows their age, for example `5 min old`. The device keeps the last displayed readings. The app’s Flow cards and app-managed history use fresh readings only.
 
-In MANUAL or MANUAL HDO mode, set the target from 40 to 80 °C in whole degrees. Use the temperature control in the device or the **Set target temperature** Flow action. Homey reads the stored target before it reports success.
+Open the boiler in Insights to chart upper, lower and average temperatures, the manual target, anode voltage, power and other readings. Homey starts these charts when the capabilities report values. Earlier app-managed history remains under Dražice SMART.
+
+In MANUAL or MANUAL HDO mode, set the target from 40 to 80 °C in whole degrees. Use the temperature control in the device or the **Set target temperature** Flow action.
+
+If Bluetooth drops, Homey holds the latest mode and manual temperature chosen on the device screen for up to five minutes each. **BLE connection** shows **Pending change** until the heater confirms the change or the request is dropped. The app checks the mode first. Choosing a mode other than Manual cancels any waiting temperature. Check **Last communication error** if the heater rejects the request or the wait expires.
+
+Pausing monitoring, starting Repair, a PIN challenge or restarting the app clears pending changes. Flow actions and the Quick Action button require a connection. A busy error while connected means the control could not get a turn on the Bluetooth link.
+
+The Quick Action switch in the tile's top-right corner is on in Manual (including Manual HDO) and off in Frost protection. Turning it on again in Manual leaves the mode unchanged. Returning to Manual respects the heater's HDO setting. In other modes, including Smart and Program, the switch shows heating activity. Use the mode selector to leave those modes.
+
+The tile itself lights up only during actual water heating. For example, when a heater in Manual reaches its target, the switch stays on and the tile goes dark. Pending mode changes only affect the switch once the heater confirms them.
+
+The switch replaces the old development button automatically. If the shortcut is missing after updating, choose **Manual / Frost protection** under **Settings → Quick Action**.
+
+The mode picker shows **Frost protection (5 °C)**. Outside Manual and Manual HDO, the temperature control is inactive and its target is blank. The heater keeps the saved manual setpoint. The frost threshold never appears as a manual target in Insights.
+
+Last BLE signal strength shows the most recent measurement from this connection. Enable debug logging to see the sample age in seconds and any RSSI error in communication diagnostics. An old reading can remain visible while temperatures continue to update.
 
 The app updates the average to one decimal place when both probes give fresh readings. The upper and lower readings stay visible as separate values. The device tile uses the current heating state from the heater and requires Homey 13.5.0 or later. The thermostat stays neutral when the heater is idle or the heating state is unknown.
 
@@ -61,7 +77,7 @@ Estimated power uses the heating state to select 2,200 W while heating and 1 W i
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Temperature            | Upper probe, lower probe, average and manual/HDO target. Current and configured PROG setpoints appear in the device settings.                                                     |
 | Heating and schedules  | Heating active, operating mode including both HDO variants, HDO decoder enablement and actual low tariff, holiday status and schedule, anti-legionella enablement where supported |
-| Diagnostics            | Reported model, heater faults, anode voltage, configured volume, heater clock, link state, signal at connection and telemetry age                                                 |
+| Diagnostics            | Reported model, heater faults, anode voltage, configured volume, heater clock, link state, BLE signal and telemetry age                                                           |
 | Insights               | Valid numeric readings and selected booleans, including heating. Energy is the resettable device counter in kWh. Use the external meter as the Energy source if fitted            |
 | Flow and Advanced Flow | Changes to either probe or the average. Probe thresholds, heating activity, mode, faults, Bluetooth link, freshness and signal strength.                                          |
 | Conditions and actions | Heating, temperature thresholds, link availability, freshness, fault and mode. Use actions to change heater settings, refresh telemetry, or reconnect.                            |

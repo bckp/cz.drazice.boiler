@@ -45,4 +45,15 @@ export class History {
   private id(metric: string): string {
     return `drazice${this.key}${metric.toLowerCase()}`;
   }
+
+  async remove(): Promise<void> {
+    const logs = (await this.homey.insights.getLogs()).filter((log) =>
+      log.id.startsWith(this.id("")),
+    );
+    for (const result of await Promise.allSettled(
+      logs.map((log) => this.homey.insights.deleteLog(log)),
+    )) {
+      if (result.status === "rejected") throw result.reason;
+    }
+  }
 }

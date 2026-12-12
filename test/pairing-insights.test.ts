@@ -50,3 +50,14 @@ it("records only fresh samples and throttles unchanged measurements", async () =
   expect(getLog).toHaveBeenCalledOnce();
   expect(createEntry.mock.calls).toEqual([[60], [61], [61]]);
 });
+
+it("deletes only Insights logs belonging to the deleted heater", async () => {
+  const own = { id: "drazice001122334455upper" };
+  const other = { id: "drazice001122334456upper" };
+  const unrelated = { id: "unrelated" };
+  const getLogs = vi.fn(async () => [own, other, unrelated]);
+  const deleteLog = vi.fn(async () => {});
+  const homey = { insights: { getLogs, deleteLog } } as unknown as Homey.Homey;
+  await new History(homey, "001122334455", "Lab", String).remove();
+  expect(deleteLog).toHaveBeenCalledExactlyOnceWith(own);
+});

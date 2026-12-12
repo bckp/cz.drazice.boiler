@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Manual / Frost protection",
+    "cs": "Ruční / Ochrana před mrazem"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": false,
+  "uiComponent": "toggle",
+  "uiQuickAction": true,
+  "uiState": false,
+  "icon": "/assets/capabilities/mode.svg"
+}
