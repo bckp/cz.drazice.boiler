@@ -43,6 +43,19 @@
     "value": false
   },
   {
+    "id": "queue_controls",
+    "type": "checkbox",
+    "label": {
+      "en": "Apply changes after reconnecting",
+      "cs": "Použít změny po obnovení spojení"
+    },
+    "hint": {
+      "en": "Homey keeps the last mode and target temperature from the device screen for up to 5 minutes. This excludes Flow and Quick Action.",
+      "cs": "Homey si nejvýše 5 minut pamatuje poslední režim a cílovou teplotu z obrazovky bojleru. Netýká se Flow ani rychlé akce."
+    },
+    "value": false
+  },
+  {
     "id": "sync_clock",
     "type": "checkbox",
     "label": {

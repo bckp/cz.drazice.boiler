@@ -1,7 +1,7 @@
 import { MonitorError, asMonitorError } from "./errors";
 
-type State<T> =
-  | { state: "idle" | "working" | "pin" }
+export type State<T> =
+  | { state: "idle" | "working" | "pin" | "authorizing" | "reading" }
   | { state: "error"; code: string }
   | { state: "done"; result: T };
 
@@ -13,6 +13,10 @@ export class Pairing<T> {
   };
   private readonly abort = new AbortController();
 
+  constructor(
+    private readonly changed: (status: State<T>) => void = () => {},
+  ) {}
+
   get state(): State<T> {
     return this.status;
   }
@@ -22,31 +26,27 @@ export class Pairing<T> {
   ): void {
     if (
       this.abort.signal.aborted ||
-      this.status.state === "working" ||
-      this.status.state === "pin" ||
-      this.status.state === "done"
+      (this.status.state !== "idle" && this.status.state !== "error")
     )
       throw new MonitorError("busy");
-    this.status = { state: "working" };
+    this.update({ state: "working" });
     void task(() => {
       if (this.abort.signal.aborted)
         return Promise.reject(new MonitorError("disconnected"));
-      this.status = { state: "pin" };
       return new Promise<string>((resolve, reject) => {
         this.wait = { resolve, reject };
+        this.update({ state: "pin" });
       });
-    }, this.abort.signal)
-      .then(
-        (result) => {
-          this.status = { state: "done", result };
-        },
-        (error) => {
-          this.status = { state: "error", code: asMonitorError(error).code };
-        },
-      )
-      .finally(() => {
+    }, this.abort.signal).then(
+      (result) => {
         this.wait = undefined;
-      });
+        this.update({ state: "done", result });
+      },
+      (error) => {
+        this.wait = undefined;
+        this.update({ state: "error", code: asMonitorError(error).code });
+      },
+    );
   }
 
   submit(pin: unknown): void {
@@ -59,9 +59,19 @@ export class Pairing<T> {
     ) {
       throw new MonitorError("pin_invalid");
     }
-    this.status = { state: "working" };
-    this.wait.resolve(pin);
+    const { resolve } = this.wait;
     this.wait = undefined;
+    this.update({ state: "authorizing" });
+    resolve(pin);
+  }
+
+  authenticated(): void {
+    if (!this.abort.signal.aborted) this.update({ state: "reading" });
+  }
+
+  private update(status: State<T>): void {
+    this.status = status;
+    if (!this.abort.signal.aborted) this.changed(status);
   }
 
   cancel(): void {

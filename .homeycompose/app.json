@@ -25,6 +25,14 @@
     "name": "Radovan Kepák",
     "email": "homey@kepakovi.cz"
   },
+  "contributors": {
+    "developers": [
+      {
+        "name": "shaarkys",
+        "website": "https://github.com/shaarkys"
+      }
+    ]
+  },
   "source": "https://github.com/bckp/cz.drazice.boiler",
   "bugs": {
     "url": "https://github.com/bckp/cz.drazice.boiler/issues"

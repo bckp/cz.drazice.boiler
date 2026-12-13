@@ -23,7 +23,7 @@
     "holidayDuration": "Délka dovolené",
     "firmware": "Verze firmwaru",
     "board": "Revize desky",
-    "rssi": "Síla BLE signálu při připojení",
+    "rssi": "Síla signálu BLE",
     "lastUpdate": "Poslední úplná aktualizace (UTC)",
     "state": "Připojení BLE",
     "freshness": "Aktuálnost telemetrie",
@@ -64,6 +64,7 @@
     "Er09": "Vysoká teplota vody"
   },
   "link": {
+    "pending": "Čeká na odeslání",
     "disconnected": "Odpojeno",
     "connecting": "Připojování",
     "authenticating": "Ověřování",
@@ -97,8 +98,8 @@
   "pair": {
     "title": "Přidání bojleru",
     "repair": "Oprava párování Bluetooth",
-    "intro": "Před vyhledáním zavřete aplikaci výrobce. Vyberte bojler podle názvu nebo adresy Bluetooth.",
-    "repair_intro": "Zavřete aplikaci výrobce a obnovte spojení pro ověření nebo obnovení párování.",
+    "intro": "Před vyhledáním odpojte ostatní zařízení připojená k bojleru přes Bluetooth. Vyberte bojler podle názvu nebo adresy Bluetooth.",
+    "repair_intro": "Odpojte ostatní zařízení připojená k bojleru přes Bluetooth a ověřte nebo obnovte párování.",
     "scan": "Vyhledat okolní zařízení",
     "connect": "Připojit",
     "unnamed": "Zařízení BLE bez názvu",
@@ -106,6 +107,8 @@
     "likely": "Odpovídající služba",
     "empty": "Nenalezena žádná nová zařízení.",
     "working": "Ověřuji spojení…",
+    "authorizing": "Čekám na potvrzení PINu bojlerem…",
+    "reading": "Připojeno. Ověřuji údaje z bojleru…",
     "pin": "Zadejte PIN, který je právě zobrazený na bojleru.",
     "submit": "Ověřit PIN",
     "scanning": "Vyhledávám zařízení…"
@@ -133,6 +136,7 @@
     "power_settings": "Zadejte 1 až 10 000 W pro ohřev a 0 až 100 W pro klid. Příkon v klidu nesmí překročit příkon při ohřevu.",
     "no_reading": "Požadovaná hodnota chybí nebo je neaktuální.",
     "invalid_mode": "Zvolte dostupný provozní režim.",
+    "quick_action_mode": "V tomto režimu přepínač jen ukazuje ohřev. Režim změníte na obrazovce bojleru.",
     "invalid_setting": "Zvolte zapnuto nebo vypnuto.",
     "program_range": "Zadejte celé teploty programu od 10 do 80 °C. Dolní teplota musí být nižší než horní.",
     "holiday_range": "Zadejte 0 až 365 dnů do začátku a délku 1 až 365 dnů.",

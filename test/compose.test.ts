@@ -14,7 +14,7 @@ function keys(tree: LanguageTree, prefix = ""): string[] {
     .sort();
 }
 
-it("defines every projected capability and makes the custom ones read-only", () => {
+it("defines every projected capability and keeps custom sensors read-only", () => {
   const { capabilities } = JSON.parse(
     read("drivers/smart-boiler/driver.compose.json"),
   ) as { capabilities: string[] };
@@ -26,11 +26,95 @@ it("defines every projected capability and makes the custom ones read-only", () 
     );
     expect(capability).toMatchObject({
       getable: true,
-      setable: false,
+      setable: id === "drazice_manual",
       insights: false,
       title: { en: expect.any(String), cs: expect.any(String) },
     });
   }
+});
+
+it("avoids duplicate Insights for the target, water temperatures and anode voltage", () => {
+  const driver = JSON.parse(read("drivers/smart-boiler/driver.compose.json"));
+  for (const id of [
+    "target_temperature.average",
+    "measure_temperature.average",
+    "measure_temperature.upper",
+    "measure_temperature.lower",
+    "measure_voltage.anode",
+  ]) {
+    expect(driver.capabilities).toContain(id);
+    expect(driver.capabilitiesOptions[id].preventInsights).toBe(true);
+  }
+});
+
+it("defaults to immediate writes on both new and existing devices", () => {
+  const settings = JSON.parse(
+    read("drivers/smart-boiler/driver.settings.compose.json"),
+  );
+  expect(settings).toContainEqual(
+    expect.objectContaining({
+      id: "queue_controls",
+      type: "checkbox",
+      value: false,
+    }),
+  );
+});
+
+it("keeps buffered controls on sub-capabilities with separate app Flow actions", () => {
+  const driver = JSON.parse(read("drivers/smart-boiler/driver.compose.json"));
+  // Homey only generates automatic Flow cards for base capabilities.
+  for (const id of [
+    "target_temperature.average",
+    "heater_operation_mode.drazice",
+  ]) {
+    expect(driver.capabilities).toContain(id);
+    expect(driver.capabilities).not.toContain(id.split(".")[0]);
+  }
+});
+
+it("keeps the quick action independent of the heating indicator", () => {
+  const driver = JSON.parse(read("drivers/smart-boiler/driver.compose.json"));
+  expect(driver.capabilities).toContain("drazice_manual");
+  expect(driver.capabilities).not.toContain("button.manual_antifreeze");
+  expect(driver.capabilitiesOptions.drazice_manual.uiState).toBe(false);
+  expect(
+    JSON.parse(read(".homeycompose/capabilities/drazice_manual.json")),
+  ).toMatchObject({
+    type: "boolean",
+    getable: true,
+    setable: true,
+    uiComponent: "toggle",
+    uiQuickAction: true,
+    uiState: false,
+  });
+  expect(driver.capabilitiesOptions.drazice_heating.uiState).toBe(true);
+});
+
+it("offers frost protection and keeps manual controls at 40–80 °C", () => {
+  const driver = JSON.parse(read("drivers/smart-boiler/driver.compose.json"));
+  const flow = JSON.parse(
+    read("drivers/smart-boiler/driver.flow.compose.json"),
+  );
+  const label = {
+    en: "Frost protection",
+    cs: "Ochrana před mrazem",
+  };
+  expect(
+    driver.capabilitiesOptions["target_temperature.average"],
+  ).toMatchObject({ min: 40, max: 80, step: 1 });
+  expect(
+    driver.capabilitiesOptions["heater_operation_mode.drazice"].values,
+  ).toContainEqual({ id: "antifreeze", title: label });
+  const action = (id: string) =>
+    flow.actions.find((card: { id: string }) => card.id === id);
+  expect(action("set_target_temperature").args[0]).toMatchObject({
+    min: 40,
+    max: 80,
+  });
+  expect(action("set_operating_mode").args[0].values).toContainEqual({
+    id: "antifreeze",
+    label,
+  });
 });
 
 it("configures the matching thermostat activity as a read-only input", () => {

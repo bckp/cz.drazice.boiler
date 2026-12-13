@@ -10,6 +10,7 @@
   const status = element("status");
   const intro = element("intro");
   let verifiedDevice;
+  let finishing = false;
   const say = (key) => {
     status.textContent = key ? Homey.__(key) : "";
   };
@@ -49,18 +50,18 @@
     }
   }
 
-  async function update() {
-    if (!root.isConnected) return;
+  async function update(state) {
+    if (!root.isConnected || finishing) return;
     try {
-      const state = await Homey.emit("pair_status");
       const prompt = state.state === "pin";
       if (prompt && challenge.hidden) {
         challenge.hidden = false;
         pin.focus();
       } else if (!prompt) challenge.hidden = true;
       if (state.state === "done") {
+        finishing = true;
         if (!repair) {
-          verifiedDevice = state.result;
+          verifiedDevice = (await Homey.emit("pair_status")).result;
           await Homey.createDevice(verifiedDevice);
         }
         Homey.done();
@@ -69,16 +70,19 @@
         say(`error.${state.code}`);
         busy(false);
       } else {
-        if (!prompt) say("pair.working");
-        else if (!status.textContent.startsWith(Homey.__("error.pin_invalid")))
-          say("");
-        setTimeout(update, 350);
+        const label = {
+          authorizing: "pair.authorizing",
+          reading: "pair.reading",
+        };
+        say(prompt ? "" : (label[state.state] ?? "pair.working"));
       }
     } catch (error) {
+      finishing = false;
       handleError(error);
       busy(false);
     }
   }
+  Homey.on("pair_update", update);
   scan.addEventListener("click", discover);
   connect.addEventListener("click", async () => {
     busy(true);
@@ -90,7 +94,6 @@
         return;
       }
       await Homey.emit("pair_start", select.value);
-      await update();
     } catch (error) {
       handleError(error);
       busy(false);
@@ -102,7 +105,6 @@
     pin.value = "";
     try {
       await Homey.emit("pair_pin", submitted);
-      challenge.hidden = true;
     } catch (error) {
       handleError(error);
     }

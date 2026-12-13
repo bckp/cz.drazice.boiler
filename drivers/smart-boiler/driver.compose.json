@@ -28,13 +28,14 @@
     "drazice_holiday",
     "drazice_holiday_start",
     "drazice_holiday_duration",
-    "drazice_rssi"
+    "drazice_rssi",
+    "drazice_manual"
   ],
   "capabilitiesOptions": {
     "target_temperature.average": {
       "title": {
-        "en": "Manual target",
-        "cs": "Cíl ručního režimu"
+        "en": "Target temperature",
+        "cs": "Cílová teplota"
       },
       "min": 40,
       "max": 80,
@@ -66,7 +67,10 @@
         },
         {
           "id": "antifreeze",
-          "title": { "en": "Frost protection", "cs": "Ochrana před mrazem" }
+          "title": {
+            "en": "Frost protection",
+            "cs": "Ochrana před mrazem"
+          }
         },
         {
           "id": "program",
@@ -77,6 +81,9 @@
     },
     "drazice_heating": {
       "uiState": true
+    },
+    "drazice_manual": {
+      "uiState": false
     },
     "measure_power": {
       "title": { "en": "Estimated power", "cs": "Odhadovaný příkon" },

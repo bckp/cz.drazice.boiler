@@ -11,6 +11,7 @@ import {
   ConnectionManager,
   type Options,
   type LinkEvent,
+  type PairTrace,
 } from "../../src/manager";
 import { FlowState } from "../../src/flow-state";
 import { FlowRules, threshold, duration } from "../../src/flow";
@@ -19,21 +20,30 @@ import {
   capabilityValues,
   faultLabel,
   freshnessLabel,
+  nextAgeChange,
   insightMetrics,
   modeLabel,
 } from "../../src/presentation";
 import { History } from "../../src/insights";
-import { asMonitorError, MonitorError } from "../../src/errors";
+import { addressKey } from "../../src/homey-ble";
+import {
+  asMonitorError,
+  bleError,
+  deadline,
+  MonitorError,
+} from "../../src/errors";
 import { ProjectionUpdates } from "../../src/projection";
 import type { Measurements } from "../../src/session";
 import type BoilerDriver from "./driver";
 
 const DEFAULT_POLL = 10;
 const DEFAULT_STALE = 60;
-const FRESHNESS_LABEL_MS = 60_000;
+const DIAGNOSTIC_SETTINGS_MS = 60_000;
 const TARGET_CONTROL = "target_temperature.average";
 const AVERAGE_TEMPERATURE = "measure_temperature.average";
 const MODE_CONTROL = "heater_operation_mode.drazice";
+const QUICK_ACTION = "drazice_manual";
+const LEGACY_BUTTON = "button.manual_antifreeze";
 const THERMOSTAT_ACTIVITY = "thermostat_mode.average";
 const POWER_ESTIMATE = "measure_power";
 const DEFAULT_POWER = { heating: 2_200, standby: 1 };
@@ -75,6 +85,7 @@ function options(
     pollMs: poll * 1000,
     staleMs: stale * 1000,
     paused: settings.pause_monitoring === true,
+    queueControls: settings.queue_controls === true,
     clockTimeZone: settings.sync_clock === true ? timeZone : undefined,
     clockIntervalMs: clockInterval * 3_600_000,
   };
@@ -121,10 +132,17 @@ class BoilerDevice extends Homey.Device {
   )[] = [];
   private stopped = false;
   private diagnostic = false;
+  private diagnosticSettingsDue = 0;
   private showProgramEndpoints = false;
   private unavailableForProjection = false;
   private targetControl = false;
+  private targetWritable?: boolean;
+  private confirmedMode: string | null = null;
+  private confirmedTarget: number | null = null;
+  private hadPendingMode = false;
+  private hadPendingTarget = false;
   private modeControl = false;
+  private quickAction = false;
   private thermostatActivity = false;
   private powerCapability = false;
   private power = DEFAULT_POWER;
@@ -138,29 +156,51 @@ class BoilerDevice extends Homey.Device {
 
   async onInit(): Promise<void> {
     const driver = this.driver as BoilerDriver;
-    const address: unknown = this.getData().id;
-    if (typeof address !== "string" || !/^[0-9a-f]{12}$/.test(address)) return;
+    const address = addressKey(this.getData().id);
+    if (!address) {
+      this.report(new MonitorError("identity", "device_address"));
+      await this.setUnavailable(this.t("error.identity"));
+      return;
+    }
     this.address = address;
     const settings = this.getSettings();
     this.diagnostic = settings.debug_logging === true;
     this.unavailableForProjection = !this.getAvailable();
-    let id: unknown = this.getStoreValue("client_id");
-    if (typeof id !== "string") {
-      const ticket = driver.takeTicket(this.getStoreValue("ticket"), address);
-      if (ticket) {
-        try {
-          await this.setStoreValue("client_id", ticket);
-          id = ticket;
-          if (this.debugLogging) this.log("pair", "device_initialized");
-        } catch {
-          this.report(new MonitorError("storage", "pair_store"));
-        }
+    // Keep the pairing timeout active while Homey migrates capabilities.
+    await this.configureCapabilities(driver);
+    if (this.stopped) return;
+    const storedId: unknown = this.getStoreValue("client_id");
+    let id =
+      typeof storedId === "string" && /^[A-F0-9]{6}$/.test(storedId)
+        ? storedId
+        : undefined;
+    const ticket: unknown = this.getStoreValue("ticket");
+    const pending =
+      ticket && !id ? driver.takeTicket(ticket, address) : undefined;
+    if (pending) {
+      try {
+        await deadline(
+          this.setStoreValue("client_id", pending.id),
+          5_000,
+          "pair_store",
+        );
+        id = pending.id;
+      } catch {
+        this.report(new MonitorError("storage", "pair_store"));
       }
     }
-    if (this.getStoreValue("ticket")) {
-      await this.unsetStoreValue("ticket").catch(() =>
-        this.report(new MonitorError("storage", "ticket_cleanup")),
-      );
+    if (ticket) {
+      await deadline(
+        this.unsetStoreValue("ticket"),
+        5_000,
+        "ticket_cleanup",
+      ).catch(() => this.report(new MonitorError("storage", "ticket_cleanup")));
+    }
+    if (this.stopped) {
+      await pending?.verified.session
+        .close()
+        .catch((error: unknown) => this.report(asMonitorError(error)));
+      return;
     }
     this.showProgramEndpoints = settings.show_program_endpoints === true;
     this.power = powerOptions(settings) ?? DEFAULT_POWER;
@@ -176,16 +216,32 @@ class BoilerDevice extends Homey.Device {
     }
     this.history = new History(this.homey, address, this.getName(), this.t);
     this.rules = new FlowRules(this.homey, this, (error) => this.report(error));
+    const storedUuid: unknown = this.getStoreValue("peripheral_uuid");
+    const identity = {
+      address,
+      uuid: typeof storedUuid === "string" ? storedUuid : undefined,
+    };
+    const rememberUuid = (uuid: string) => {
+      if (this.stopped || identity.uuid === uuid) return;
+      identity.uuid = uuid;
+      void this.setStoreValue("peripheral_uuid", uuid).catch(() =>
+        this.report(new MonitorError("storage", "peripheral_uuid")),
+      );
+    };
+    if (pending?.uuid) rememberUuid(pending.uuid);
     this.manager = new ConnectionManager(
-      driver.radio.transport({ address }),
-      typeof id === "string" && /^[A-F0-9]{6}$/.test(id) ? id : undefined,
+      driver.radio.transport(identity, rememberUuid),
+      id,
       config,
       (event) => this.enqueue(event),
       (error) => this.report(error),
+      undefined,
+      this.homey,
     );
-    await this.configureCapabilities(driver);
+    if (id && this.debugLogging) this.log("pair", "device_initialized");
     this.enqueue();
-    this.manager.start();
+    if (this.manager.start(pending?.verified) && this.debugLogging)
+      this.log("pair", "connection_reused");
   }
 
   private async configureCapabilities(driver: BoilerDriver): Promise<void> {
@@ -204,23 +260,42 @@ class BoilerDevice extends Homey.Device {
     try {
       if (!this.hasCapability(TARGET_CONTROL))
         await this.addCapability(TARGET_CONTROL);
-      const expected = driver.manifest.capabilitiesOptions?.[TARGET_CONTROL];
-      const current: { min?: number; max?: number; step?: number } | undefined =
-        this.getCapabilityOptions(TARGET_CONTROL);
-      if (
-        expected &&
-        (current?.min !== TARGET_MIN ||
-          current?.max !== TARGET_MAX ||
-          current?.step !== 1)
-      ) {
-        await this.setCapabilityOptions(TARGET_CONTROL, expected);
-      }
       this.registerCapabilityListener(TARGET_CONTROL, (value: unknown) =>
-        this.setTargetTemperature(value),
+        this.write((manager) => manager.setTargetTemperature(value, "control")),
       );
       this.targetControl = true;
-    } catch {
-      this.report(new MonitorError("transport", "target_capability"));
+      const savedMode: unknown = this.hasCapability(MODE_CONTROL)
+        ? this.getCapabilityValue(MODE_CONTROL)
+        : undefined;
+      const stored: unknown = this.getCapabilityValue(TARGET_CONTROL);
+      if (typeof savedMode === "string") this.confirmedMode = savedMode;
+      if (
+        typeof stored === "number" &&
+        stored >= TARGET_MIN &&
+        stored <= TARGET_MAX &&
+        (!this.confirmedMode || this.confirmedMode === "manual")
+      )
+        this.confirmedTarget = stored;
+      // Clear legacy frost targets and stale controls even when monitoring is paused.
+      if (
+        typeof stored === "number" &&
+        (stored < TARGET_MIN ||
+          (typeof savedMode === "string" && savedMode !== "manual"))
+      ) {
+        const cleared = await this.updates.publish(
+          `capability_${TARGET_CONTROL}`,
+          () => this.setCapabilityValue(TARGET_CONTROL, null),
+        );
+        if (!cleared) this.hadPendingTarget = true;
+      }
+      // Share the runtime publication keys so a late migration cannot race a
+      // second update. Keep failures eligible for retry even while paused.
+      const configured = await this.updates.publish("target_options", () =>
+        this.configureTarget(savedMode === "manual"),
+      );
+      if (!configured) this.hadPendingTarget = true;
+    } catch (error) {
+      this.report(bleError(error, "target_capability"));
     }
     try {
       if (!this.hasCapability(MODE_CONTROL))
@@ -236,7 +311,9 @@ class BoilerDevice extends Homey.Device {
       )
         await this.setCapabilityOptions(MODE_CONTROL, expected);
       this.registerCapabilityListener(MODE_CONTROL, (mode: unknown) =>
-        this.setHeaterSetting("mode", { mode }),
+        this.write((manager) =>
+          manager.setHeaterSetting("mode", { mode }, "control"),
+        ),
       );
       this.modeControl = true;
     } catch {
@@ -273,6 +350,31 @@ class BoilerDevice extends Homey.Device {
       this.report(new MonitorError("transport", "heating_capability"));
     }
     try {
+      if (!this.hasCapability(QUICK_ACTION)) {
+        await this.addCapability(QUICK_ACTION);
+      }
+      const expected = driver.manifest.capabilitiesOptions?.[QUICK_ACTION];
+      const current: { uiState?: boolean } | undefined =
+        this.getCapabilityOptions(QUICK_ACTION);
+      if (expected && current?.uiState !== false)
+        await this.setCapabilityOptions(QUICK_ACTION, expected);
+      this.registerCapabilityListener(QUICK_ACTION, (value: unknown) =>
+        this.write((manager) => manager.setManualEnabled(value)),
+      );
+      this.quickAction = true;
+    } catch (error) {
+      this.report(bleError(error, "quick_action_capability"));
+    }
+    // Replace the development-only Press action after the switch is ready.
+    // Never register the old blind toggle, even if removal needs a retry.
+    if (this.quickAction && this.hasCapability(LEGACY_BUTTON)) {
+      try {
+        await this.removeCapability(LEGACY_BUTTON);
+      } catch (error) {
+        this.report(bleError(error, "remove_legacy_button"));
+      }
+    }
+    try {
       if (!this.hasCapability(POWER_ESTIMATE))
         await this.addCapability(POWER_ESTIMATE);
       const expected = driver.manifest.capabilitiesOptions?.[POWER_ESTIMATE];
@@ -295,13 +397,80 @@ class BoilerDevice extends Homey.Device {
     }
   }
 
+  private async configureTarget(writable: boolean): Promise<void> {
+    if (this.targetWritable === writable) return;
+    const expected = (this.driver as BoilerDriver).manifest
+      .capabilitiesOptions?.[TARGET_CONTROL];
+    if (!expected || typeof expected !== "object") return;
+    const current:
+      | {
+          min?: number;
+          max?: number;
+          step?: number;
+          setable?: boolean;
+          preventInsights?: boolean;
+          title?: unknown;
+        }
+      | undefined = this.getCapabilityOptions(TARGET_CONTROL);
+    if (
+      current?.min !== TARGET_MIN ||
+      current.max !== TARGET_MAX ||
+      current.step !== 1 ||
+      (current.setable !== false) !== writable ||
+      ("preventInsights" in expected &&
+        current.preventInsights !== expected.preventInsights) ||
+      ("title" in expected &&
+        JSON.stringify(current.title) !== JSON.stringify(expected.title))
+    ) {
+      await this.setCapabilityOptions(TARGET_CONTROL, {
+        ...expected,
+        setable: writable,
+      });
+    }
+    this.targetWritable = writable;
+  }
+
   async onUninit(): Promise<void> {
     this.stopped = true;
     clearTimeout(this.projectionTimer);
     this.rules?.close();
-    this.updates.close();
-    await this.manager?.stop();
-    await this.projection;
+    try {
+      await this.manager?.stop();
+      await this.projection;
+      if (this.hadPendingMode || this.hadPendingTarget)
+        await this.restoreControls();
+    } finally {
+      this.updates.close();
+    }
+  }
+
+  private async restoreControls(): Promise<void> {
+    if (this.manager) this.updateConfirmedControls(this.manager);
+    // Homey may have stored the requested values before the BLE write. Avoid
+    // treating canceled choices as confirmed controls on the next startup.
+    const restore = async (id: string, value: string | number | null) => {
+      if (this.getCapabilityValue(id) === value) return;
+      const key = `capability_${id}`;
+      this.updates.forget(key);
+      await this.updates.publish(
+        key,
+        () => this.setCapabilityValue(id, value),
+        false,
+      );
+    };
+    if (this.modeControl && this.hadPendingMode)
+      await restore(MODE_CONTROL, this.confirmedMode);
+    if (this.targetControl) {
+      this.updates.forget("target_options");
+      await this.updates.publish(
+        "target_options",
+        () => this.configureTarget(this.confirmedMode === "manual"),
+        false,
+      );
+      await restore(TARGET_CONTROL, this.confirmedTarget);
+    }
+    await restore("drazice_state", this.t("link.disconnected"));
+    this.hadPendingMode = this.hadPendingTarget = false;
   }
 
   async onSettings({
@@ -318,13 +487,19 @@ class BoilerDevice extends Homey.Device {
     const power = powerOptions(newSettings);
     if (!power) throw new Error(this.t("error.power_settings"));
     this.power = power;
-    this.diagnostic = newSettings.debug_logging === true;
+    const diagnostic = newSettings.debug_logging === true;
+    if (diagnostic !== this.diagnostic) this.diagnosticSettingsDue = 0;
+    this.diagnostic = diagnostic;
     this.showProgramEndpoints = newSettings.show_program_endpoints === true;
     await this.manager?.configure(config);
     this.enqueue();
   }
 
-  async repair(pin: () => Promise<string>, signal: AbortSignal): Promise<void> {
+  async repair(
+    pin: () => Promise<string>,
+    signal: AbortSignal,
+    trace?: PairTrace,
+  ): Promise<void> {
     if (!this.manager) throw new MonitorError("not_found");
     const stored: unknown = this.getStoreValue("client_id");
     const id =
@@ -343,6 +518,7 @@ class BoilerDevice extends Homey.Device {
         }
       },
       signal,
+      trace,
     );
   }
 
@@ -390,11 +566,25 @@ class BoilerDevice extends Homey.Device {
       event: "boiler_monitor",
       code: error.code,
       operation: error.detail,
+      ...(error.sdkCode && { sdkCode: error.sdkCode }),
     });
   }
 
   private enqueue(event?: LinkEvent): void {
     if (this.stopped) return;
+    // Record pending controls synchronously. A slow Homey projection can
+    // otherwise coalesce the queue and cancellation into one update.
+    const modePending = this.manager?.pendingMode !== undefined;
+    const targetPending = this.manager?.pendingTarget !== undefined;
+    if (
+      this.debugLogging &&
+      (modePending || targetPending) &&
+      !this.hadPendingMode &&
+      !this.hadPendingTarget
+    )
+      this.log("Control queued for reconnect");
+    this.hadPendingMode ||= modePending;
+    this.hadPendingTarget ||= targetPending;
     if (event) this.pendingEvents.push(event);
     const fresh = this.fresh();
     if (!fresh && this.lastFresh) this.pendingEvents.push("telemetry_stale");
@@ -427,19 +617,12 @@ class BoilerDevice extends Homey.Device {
     clearTimeout(this.projectionTimer);
     const manager = this.manager;
     if (!manager || this.stopped) return;
-    const { telemetry, diagnostics } = manager;
+    const { telemetry } = manager;
     const now = Date.now();
     const age = fresh ? undefined : telemetry.ageMs;
-    const signalExpiry =
-      manager.available && diagnostics.rssi
-        ? diagnostics.rssi.at + telemetry.staleMs
-        : now;
     const delay = Math.min(
-      telemetry.nextReadingChange(now) - now,
-      signalExpiry > now ? signalExpiry - now : Infinity,
-      age === undefined
-        ? Infinity
-        : FRESHNESS_LABEL_MS - (age % FRESHNESS_LABEL_MS),
+      manager.available ? telemetry.nextReadingChange(now) - now : Infinity,
+      nextAgeChange(age),
       Math.max(0, retryAt - now),
     );
     if (Number.isFinite(delay))
@@ -460,6 +643,18 @@ class BoilerDevice extends Homey.Device {
     );
   }
 
+  private updateConfirmedControls(manager: ConnectionManager): void {
+    const { mode, target } = manager.lastControls;
+    if (!mode) return;
+    this.confirmedMode = operatingModeSelection(mode.value) ?? null;
+    if (!manualMode(mode.value)) this.confirmedTarget = null;
+    else if (target)
+      this.confirmedTarget =
+        target.value >= TARGET_MIN && target.value <= TARGET_MAX
+          ? target.value
+          : null;
+  }
+
   private async project(): Promise<void> {
     const manager = this.manager;
     if (!manager || !this.address) return;
@@ -470,38 +665,58 @@ class BoilerDevice extends Homey.Device {
       manager.available && rssi && Date.now() - rssi.at < telemetry.staleMs
         ? rssi
         : undefined;
-    const diagnostic = this.diagnostic
-      ? [
-          `${this.t("diagnostic.failures")} ${diagnostics.failures}`,
-          `${this.t("diagnostic.losses")} ${diagnostics.losses}`,
-          `${this.t("diagnostic.reconnects")} ${diagnostics.reconnects}`,
-          diagnostics.latencyMs === undefined
-            ? ""
-            : `${this.t("diagnostic.latency")} ${diagnostics.latencyMs} ms`,
-          diagnostics.gatt.length
-            ? `GATT ${diagnostics.gatt.map((item) => `${item.service} [${item.characteristics.join(", ")}]`).join(" · ")}`
-            : "",
-          `${this.t("diagnostic.parameters")} ${Object.keys(samples)
-            .map((key) => this.t(`metric.${key}`))
-            .join(", ")}`,
-        ]
-          .filter(Boolean)
-          .join(" · ")
-      : this.t("diagnostic.disabled");
-    const target = samples.target?.value;
     const heating = samples.heating?.value;
+    const { pendingMode, pendingTarget } = manager;
+    const pending = [
+      pendingMode && this.t(`mode.${pendingMode}`),
+      pendingTarget !== undefined && `${pendingTarget} °C`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const link = this.t(`link.${manager.state}`);
+    const restoreMode = this.hadPendingMode && !pendingMode;
+    const restoreTarget = this.hadPendingTarget && pendingTarget === undefined;
+    if (this.debugLogging && !pending && (restoreMode || restoreTarget))
+      this.log("Control queue cleared");
+    this.hadPendingMode = pendingMode !== undefined;
+    this.hadPendingTarget = pendingTarget !== undefined;
+    this.updateConfirmedControls(manager);
+    const hasMode = !!manager.lastControls.mode;
     let visibleTarget: number | null | undefined;
-    if (samples.mode) {
-      if (!manualMode(samples.mode.value)) visibleTarget = null;
-      else if (target !== undefined)
-        visibleTarget =
-          target >= TARGET_MIN && target <= TARGET_MAX ? target : null;
+    if (
+      this.targetControl &&
+      (hasMode || pending || restoreMode || restoreTarget)
+    ) {
+      const manual = (pendingMode ?? this.confirmedMode) === "manual";
+      if (!manual) visibleTarget = null;
+      else if (pendingTarget === undefined)
+        visibleTarget = this.confirmedTarget;
+      const configured =
+        this.targetWritable === manual ||
+        (await this.updates.publish("target_options", () =>
+          this.configureTarget(manual),
+        ));
+      if (!configured) {
+        this.hadPendingTarget = true;
+        visibleTarget = null;
+      }
     }
     const values = {
       ...capabilityValues(samples, this.t),
+      ...(this.quickAction && {
+        [QUICK_ACTION]:
+          this.confirmedMode === "manual"
+            ? true
+            : this.confirmedMode === "antifreeze"
+              ? false
+              : (heating ?? null),
+      }),
       ...(this.targetControl && { [TARGET_CONTROL]: visibleTarget }),
       ...(this.modeControl && {
-        [MODE_CONTROL]: operatingModeSelection(samples.mode?.value),
+        [MODE_CONTROL]:
+          !pendingMode && (hasMode || restoreMode)
+            ? this.confirmedMode
+            : undefined,
       }),
       ...(this.thermostatActivity && {
         // Homey otherwise infers heating from the temperature gap.
@@ -513,9 +728,12 @@ class BoilerDevice extends Homey.Device {
             ? null
             : this.power[heating ? "heating" : "standby"],
       }),
-      drazice_state: this.t(`link.${manager.state}`),
+      drazice_state: pending
+        ? `${link} · ${this.t("link.pending")} · ${pending}`
+        : link,
       drazice_freshness: freshnessLabel(telemetry, this.t),
-      drazice_rssi: signal?.value,
+      // Keep the last reading on this link. Only fresh samples feed history and Flow.
+      drazice_rssi: manager.available ? (rssi?.value ?? null) : null,
     };
     const updates: Promise<boolean>[] = [];
     for (const [key, value] of Object.entries(values)) {
@@ -533,10 +751,12 @@ class BoilerDevice extends Homey.Device {
       updates.push(
         this.updates
           .publish(operation, () => this.setCapabilityValue(key, value))
-          .then(
-            (published) =>
-              !published && current !== null && current !== undefined,
-          ),
+          .then((published) => {
+            if (!published && key === MODE_CONTROL) this.hadPendingMode = true;
+            if (!published && key === TARGET_CONTROL)
+              this.hadPendingTarget = true;
+            return !published && current !== null && current !== undefined;
+          }),
       );
     }
     const blocked =
@@ -548,12 +768,14 @@ class BoilerDevice extends Homey.Device {
         this.unavailableForProjection = blocked;
       });
     } else this.updates.forget("capability_availability");
-    await this.projectSettings(samples, diagnostics.lastError, diagnostic);
+    await this.projectSettings(samples, manager);
 
     for (const event of this.pendingEvents.splice(0)) {
       // Loss invalidates edge history even if reconnect completes before projection.
       if (event === "link_lost") {
         this.previous = {};
+        this.previousSignal = undefined;
+        this.signalAt = undefined;
         this.flows = new FlowState();
       }
       await this.trigger(event);
@@ -562,6 +784,7 @@ class BoilerDevice extends Homey.Device {
 
     const history = this.history;
     if (!history) return;
+    if (!manager.available) return;
     const metrics = insightMetrics(this.live());
     if (signal) metrics.push({ key: "rssi", units: "dBm", ...signal });
     const entries: Promise<boolean>[] = [];
@@ -596,9 +819,37 @@ class BoilerDevice extends Homey.Device {
 
   private async projectSettings(
     samples: Measurements,
-    lastError: string | undefined,
-    diagnostic: string,
+    manager: ConnectionManager,
   ): Promise<void> {
+    const { diagnostics } = manager;
+    const { rssi, lastError } = diagnostics;
+    const now = performance.now();
+    const updateDiagnostics = now >= this.diagnosticSettingsDue;
+    const diagnosticsEnabled = this.diagnostic;
+    const diagnostic = !updateDiagnostics
+      ? undefined
+      : diagnosticsEnabled
+        ? [
+            `${this.t("diagnostic.failures")} ${diagnostics.failures}`,
+            `${this.t("diagnostic.losses")} ${diagnostics.losses}`,
+            `${this.t("diagnostic.reconnects")} ${diagnostics.reconnects}`,
+            manager.available && rssi
+              ? `RSSI ${rssi.value} dBm (${Math.max(0, Math.floor((Date.now() - rssi.at) / 1000))} s)`
+              : `RSSI ${this.t("diagnostic.unavailable")}`,
+            diagnostics.rssiError ?? "",
+            diagnostics.latencyMs === undefined
+              ? ""
+              : `${this.t("diagnostic.latency")} ${diagnostics.latencyMs} ms`,
+            diagnostics.gatt.length
+              ? `GATT ${diagnostics.gatt.map((item) => `${item.service} [${item.characteristics.join(", ")}]`).join(" · ")}`
+              : "",
+            `${this.t("diagnostic.parameters")} ${Object.keys(samples)
+              .map((key) => this.t(`metric.${key}`))
+              .join(", ")}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : this.t("diagnostic.disabled");
     const unavailable = this.t("diagnostic.unavailable");
     const display = (value?: number) =>
       value === undefined ? unavailable : `${value} °C`;
@@ -611,7 +862,7 @@ class BoilerDevice extends Homey.Device {
       : this.t("diagnostic.hidden");
     const mask = samples.errors?.value;
     const current = this.getSettings();
-    const average = this.manager?.telemetry.averagePower;
+    const average = manager.telemetry.averagePower;
     const patch = Object.fromEntries(
       Object.entries({
         program_endpoints: program,
@@ -619,19 +870,25 @@ class BoilerDevice extends Homey.Device {
         heater_fault:
           mask === undefined ? unavailable : faultLabel(mask, this.t),
         last_error: lastError ?? this.t("diagnostic.no_error"),
-        communication_diagnostics: diagnostic,
-        average_power: average
-          ? `${average.watts} W · ${Math.round(average.durationMs / 1000)} s`
-          : unavailable,
+        ...(updateDiagnostics && {
+          communication_diagnostics: diagnostic,
+        }),
+        ...((updateDiagnostics || !average) && {
+          average_power: average
+            ? `${average.watts} W · ${Math.round(average.durationMs / 1000)} s`
+            : unavailable,
+        }),
       }).filter(([key, value]) => current[key] !== value),
     );
-    if (!Object.keys(patch).length) {
-      this.updates.forget("diagnostic_settings");
-      return;
-    }
-    await this.updates.publish("diagnostic_settings", () =>
-      this.setSettings(patch),
-    );
+    if (Object.keys(patch).length) {
+      const published = await this.updates.publish("diagnostic_settings", () =>
+        this.setSettings(patch),
+      );
+      if (!published) return;
+    } else this.updates.forget("diagnostic_settings");
+    // A failed publication must remain eligible for the projection retry.
+    if (updateDiagnostics && this.diagnostic === diagnosticsEnabled)
+      this.diagnosticSettingsDue = now + DIAGNOSTIC_SETTINGS_MS;
   }
 
   private async observe(samples: Measurements): Promise<void> {
@@ -700,7 +957,11 @@ class BoilerDevice extends Homey.Device {
       Date.now() - current.at < (this.manager?.telemetry.staleMs ?? 0)
     ) {
       this.signalAt = current.at;
-      if (this.previousSignal) {
+      if (
+        this.previousSignal &&
+        current.at - this.previousSignal.at <
+          (this.manager?.telemetry.staleMs ?? 0)
+      ) {
         for (const args of (await this.rules?.read("signal_low")) ?? []) {
           const limit = args.limit;
           if (
@@ -719,27 +980,35 @@ class BoilerDevice extends Homey.Device {
       this.previousSignal = current;
     }
 
-    const updated = (["upper", "lower", "heating"] as const).some(
-      (field) => samples[field]?.at !== previous[field]?.at,
-    );
-    if (!updated) return;
-    for (const [id, rising] of [
-      ["temperature_above", true],
-      ["temperature_below", false],
-    ] as const) {
-      const args = await this.rules?.read(id);
-      if (!args) continue;
-      const rules = args.map(threshold).filter((rule) => rule !== undefined);
-      for (const match of this.flows.thresholds(rules, this.live(), rising)) {
-        await this.trigger(id, { temperature: match.value }, match);
+    const probesChanged =
+      samples.upper !== previous.upper || samples.lower !== previous.lower;
+    const heatingChanged = samples.heating !== previous.heating;
+    if (!probesChanged && !heatingChanged) return;
+    if (probesChanged) {
+      for (const [id, rising] of [
+        ["temperature_above", true],
+        ["temperature_below", false],
+      ] as const) {
+        const args = await this.rules?.read(id);
+        if (!args) continue;
+        const rules = args.map(threshold).filter((rule) => rule !== undefined);
+        const live = this.manager?.telemetry;
+        for (const match of this.flows.thresholds(
+          rules,
+          { upper: live?.reading("upper"), lower: live?.reading("lower") },
+          rising,
+        )) {
+          await this.trigger(id, { temperature: match.value }, match);
+        }
       }
     }
+    if (!heatingChanged) return;
     const args = await this.rules?.read("heating_duration");
     if (!args) return;
     const rules = args.map(duration).filter((rule) => rule !== undefined);
     for (const match of this.flows.heating(
       rules,
-      this.live().heating,
+      this.manager?.telemetry.reading("heating"),
       this.manager?.telemetry.staleMs ?? 0,
     )) {
       await this.trigger("heating_duration", { minutes: match.elapsed }, match);

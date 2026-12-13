@@ -5,6 +5,76 @@ import { verify } from "../src/manager";
 import { BoilerSimulator, textFrame } from "./boiler-simulator";
 
 describe("boiler session", () => {
+  it.each([
+    { mode: "1", enabled: true, hdo: "0", expected: "1" },
+    { mode: "2", enabled: true, hdo: "1", expected: "2" },
+    { mode: "2", enabled: false, hdo: "1", expected: "5" },
+    { mode: "5", enabled: false, hdo: "1", expected: "5" },
+    { mode: "5", enabled: true, hdo: "0", expected: "1" },
+    { mode: "5", enabled: true, hdo: "1", expected: "2" },
+  ])(
+    "applies Quick Action $enabled in mode $mode with HDO $hdo only when needed",
+    async ({ mode, enabled, hdo, expected }) => {
+      const boiler = new BoilerSimulator();
+      boiler.bonds.add("FE1234");
+      boiler.values.set(Op.mode, mode);
+      boiler.values.set(Op.hdo, hdo);
+      const session = new BoilerSession(boiler, vi.fn());
+      try {
+        await session.open(vi.fn());
+        await session.authenticate("FE1234");
+        for (let i = 0; i < 2; i++) {
+          expect((await session.setManualEnabled(enabled)).confirmed).toBe(
+            true,
+          );
+          expect(boiler.values.get(Op.mode)).toBe(expected);
+        }
+        expect(
+          boiler.operations.filter((op) => op === Op.setMode),
+        ).toHaveLength(mode === expected ? 0 : 1);
+      } finally {
+        await session.close();
+      }
+    },
+  );
+
+  it("preserves SMART selected on the heater during the quick action HDO read", async () => {
+    const boiler = new BoilerSimulator();
+    boiler.bonds.add("FE1234");
+    boiler.values.set(Op.mode, "5");
+    const session = new BoilerSession(
+      {
+        async open(onFrame, onLoss, signal) {
+          const link = await boiler.open(onFrame, onLoss, signal);
+          return {
+            ...link,
+            async write(frame) {
+              if (frame.readUInt16LE() === Op.hdo)
+                boiler.values.set(Op.mode, "3");
+              await link.write(frame);
+            },
+          };
+        },
+      },
+      vi.fn(),
+    );
+    try {
+      await session.open(vi.fn());
+      await session.authenticate("FE1234");
+      const start = boiler.operations.length;
+      const result = await session.setManualEnabled(true);
+      expect(result.samples.mode?.value).toBe("smart");
+      expect(boiler.operations.slice(start)).toEqual([
+        Op.mode,
+        Op.hdo,
+        Op.mode,
+      ]);
+      expect(boiler.values.get(Op.mode)).toBe("3");
+    } finally {
+      await session.close();
+    }
+  });
+
   it("resumes optional polling after the last field when the time budget runs out", async () => {
     vi.useFakeTimers({ toFake: ["performance"] });
     const boiler = new BoilerSimulator();
@@ -147,7 +217,8 @@ describe("boiler session", () => {
     );
     expect(pin).toHaveBeenCalledOnce();
     await session.close();
-    await verify(boiler, "FE1234", pin, vi.fn());
+    const verified = await verify(boiler, "FE1234", pin, vi.fn());
+    await verified.session.close();
     expect(pin).toHaveBeenCalledOnce();
     expect(boiler.active).toBe(false);
   });
@@ -189,21 +260,31 @@ describe("boiler session", () => {
     expect(boiler.active).toBe(false);
   });
 
-  it("reports a reply timeout even when the fault mask and mode are valid", async () => {
+  it("pairs after a correct PIN when a setpoint reply is missing but fault status and mode are valid", async () => {
     const boiler = new BoilerSimulator();
-    boiler.bonds.add("FE1234");
     boiler.ignore.add(Op.target);
     const report = vi.fn();
-    await expect(
-      verify(boiler, "FE1234", vi.fn(), report),
-    ).rejects.toMatchObject({
-      code: "protocol",
-      detail: "pair_telemetry",
-    });
+    const pins = vi.fn(async () => "1234");
+    const verified = await verify(boiler, "FE1234", pins, report);
+    await verified.session.close();
+    expect(pins).toHaveBeenCalledOnce();
+    expect(boiler.operations).toContain(Op.heating);
     expect(report).toHaveBeenCalledWith(
       expect.objectContaining({ code: "timeout", detail: "target:reply" }),
     );
     expect(boiler.active).toBe(false);
+  });
+
+  it("reports a missing PIN result without sending the PIN again", async () => {
+    const boiler = new BoilerSimulator();
+    boiler.ignore.add(Op.pin);
+    await expect(
+      verify(boiler, "FE1234", async () => "1234", vi.fn()),
+    ).rejects.toMatchObject({
+      code: "timeout",
+      detail: "pin_result_reply",
+    });
+    expect(boiler.operations).toEqual([Op.identify, Op.pin]);
   });
 
   it("lets cancellation or link loss interrupt the PIN wait", async () => {

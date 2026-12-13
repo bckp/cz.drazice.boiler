@@ -25,7 +25,7 @@ To watch the pairing log, run the app in development mode on the selected test H
 ./node_modules/.bin/homey app run --remote
 ```
 
-Keep the terminal open during pairing. Look for lines that contain `pair`. They show the Bluetooth connection, authentication, and which readings arrived. Press Control-C to end the debug session. The CLI removes the debug app when you end the session.
+For pairing logs, enable [pairing diagnostics](docs/troubleshooting.md) before you start the app. Keep the terminal open during pairing. Look for lines that contain `pair`. They show the Bluetooth connection, authentication, and which readings arrived. Press Control-C to end the debug session. The CLI removes the debug app when you end the session.
 
 ## Release version
 
@@ -45,7 +45,13 @@ If Homey creates an English release note, add its Czech translation in `.homeych
 
 The device shows link state and freshness separately. If data are stale, the freshness field shows their age, for example `5 min old`. The device keeps the last displayed readings. The app’s Flow cards and Insights use fresh readings only.
 
-In MANUAL or MANUAL HDO mode, set the target from 40 to 80 °C in whole degrees. Use the temperature control in the device or the **Set target temperature** Flow action. Homey reads the stored target before it reports success.
+In MANUAL or MANUAL HDO mode, set the target from 40 to 80 °C in whole degrees. Use the temperature control in the device or the **Set target temperature** Flow action. Homey reads the stored target to confirm the change.
+
+The Manual / Frost protection quick action switches between these two modes. On selects Manual and preserves HDO. Off selects Frost protection. In other modes the switch shows heating activity and refuses changes. The tile color always follows actual heating.
+
+By default, changes require a connection. To keep device screen changes during a short outage, enable **Apply changes after reconnecting** in the device settings. Homey keeps the latest mode and target separately in memory for up to five minutes. The connection status shows pending changes. After reconnecting, Homey reads the mode first. It applies the target only in Manual or Manual HDO. Flow actions and the quick action always require a connection.
+
+To discard pending changes, disable the option or pause monitoring. Repair, failed authentication and app shutdown also clear the queue.
 
 The app updates the average to one decimal place when both probes give fresh readings. The upper and lower readings stay visible as separate values. The device tile uses the current heating state from the heater and requires Homey 13.5.0 or later. The thermostat stays neutral when the heater is idle or the heating state is unknown.
 
@@ -61,7 +67,7 @@ Estimated power uses the heating state to select 2,200 W while heating and 1 W i
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Temperature            | Upper probe, lower probe, average and manual/HDO target. Current and configured PROG setpoints appear in the device settings.                                                     |
 | Heating and schedules  | Heating active, operating mode including both HDO variants, HDO decoder enablement and actual low tariff, holiday status and schedule, anti-legionella enablement where supported |
-| Diagnostics            | Reported model, heater faults, anode voltage, configured volume, heater clock, link state, signal at connection and telemetry age                                                 |
+| Diagnostics            | Reported model, heater faults, anode voltage, configured volume, heater clock, link state, BLE signal strength and telemetry age                                                  |
 | Insights               | Valid numeric readings and selected booleans, including heating. Energy is the resettable device counter in kWh. Use the external meter as the Energy source if fitted            |
 | Flow and Advanced Flow | Changes to either probe or the average. Probe thresholds, heating activity, mode, faults, Bluetooth link, freshness and signal strength.                                          |
 | Conditions and actions | Heating, temperature thresholds, link availability, freshness, fault and mode. Use actions to change heater settings, refresh telemetry, or reconnect.                            |
@@ -74,4 +80,10 @@ Example Flow for commissioning. **Upper sensor crossed above 75 °C → send a n
 - [Troubleshooting and diagnostics](docs/troubleshooting.md)
 - [Safety and external device examples](docs/safety.md)
 
-Radovan Kepák maintains this unofficial integration. Contact [Homey app support](mailto:homey@kepakovi.cz) for help. The app source uses the MIT license. Protocol research comes from Luboš Doležel and the ESPHome project contributors. See the [reference and licensing notes](docs/protocol.md#sources-and-licensing).
+## Credits and support
+
+Radovan Kepák maintains this unofficial integration. Contact [Homey app support](mailto:homey@kepakovi.cz) for help.
+
+Thanks to [@shaarkys](https://github.com/shaarkys) for the Bluetooth session reuse, control recovery and regression tests in [PR #1](https://github.com/bckp/cz.drazice.boiler/pull/1).
+
+The app source uses the MIT license. Protocol research comes from Luboš Doležel and the ESPHome project contributors. See the [reference and licensing notes](docs/protocol.md#sources-and-licensing).

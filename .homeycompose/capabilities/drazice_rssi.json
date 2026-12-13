@@ -1,8 +1,8 @@
 {
   "type": "number",
   "title": {
-    "en": "BLE signal at connection",
-    "cs": "Síla BLE signálu při připojení"
+    "en": "Last BLE signal strength",
+    "cs": "Poslední síla signálu BLE"
   },
   "getable": true,
   "setable": false,

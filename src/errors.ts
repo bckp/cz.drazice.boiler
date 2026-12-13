@@ -16,6 +16,7 @@ export type ErrorCode =
   | "temperature_range"
   | "manual_mode_required"
   | "invalid_mode"
+  | "quick_action_mode"
   | "invalid_setting"
   | "program_range"
   | "holiday_range"
@@ -27,9 +28,33 @@ export class MonitorError extends Error {
   constructor(
     readonly code: ErrorCode,
     readonly detail?: string,
+    readonly sdkCode?: string,
   ) {
     super(code);
   }
+}
+
+export function bleError(error: unknown, operation: string): MonitorError {
+  if (error instanceof MonitorError) return error;
+  const code =
+    typeof error === "object" && error !== null && "code" in error
+      ? error.code
+      : undefined;
+  const message = error instanceof Error ? error.message : "";
+  const safeCode = [code, message].find(
+    (value): value is string =>
+      typeof value === "string" &&
+      /^(?:BT_[A-Z_]{1,40}|E(?:TIMEDOUT|BUSY|IO|CONNRESET))$/.test(value),
+  );
+  const timedOut =
+    safeCode === "BT_TIMEOUT" ||
+    safeCode === "ETIMEDOUT" ||
+    /\b(?:BT[_ -]|Bluetooth )?timeout\b/i.test(message);
+  return new MonitorError(
+    timedOut ? "timeout" : "transport",
+    `${operation}:sdk`,
+    safeCode,
+  );
 }
 
 export function asMonitorError(error: unknown): MonitorError {

@@ -23,7 +23,7 @@
     "holidayDuration": "Holiday duration",
     "firmware": "Firmware version",
     "board": "Board revision",
-    "rssi": "BLE signal at connection",
+    "rssi": "BLE signal strength",
     "lastUpdate": "Last complete update (UTC)",
     "state": "BLE connection",
     "freshness": "Telemetry freshness",
@@ -64,6 +64,7 @@
     "Er09": "High water temperature"
   },
   "link": {
+    "pending": "Pending change",
     "disconnected": "Disconnected",
     "connecting": "Connecting",
     "authenticating": "Authenticating",
@@ -97,8 +98,8 @@
   "pair": {
     "title": "Pair water heater",
     "repair": "Repair Bluetooth pairing",
-    "intro": "Close the manufacturer app before scanning. Select your heater by name or Bluetooth address.",
-    "repair_intro": "Close the manufacturer app, then reconnect to verify or renew the stored pairing.",
+    "intro": "Disconnect other Bluetooth clients before scanning. Select your heater by name or Bluetooth address.",
+    "repair_intro": "Disconnect other Bluetooth clients, then reconnect to verify or renew the stored pairing.",
     "scan": "Scan nearby devices",
     "connect": "Connect",
     "unnamed": "Unnamed BLE device",
@@ -106,6 +107,8 @@
     "likely": "Matching service",
     "empty": "No new devices found.",
     "working": "Checking the connection…",
+    "authorizing": "Waiting for the heater to confirm the PIN…",
+    "reading": "Connected. Checking heater readings…",
     "pin": "Enter the PIN shown on the heater now.",
     "submit": "Verify PIN",
     "scanning": "Scanning for devices…"
@@ -133,6 +136,7 @@
     "power_settings": "Enter 1 to 10,000 W for heating and 0 to 100 W for standby. Standby power cannot exceed heating power.",
     "no_reading": "The required telemetry is unavailable or stale.",
     "invalid_mode": "Select an available operating mode.",
+    "quick_action_mode": "In this mode the switch only shows heating activity. Use the mode selector to change modes.",
     "invalid_setting": "Select on or off.",
     "program_range": "Enter whole program temperatures from 10 to 80 °C. The low temperature must be lower than the high temperature.",
     "holiday_range": "Use 0 to 365 days until the start and 1 to 365 days for the duration.",

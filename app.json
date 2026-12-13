@@ -32,6 +32,14 @@
     "name": "Radovan Kepák",
     "email": "homey@kepakovi.cz"
   },
+  "contributors": {
+    "developers": [
+      {
+        "name": "shaarkys",
+        "website": "https://github.com/shaarkys"
+      }
+    ]
+  },
   "source": "https://github.com/bckp/cz.drazice.boiler",
   "bugs": {
     "url": "https://github.com/bckp/cz.drazice.boiler/issues"
@@ -498,8 +506,8 @@
             "name": "rssi",
             "type": "number",
             "title": {
-              "en": "BLE signal at connection",
-              "cs": "Síla BLE signálu při připojení"
+              "en": "BLE signal strength",
+              "cs": "Síla signálu BLE"
             },
             "example": -82
           }
@@ -1145,13 +1153,14 @@
         "drazice_holiday",
         "drazice_holiday_start",
         "drazice_holiday_duration",
-        "drazice_rssi"
+        "drazice_rssi",
+        "drazice_manual"
       ],
       "capabilitiesOptions": {
         "target_temperature.average": {
           "title": {
-            "en": "Manual target",
-            "cs": "Cíl ručního režimu"
+            "en": "Target temperature",
+            "cs": "Cílová teplota"
           },
           "min": 40,
           "max": 80,
@@ -1206,6 +1215,9 @@
         },
         "drazice_heating": {
           "uiState": true
+        },
+        "drazice_manual": {
+          "uiState": false
         },
         "measure_power": {
           "title": {
@@ -1307,6 +1319,19 @@
           "label": {
             "en": "Pause monitoring for the manufacturer app",
             "cs": "Pozastavit monitoring pro aplikaci výrobce"
+          },
+          "value": false
+        },
+        {
+          "id": "queue_controls",
+          "type": "checkbox",
+          "label": {
+            "en": "Apply changes after reconnecting",
+            "cs": "Použít změny po obnovení spojení"
+          },
+          "hint": {
+            "en": "Homey keeps the last mode and target temperature from the device screen for up to 5 minutes. This excludes Flow and Quick Action.",
+            "cs": "Homey si nejvýše 5 minut pamatuje poslední režim a cílovou teplotu z obrazovky bojleru. Netýká se Flow ani rychlé akce."
           },
           "value": false
         },
@@ -1675,6 +1700,20 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/clock.svg"
     },
+    "drazice_manual": {
+      "type": "boolean",
+      "title": {
+        "en": "Manual / Frost protection",
+        "cs": "Ruční / Ochrana před mrazem"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "toggle",
+      "uiQuickAction": true,
+      "uiState": false,
+      "icon": "/assets/capabilities/mode.svg"
+    },
     "drazice_mode": {
       "type": "string",
       "title": {
@@ -1714,8 +1753,8 @@
     "drazice_rssi": {
       "type": "number",
       "title": {
-        "en": "BLE signal at connection",
-        "cs": "Síla BLE signálu při připojení"
+        "en": "Last BLE signal strength",
+        "cs": "Poslední síla signálu BLE"
       },
       "getable": true,
       "setable": false,

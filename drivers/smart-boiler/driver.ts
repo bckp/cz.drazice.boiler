@@ -1,8 +1,12 @@
-import Homey from "homey";
 import { randomUUID } from "node:crypto";
+import Homey from "homey";
 import { clientId } from "../../src/codec";
 import { HomeyRadio, addressKey, type Candidate } from "../../src/homey-ble";
-import { verify } from "../../src/manager";
+import {
+  verify,
+  type PairTrace,
+  type VerifiedConnection,
+} from "../../src/manager";
 import { asMonitorError, MonitorError } from "../../src/errors";
 import { Pairing } from "../../src/pairing";
 import type BoilerDevice from "./device";
@@ -12,42 +16,88 @@ type PairDevice = {
   data: { id: string };
   store: { ticket: string };
 };
-const TICKET_MS = 120_000;
+const HANDOFF_MS = 60_000;
+type PendingDevice = {
+  ticket: string;
+  uuid?: string;
+  id: string;
+  verified: VerifiedConnection;
+  timer: ReturnType<Homey.Homey["setTimeout"]>;
+};
 
 class BoilerDriver extends Homey.Driver {
   radio!: HomeyRadio;
   private readonly claims = new Set<string>();
-  private readonly tickets = new Map<
-    string,
-    { address: string; id: string; expires: number }
-  >();
+  private readonly pending = new Map<string, PendingDevice>();
+  private stopped = false;
+  private readonly shutdown = new AbortController();
 
   async onInit(): Promise<void> {
     this.radio = new HomeyRadio(this.homey.ble);
   }
 
-  private duplicate(address: string): boolean {
-    this.expireTickets();
-    return (
-      this.claims.has(address) ||
-      [...this.tickets.values()].some((ticket) => ticket.address === address) ||
-      this.getDevices().some((device) => device.getData().id === address)
+  async onUninit(): Promise<void> {
+    this.stopped = true;
+    this.shutdown.abort();
+    const pending = [...this.pending.values()];
+    this.pending.clear();
+    await Promise.all(
+      pending.map(({ timer, verified }) => {
+        this.homey.clearTimeout(timer);
+        return verified.session.close().catch(this.reportPairError);
+      }),
     );
   }
 
-  private expireTickets(): void {
-    const now = Date.now();
-    for (const [key, value] of this.tickets)
-      if (value.expires <= now) this.tickets.delete(key);
+  takeTicket(ticket: unknown, address: string): PendingDevice | undefined {
+    const pending = this.pending.get(address);
+    if (!pending || pending.ticket !== ticket) return;
+    this.pending.delete(address);
+    this.homey.clearTimeout(pending.timer);
+    return pending;
   }
 
-  takeTicket(key: unknown, address: string): string | undefined {
-    this.expireTickets();
-    if (typeof key !== "string") return undefined;
-    const ticket = this.tickets.get(key);
-    if (ticket?.address !== address) return undefined;
-    this.tickets.delete(key);
-    return ticket.id;
+  private duplicate(address: string): boolean {
+    return (
+      this.claims.has(address) ||
+      this.pending.has(address) ||
+      this.getDevices().some(
+        (device) => addressKey(device.getData().id) === address,
+      )
+    );
+  }
+
+  private get debugLogging(): boolean {
+    return this.homey.env?.DRAZICE_DEBUG === "1";
+  }
+
+  private readonly reportPairError = (error: unknown): void => {
+    if (!this.debugLogging) return;
+    const failure = asMonitorError(error);
+    this.log(
+      "pair",
+      failure.code,
+      ...[failure.detail, failure.sdkCode].filter(Boolean),
+    );
+  };
+
+  private pairing<T>(session: Homey.Driver.PairSession): Pairing<T> {
+    return new Pairing((status) => {
+      // The device payload is fetched only when the view is ready to create it.
+      const event = status.state === "done" ? { state: status.state } : status;
+      void session.emit("pair_update", event).catch(() => {
+        if (this.debugLogging) this.log("pair", "view_disconnected");
+      });
+    });
+  }
+
+  private trace<T>(pairing: Pairing<T>): PairTrace {
+    return (stage, detail) => {
+      if (stage === "authenticated") pairing.authenticated();
+      if (!this.debugLogging) return;
+      if (detail) this.log("pair", stage, detail);
+      else this.log("pair", stage);
+    };
   }
 
   private bind<T>(session: Homey.Driver.PairSession, pairing: Pairing<T>) {
@@ -66,10 +116,10 @@ class BoilerDriver extends Homey.Driver {
   }
 
   async onPair(session: Homey.Driver.PairSession): Promise<void> {
-    const pairing = new Pairing<PairDevice>();
+    const pairing = this.pairing<PairDevice>(session);
     const localized = this.bind(session, pairing);
-    const debug = this.homey.env?.DRAZICE_DEBUG === "1";
     let candidates = new Map<string, Candidate>();
+    const clientIds = new Map<string, string>();
     session.setHandler("scan", async () => {
       try {
         candidates = new Map(
@@ -96,30 +146,32 @@ class BoilerDriver extends Homey.Driver {
         pairing.start(async (pin, signal) => {
           this.claims.add(address);
           try {
-            const id = clientId();
-            await verify(
-              this.radio.transport(candidate),
+            const id = clientIds.get(address) ?? clientId();
+            clientIds.set(address, id);
+            let uuid = candidate.uuid;
+            const verified = await verify(
+              this.radio.transport(candidate, (selected) => {
+                uuid = selected;
+              }),
               id,
               pin,
-              (error) => {
-                if (debug) this.log("pair", error.code, error.detail);
-              },
-              signal,
-              debug
-                ? (stage, detail) => {
-                    if (detail) this.log("pair", stage, detail);
-                    else this.log("pair", stage);
-                  }
-                : undefined,
+              this.reportPairError,
+              AbortSignal.any([signal, this.shutdown.signal]),
+              this.trace(pairing),
             );
-            if (signal.aborted) throw new MonitorError("disconnected");
+            if (signal.aborted || this.stopped) {
+              await verified.session.close().catch(this.reportPairError);
+              throw new MonitorError("disconnected");
+            }
             const ticket = randomUUID();
-            this.tickets.set(ticket, {
-              address,
-              id,
-              expires: Date.now() + TICKET_MS,
-            });
-            if (debug) this.log("pair", "device_ready");
+            const timer = this.homey.setTimeout(() => {
+              const expired = this.takeTicket(ticket, address);
+              if (!expired) return;
+              if (this.debugLogging) this.log("pair", "handoff_expired");
+              void expired.verified.session.close().catch(this.reportPairError);
+            }, HANDOFF_MS);
+            this.pending.set(address, { ticket, id, uuid, verified, timer });
+            if (this.debugLogging) this.log("pair", "device_ready");
             return {
               name: candidate.label || this.homey.__("pair.default_name"),
               data: { id: address },
@@ -139,12 +191,16 @@ class BoilerDriver extends Homey.Driver {
     session: Homey.Driver.PairSession,
     device: BoilerDevice,
   ): Promise<void> {
-    const pairing = new Pairing<boolean>();
+    const pairing = this.pairing<boolean>(session);
     const localized = this.bind(session, pairing);
     session.setHandler("pair_start", async () => {
       try {
         pairing.start(async (pin, signal) => {
-          await device.repair(pin, signal);
+          await device.repair(
+            pin,
+            AbortSignal.any([signal, this.shutdown.signal]),
+            this.trace(pairing),
+          );
           return true;
         });
       } catch (error) {

@@ -46,6 +46,14 @@ export function averageTemperature(samples: Measurements): number | undefined {
   if (upper && lower) return Math.round((upper.value + lower.value) * 5) / 10;
 }
 
+// Keep the timer and the age shown on screen on the same boundaries.
+export function nextAgeChange(ageMs: number | undefined): number {
+  if (ageMs === undefined) return Infinity;
+  const unit =
+    ageMs < 3_600_000 ? 60_000 : ageMs < 86_400_000 ? 3_600_000 : 86_400_000;
+  return unit - (ageMs % unit);
+}
+
 export function freshnessLabel(telemetry: Telemetry, t: Translate): string {
   const status = telemetry.status();
   if (status === "fresh" || status === "waiting")

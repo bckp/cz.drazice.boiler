@@ -22,6 +22,7 @@ import {
   supportsAntiLegionella,
   type Field,
   type HeaterSetting,
+  type Mode,
   type Reply,
   type Values,
 } from "./codec";
@@ -41,11 +42,11 @@ export type Collection = {
   samples: Measurements;
   invalid: Field[];
   errors: MonitorError[];
-  statusTimeout?: MonitorError;
 };
 export type Gatt = { service: string; characteristics: string[] };
 export type Link = {
   rssi?: { value: number; at: number };
+  readRssi?(): Promise<Link["rssi"]>;
   gatt: Gatt[];
   write(frame: Buffer): Promise<void>;
   close(): Promise<void>;
@@ -55,11 +56,12 @@ export type Transport = {
     onFrame: (frame: Buffer) => void,
     onLoss: () => void,
     signal: AbortSignal,
+    report?: (error: MonitorError) => void,
   ): Promise<Link>;
 };
 
 const COMMAND_GAP_MS = 110;
-const AUTH_RESPONSE_MS = 2_000;
+const AUTH_RESPONSE_MS = 4_000;
 const CORE_RESPONSE_MS = 4_000;
 const OPTIONAL_RESPONSE_MS = 1_200;
 const OPTIONAL_RETRY_MS = 300_000;
@@ -81,7 +83,9 @@ export class BoilerSession {
   private uid = 0;
   private nextWrite = 0;
   private closed = false;
+  private closing?: Promise<void>;
   private accepted = false;
+  private onLoss?: () => void;
   private readonly abort = new AbortController();
   private readonly due = new Map<Field, number>();
   private optionalIndex = 0;
@@ -92,30 +96,46 @@ export class BoilerSession {
 
   constructor(
     private readonly transport: Transport,
-    private readonly report: (error: MonitorError) => void,
-    private readonly traceRead?: (detail: string) => void,
+    private report: (error: MonitorError) => void,
+    private traceRead?: (detail: string) => void,
   ) {}
 
   async open(onLoss: () => void): Promise<Link> {
+    this.onLoss = onLoss;
     const link = await this.transport.open(
       (frame) => this.receive(frame),
-      () => {
-        this.pending?.reject(new MonitorError("disconnected"));
-        this.abort.abort();
-        onLoss();
-      },
+      () => this.linkLost(),
       this.abort.signal,
+      this.report,
     );
     this.link = link;
-    if (this.closed) {
+    if (this.closed || this.abort.signal.aborted) {
       await link.close();
       throw new MonitorError("disconnected");
     }
     return link;
   }
 
+  private linkLost(): void {
+    if (this.abort.signal.aborted) return;
+    this.pending?.reject(new MonitorError("disconnected"));
+    this.abort.abort();
+    this.onLoss?.();
+  }
+
+  adopt(
+    report: (error: MonitorError) => void,
+    onLoss: () => void,
+  ): Link | undefined {
+    if (!this.accepted || this.closed || this.abort.signal.aborted) return;
+    this.report = report;
+    this.traceRead = undefined;
+    this.onLoss = onLoss;
+    return this.link;
+  }
+
   private receive(frame: Buffer): void {
-    if (this.closed) return;
+    if (this.closed || this.abort.signal.aborted) return;
     try {
       const reply = { ...decode(frame), at: Date.now() };
       if (this.accepted && reply.op === Op.clock) {
@@ -140,6 +160,7 @@ export class BoilerSession {
     match: Pending["match"],
     ms: number,
     field?: Field,
+    beforeWrite?: () => void,
   ): Promise<Received> {
     if (this.pending) throw new MonitorError("busy");
     if (!this.link || this.closed) throw new MonitorError("disconnected");
@@ -147,8 +168,24 @@ export class BoilerSession {
     if (delay > 0) await wait(delay, undefined, { signal: this.abort.signal });
     if (this.closed || this.abort.signal.aborted)
       throw new MonitorError("disconnected");
+    // A buffered request may have expired or been replaced during the command gap.
+    beforeWrite?.();
+    let matched: Received | undefined;
     const response = new Promise<Received>((resolve, reject) => {
-      this.pending = { match, resolve, reject };
+      let settled = false;
+      this.pending = {
+        match,
+        resolve: (reply) => {
+          if (settled) return;
+          settled = true;
+          matched = reply;
+          resolve(reply);
+        },
+        reject: (error) => {
+          settled = true;
+          reject(error);
+        },
+      };
     });
     // Notifications can arrive before the SDK write settles, including errors.
     void response.catch(() => {});
@@ -158,9 +195,24 @@ export class BoilerSession {
     let writtenAt: number | undefined;
     let receivedAt: number | undefined;
     try {
-      await this.link.write(frame);
+      try {
+        await this.link.write(frame);
+      } catch (error) {
+        // A matched readback or rejection can arrive before an SDK timeout.
+        // Retire that transport, but keep the boiler's definitive response.
+        if (
+          !this.accepted ||
+          !matched ||
+          (field !== "mode" && field !== "target" && matched.op !== Op.reject)
+        )
+          throw error;
+        this.linkLost();
+        this.report(asMonitorError(error));
+        return matched;
+      }
       if (trace) writtenAt = performance.now();
-      const received = await deadline(response, ms, "reply");
+      // The SDK often finishes the write after the boiler replies.
+      const received = matched ?? (await deadline(response, ms, "reply"));
       if (trace) receivedAt = performance.now();
       return received;
     } finally {
@@ -188,11 +240,23 @@ export class BoilerSession {
     id: string,
     getPin?: () => Promise<string>,
   ): Promise<void> {
-    const reply = await this.exchange(
-      identityRequest(id),
-      (message) => message.op === Op.bonded || message.op === Op.pin,
-      AUTH_RESPONSE_MS,
-    );
+    const identify = () =>
+      this.exchange(
+        identityRequest(id),
+        (message) => message.op === Op.bonded || message.op === Op.pin,
+        AUTH_RESPONSE_MS,
+      );
+    const reply = await identify().catch((error: unknown) => {
+      if (
+        error instanceof MonitorError &&
+        error.code === "timeout" &&
+        error.detail === "reply"
+      )
+        return identify().catch((retry: unknown) => {
+          throw this.authFailure(retry, "identify_reply");
+        });
+      throw this.authFailure(error, "identify_reply");
+    });
     if (reply.op === Op.pin) {
       if (!getPin) throw new MonitorError("pin_required");
       let pin: string;
@@ -210,7 +274,9 @@ export class BoilerSession {
           message.op === Op.pinResult ||
           (message.op === Op.reject && rejectionUid(message) === uid),
         AUTH_RESPONSE_MS,
-      );
+      ).catch((error: unknown) => {
+        throw this.authFailure(error, "pin_result_reply");
+      });
       if (result.op === Op.reject) throw new MonitorError("pin_invalid");
       const outcome = payload(result);
       if (!/^\d+$/.test(outcome))
@@ -218,6 +284,17 @@ export class BoilerSession {
       if (Number(outcome) !== 1) throw new MonitorError("pin_invalid");
     }
     this.accepted = true;
+  }
+
+  private authFailure(error: unknown, detail: string): MonitorError {
+    const failure = asMonitorError(error);
+    return failure.code === "timeout" && failure.detail === "reply"
+      ? new MonitorError("timeout", detail)
+      : failure;
+  }
+
+  readRssi(): Promise<Link["rssi"]> | undefined {
+    return this.link?.readRssi?.();
   }
 
   private async waitForPin(getPin: () => Promise<string>): Promise<string> {
@@ -260,6 +337,7 @@ export class BoilerSession {
   private async writeSetting(
     request: (uid: number) => Buffer,
     operation: string,
+    beforeWrite?: () => void,
   ): Promise<Received> {
     const uid = this.nextUid();
     try {
@@ -269,6 +347,8 @@ export class BoilerSession {
           (message.op === Op.confirm && confirmationUid(message) === uid) ||
           (message.op === Op.reject && rejectionUid(message) === uid),
         SETTING_RESPONSE_MS,
+        undefined,
+        beforeWrite,
       );
       if (reply.op === Op.reject) throw new MonitorError("rejected", operation);
       return reply;
@@ -280,23 +360,63 @@ export class BoilerSession {
     }
   }
 
-  async setTarget(temperature: number): Promise<{
+  async setTarget(
+    temperature: number,
+    knownTarget?: number,
+    beforeWrite?: () => void,
+  ): Promise<{
     mode: Sample<"mode">;
     target: Sample<"target">;
   }> {
     if (!this.accepted) throw new MonitorError("pin_required");
     const mode = await this.read("mode");
     if (!manualMode(mode.value)) throw new MonitorError("manual_mode_required");
-    const current = await this.read("target");
-    if (current.value === temperature) return { mode, target: current };
+    // Never use a cached value to confirm a command or bypass the mode check.
+    if (knownTarget === undefined || knownTarget === temperature) {
+      const current = await this.read("target");
+      if (current.value === temperature) return { mode, target: current };
+    }
     await this.writeSetting(
       (uid) => setTargetRequest(temperature, uid),
       "set_target",
+      beforeWrite,
     );
     return { mode, target: await this.read("target") };
   }
 
-  async applySetting(setting: HeaterSetting): Promise<SettingReadback> {
+  async setManualEnabled(enabled: boolean): Promise<SettingReadback> {
+    if (!this.accepted) throw new MonitorError("pin_required");
+    // Read inside the write queue. The mode may have changed since the last poll.
+    const mode = await this.read("mode");
+    if (!enabled && manualMode(mode.value)) return this.writeMode("antifreeze");
+    if (!enabled || mode.value !== "antifreeze")
+      return { samples: { mode }, confirmed: true };
+    const hdo = await this.read("hdo");
+    // The local controls may have selected an automatic mode during the HDO read.
+    const current = await this.read("mode");
+    if (current.value !== "antifreeze")
+      return { samples: { mode: current, hdo }, confirmed: true };
+    return this.writeMode(modeWithHdo("manual", hdo.value), hdo);
+  }
+
+  private async writeMode(
+    expected: Mode,
+    hdo?: Sample<"hdo">,
+    beforeWrite?: () => void,
+  ): Promise<SettingReadback> {
+    await this.writeSetting(
+      (uid) => settingRequest(Op.setMode, uid, modes.indexOf(expected)),
+      "mode",
+      beforeWrite,
+    );
+    const mode = await this.read("mode");
+    return { samples: { mode, hdo }, confirmed: mode.value === expected };
+  }
+
+  async applySetting(
+    setting: HeaterSetting,
+    beforeWrite?: () => void,
+  ): Promise<SettingReadback> {
     if (!this.accepted) throw new MonitorError("pin_required");
     const write = (op: number, ...values: number[]) =>
       this.writeSetting(
@@ -311,9 +431,13 @@ export class BoilerSession {
             ? await this.read("hdo")
             : undefined;
         const expected = modeWithHdo(setting.mode, hdo?.value ?? false);
-        await write(Op.setMode, modes.indexOf(expected));
-        const mode = await this.read("mode");
-        return { samples: { mode, hdo }, confirmed: mode.value === expected };
+        if (beforeWrite) {
+          // A lost confirmation can leave the heater in the requested mode already.
+          const mode = await this.read("mode");
+          if (mode.value === expected)
+            return { samples: { mode, hdo }, confirmed: true };
+        }
+        return this.writeMode(expected, hdo, beforeWrite);
       }
       case "hdo": {
         await write(Op.setHdo, Number(setting.enabled));
@@ -439,17 +563,20 @@ export class BoilerSession {
     }
   }
 
-  async collectCore(includeProbes = true): Promise<Collection> {
+  async collectCore(
+    includeProbes = true,
+    known?: Measurements,
+    yieldToWrite?: () => boolean,
+  ): Promise<Collection> {
     if (!this.accepted) throw new MonitorError("pin_required");
-    const collection: Collection = { samples: {}, invalid: [], errors: [] };
-
+    const collection: Collection = {
+      samples: { ...known },
+      invalid: [],
+      errors: [],
+    };
     for (const field of statusFields) {
-      await this.capture(collection, field);
-      const error = collection.errors.at(-1);
-      if (error?.code === "timeout") {
-        collection.statusTimeout = error;
-        return collection;
-      }
+      if (!known?.[field]) await this.capture(collection, field);
+      if (yieldToWrite?.()) break;
     }
     if (!includeProbes) return collection;
 
@@ -465,6 +592,7 @@ export class BoilerSession {
         collection.invalid.push(field);
         continue;
       }
+      if (yieldToWrite?.()) continue;
       const previousErrors = collection.errors.length;
       await this.capture(collection, field);
       if (collection.errors[previousErrors]?.code === "timeout")
@@ -476,12 +604,13 @@ export class BoilerSession {
   async collectOptional(
     period = OPTIONAL_PERIOD_MS,
     budget = Infinity,
+    yieldToWrite?: () => boolean,
   ): Promise<Collection> {
     if (!this.accepted) throw new MonitorError("pin_required");
     const collection: Collection = { samples: {}, invalid: [], errors: [] };
     const stopAt = performance.now() + budget;
     for (let scanned = 0; scanned < optional.length; scanned++) {
-      if (performance.now() >= stopAt) break;
+      if (performance.now() >= stopAt || yieldToWrite?.()) break;
       const field = optional[this.optionalIndex]!;
       this.optionalIndex = (this.optionalIndex + 1) % optional.length;
       if (field === "clock" || Date.now() < (this.due.get(field) ?? 0))
@@ -509,9 +638,12 @@ export class BoilerSession {
   }
 
   async close(): Promise<void> {
-    this.closed = true;
-    this.abort.abort();
-    this.pending?.reject(new MonitorError("disconnected"));
-    await this.link?.close();
+    if (!this.closed) {
+      this.closed = true;
+      this.abort.abort();
+      this.pending?.reject(new MonitorError("disconnected"));
+      this.closing = this.link?.close();
+    }
+    await this.closing;
   }
 }
