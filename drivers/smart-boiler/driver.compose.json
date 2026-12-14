@@ -1,7 +1,19 @@
 {
   "name": {
     "en": "OKHE SMART water heater",
-    "cs": "Bojler OKHE SMART"
+    "cs": "Bojler OKHE SMART",
+    "nl": "OKHE SMART-boiler",
+    "de": "OKHE SMART Warmwasserspeicher",
+    "fr": "Chauffe-eau OKHE SMART",
+    "it": "Scaldacqua OKHE SMART",
+    "sv": "OKHE SMART varmvattenberedare",
+    "no": "OKHE SMART varmtvannsbereder",
+    "es": "Termo OKHE SMART",
+    "da": "OKHE SMART vandvarmer",
+    "ru": "Водонагреватель OKHE SMART",
+    "pl": "Podgrzewacz wody OKHE SMART",
+    "ko": "OKHE SMART 온수기",
+    "ar": "سخّان الماء OKHE SMART"
   },
   "class": "waterheater",
   "platforms": ["local"],
@@ -35,7 +47,19 @@
     "target_temperature.average": {
       "title": {
         "en": "Target temperature",
-        "cs": "Cílová teplota"
+        "cs": "Cílová teplota",
+        "nl": "Streeftemperatuur",
+        "de": "Solltemperatur",
+        "fr": "Température de consigne",
+        "it": "Temperatura desiderata",
+        "sv": "Måltemperatur",
+        "no": "Måltemperatur",
+        "es": "Temperatura objetivo",
+        "da": "Måltemperatur",
+        "ru": "Заданная температура",
+        "pl": "Temperatura zadana",
+        "ko": "목표 온도",
+        "ar": "درجة الحرارة المطلوبة"
       },
       "min": 40,
       "max": 80,
@@ -46,7 +70,19 @@
     "measure_temperature.average": {
       "title": {
         "en": "Average water temperature",
-        "cs": "Průměrná teplota vody"
+        "cs": "Průměrná teplota vody",
+        "nl": "Gemiddelde watertemperatuur",
+        "de": "Mittlere Wassertemperatur",
+        "fr": "Température moyenne de l’eau",
+        "it": "Temperatura media dell’acqua",
+        "sv": "Genomsnittlig vattentemperatur",
+        "no": "Gjennomsnittlig vanntemperatur",
+        "es": "Temperatura media del agua",
+        "da": "Gennemsnitlig vandtemperatur",
+        "ru": "Средняя температура воды",
+        "pl": "Średnia temperatura wody",
+        "ko": "평균 수온",
+        "ar": "متوسط درجة حرارة الماء"
       },
       "decimals": 1,
       "preventInsights": true
@@ -54,27 +90,96 @@
     "heater_operation_mode.drazice": {
       "title": {
         "en": "Operating mode",
-        "cs": "Provozní režim"
+        "cs": "Provozní režim",
+        "nl": "Bedrijfsmodus",
+        "de": "Betriebsart",
+        "fr": "Mode de fonctionnement",
+        "it": "Modalità di funzionamento",
+        "sv": "Driftläge",
+        "no": "Driftsmodus",
+        "es": "Modo de funcionamiento",
+        "da": "Driftstilstand",
+        "ru": "Режим работы",
+        "pl": "Tryb pracy",
+        "ko": "작동 모드",
+        "ar": "وضع التشغيل"
       },
       "values": [
         {
           "id": "manual",
-          "title": { "en": "Manual", "cs": "Ruční" }
+          "title": {
+            "en": "Manual",
+            "cs": "Ruční",
+            "nl": "Handmatig",
+            "de": "Manuell",
+            "fr": "Manuel",
+            "it": "Manuale",
+            "sv": "Manuellt",
+            "no": "Manuell",
+            "es": "Manual",
+            "da": "Manuel",
+            "ru": "Ручной",
+            "pl": "Ręczny",
+            "ko": "수동",
+            "ar": "يدوي"
+          }
         },
         {
           "id": "smart",
-          "title": { "en": "Smart", "cs": "SMART" }
+          "title": {
+            "en": "Smart",
+            "cs": "SMART",
+            "nl": "Slim",
+            "de": "Smart",
+            "fr": "Intelligent",
+            "it": "Smart",
+            "sv": "Smart",
+            "no": "Smart",
+            "es": "Inteligente",
+            "da": "Smart",
+            "ru": "Умный",
+            "pl": "Inteligentny",
+            "ko": "스마트",
+            "ar": "ذكي"
+          }
         },
         {
           "id": "antifreeze",
           "title": {
             "en": "Frost protection",
-            "cs": "Ochrana před mrazem"
+            "cs": "Ochrana před mrazem",
+            "nl": "Vorstbeveiliging",
+            "de": "Frostschutz",
+            "fr": "Hors gel",
+            "it": "Antigelo",
+            "sv": "Frostskydd",
+            "no": "Frostsikring",
+            "es": "Antihielo",
+            "da": "Frostsikring",
+            "ru": "Защита от замерзания",
+            "pl": "Ochrona przed mrozem",
+            "ko": "동파 방지",
+            "ar": "الحماية من التجمد"
           }
         },
         {
           "id": "program",
-          "title": { "en": "Program", "cs": "Program" }
+          "title": {
+            "en": "Program",
+            "cs": "Program",
+            "nl": "Programma",
+            "de": "Programm",
+            "fr": "Programme",
+            "it": "Programma",
+            "sv": "Program",
+            "no": "Program",
+            "es": "Programa",
+            "da": "Program",
+            "ru": "Программа",
+            "pl": "Program",
+            "ko": "프로그램",
+            "ar": "البرنامج"
+          }
         }
       ],
       "preventInsights": true
@@ -86,12 +191,42 @@
       "uiState": false
     },
     "measure_power": {
-      "title": { "en": "Estimated power", "cs": "Odhadovaný příkon" },
+      "title": {
+        "en": "Estimated power",
+        "cs": "Odhadovaný příkon",
+        "nl": "Geschat vermogen",
+        "de": "Geschätzte Leistung",
+        "fr": "Puissance estimée",
+        "it": "Potenza stimata",
+        "sv": "Uppskattad effekt",
+        "no": "Anslått effekt",
+        "es": "Potencia estimada",
+        "da": "Anslået effekt",
+        "ru": "Расчётная мощность",
+        "pl": "Szacowana moc",
+        "ko": "예상 소비 전력",
+        "ar": "القدرة التقديرية"
+      },
       "approximated": true,
       "decimals": 1
     },
     "thermostat_mode.average": {
-      "title": { "en": "Heating activity", "cs": "Stav ohřevu" },
+      "title": {
+        "en": "Heating activity",
+        "cs": "Stav ohřevu",
+        "nl": "Verwarmingsactiviteit",
+        "de": "Heizaktivität",
+        "fr": "État de chauffe",
+        "it": "Stato del riscaldamento",
+        "sv": "Uppvärmningsstatus",
+        "no": "Oppvarmingsstatus",
+        "es": "Estado del calentamiento",
+        "da": "Opvarmningsstatus",
+        "ru": "Состояние нагрева",
+        "pl": "Stan grzania",
+        "ko": "가열 상태",
+        "ar": "حالة التسخين"
+      },
       "uiComponent": null,
       "setable": false,
       "preventInsights": true
@@ -99,21 +234,57 @@
     "measure_temperature.upper": {
       "title": {
         "en": "Upper water temperature",
-        "cs": "Horní teplota vody"
+        "cs": "Horní teplota vody",
+        "nl": "Watertemperatuur boven",
+        "de": "Wassertemperatur oben",
+        "fr": "Température de l’eau en haut",
+        "it": "Temperatura dell’acqua in alto",
+        "sv": "Vattentemperatur upptill",
+        "no": "Vanntemperatur øverst",
+        "es": "Temperatura superior del agua",
+        "da": "Vandtemperatur øverst",
+        "ru": "Температура воды вверху",
+        "pl": "Temperatura wody u góry",
+        "ko": "상부 수온",
+        "ar": "درجة حرارة الماء في الأعلى"
       },
       "preventInsights": true
     },
     "measure_temperature.lower": {
       "title": {
         "en": "Lower water temperature",
-        "cs": "Spodní teplota vody"
+        "cs": "Spodní teplota vody",
+        "nl": "Watertemperatuur onder",
+        "de": "Wassertemperatur unten",
+        "fr": "Température de l’eau en bas",
+        "it": "Temperatura dell’acqua in basso",
+        "sv": "Vattentemperatur nedtill",
+        "no": "Vanntemperatur nederst",
+        "es": "Temperatura inferior del agua",
+        "da": "Vandtemperatur nederst",
+        "ru": "Температура воды внизу",
+        "pl": "Temperatura wody na dole",
+        "ko": "하부 수온",
+        "ar": "درجة حرارة الماء في الأسفل"
       },
       "preventInsights": true
     },
     "measure_voltage.anode": {
       "title": {
         "en": "Anode voltage",
-        "cs": "Napětí anody"
+        "cs": "Napětí anody",
+        "nl": "Anodespanning",
+        "de": "Anodenspannung",
+        "fr": "Tension de l’anode",
+        "it": "Tensione dell’anodo",
+        "sv": "Anodspänning",
+        "no": "Anodespenning",
+        "es": "Tensión del ánodo",
+        "da": "Anodespænding",
+        "ru": "Напряжение на аноде",
+        "pl": "Napięcie anody",
+        "ko": "양극 전압",
+        "ar": "جهد المصعد"
       },
       "preventInsights": true,
       "decimals": 3

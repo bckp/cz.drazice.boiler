@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Manual/HDO setpoint",
-    "cs": "Cílová teplota ručního režimu / HDO"
+    "cs": "Cílová teplota ručního režimu / HDO",
+    "nl": "Streeftemperatuur handmatig/HDO",
+    "de": "Solltemperatur Manuell/HDO",
+    "fr": "Consigne manuelle/HDO",
+    "it": "Temperatura impostata manuale/HDO",
+    "sv": "Börvärde manuellt/HDO",
+    "no": "Innstilt temperatur manuelt/HDO",
+    "es": "Consigna manual/HDO",
+    "da": "Indstillet temperatur manuelt/HDO",
+    "ru": "Заданная температура в ручном режиме/HDO",
+    "pl": "Temperatura zadana w trybie ręcznym/HDO",
+    "ko": "수동/HDO 설정 온도",
+    "ar": "درجة الحرارة المحددة للوضع اليدوي أو HDO"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/temperature.svg",
   "units": {
     "en": "°C",
-    "cs": "°C"
+    "cs": "°C",
+    "nl": "°C",
+    "de": "°C",
+    "fr": "°C",
+    "it": "°C",
+    "sv": "°C",
+    "no": "°C",
+    "es": "°C",
+    "da": "°C",
+    "ru": "°C",
+    "pl": "°C",
+    "ko": "°C",
+    "ar": "°C"
   },
   "decimals": 1
 }

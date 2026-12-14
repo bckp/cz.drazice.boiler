@@ -178,9 +178,9 @@ it("shows the age of stale telemetry and keeps the incomplete state visible", ()
     "freshness.waiting": "Waiting for telemetry",
     "freshness.partial": "Incomplete",
     "freshness.under_one_minute": "<1 min old",
-    "freshness.minutes_old": "min old",
-    "freshness.hours_old": "h old",
-    "freshness.days_old": "d old",
+    "freshness.minutes_old": "%n min old",
+    "freshness.hours_old": "%n h old",
+    "freshness.days_old": "%n d old",
   };
   const label = () => freshnessLabel(telemetry, (key) => translations[key]!);
   expect(label()).toBe("Waiting for telemetry");
@@ -192,6 +192,21 @@ it("shows the age of stale telemetry and keeps the incomplete state visible", ()
   expect(label()).toBe("Incomplete · <1 min old");
   now += 5 * 60_000;
   expect(label()).toBe("5 min old");
+  for (const [language, expected] of [
+    ["de", "Vor 5 Min."],
+    ["ko", "5분 전"],
+    ["ar", "منذ 5 د"],
+  ]) {
+    const { freshness } = JSON.parse(
+      readFileSync(`locales/${language}.json`, "utf8"),
+    );
+    expect(
+      freshnessLabel(
+        telemetry,
+        (key) => freshness[key.slice("freshness.".length)],
+      ),
+    ).toBe(expected);
+  }
   now += 55 * 60_000;
   expect(label()).toBe("1 h old");
   now += 23 * 60 * 60_000;

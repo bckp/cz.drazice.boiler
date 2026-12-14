@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Heater name",
-    "cs": "Název bojleru"
+    "cs": "Název bojleru",
+    "nl": "Boilernaam",
+    "de": "Speichername",
+    "fr": "Nom du chauffe-eau",
+    "it": "Nome dello scaldacqua",
+    "sv": "Beredarens namn",
+    "no": "Berederens navn",
+    "es": "Nombre del termo",
+    "da": "Vandvarmerens navn",
+    "ru": "Название водонагревателя",
+    "pl": "Nazwa podgrzewacza",
+    "ko": "온수기 이름",
+    "ar": "اسم السخّان"
   },
   "getable": true,
   "setable": false,

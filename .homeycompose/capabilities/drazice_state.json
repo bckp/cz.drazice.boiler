@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "BLE connection",
-    "cs": "Připojení BLE"
+    "cs": "Připojení BLE",
+    "nl": "BLE-verbinding",
+    "de": "BLE-Verbindung",
+    "fr": "Connexion BLE",
+    "it": "Connessione BLE",
+    "sv": "BLE-anslutning",
+    "no": "BLE-tilkobling",
+    "es": "Conexión BLE",
+    "da": "BLE-forbindelse",
+    "ru": "Соединение BLE",
+    "pl": "Połączenie BLE",
+    "ko": "BLE 연결",
+    "ar": "اتصال BLE"
   },
   "getable": true,
   "setable": false,

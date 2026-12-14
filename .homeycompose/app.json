@@ -7,11 +7,35 @@
   "platforms": ["local"],
   "name": {
     "en": "Dražice SMART",
-    "cs": "Dražice SMART"
+    "cs": "Dražice SMART",
+    "nl": "Dražice SMART",
+    "de": "Dražice SMART",
+    "fr": "Dražice SMART",
+    "it": "Dražice SMART",
+    "sv": "Dražice SMART",
+    "no": "Dražice SMART",
+    "es": "Dražice SMART",
+    "da": "Dražice SMART",
+    "ru": "Dražice SMART",
+    "pl": "Dražice SMART",
+    "ko": "Dražice SMART",
+    "ar": "Dražice SMART"
   },
   "description": {
     "en": "Water temperature and heating control over Bluetooth.",
-    "cs": "Teplota vody a řízení ohřevu přes Bluetooth."
+    "cs": "Teplota vody a řízení ohřevu přes Bluetooth.",
+    "nl": "Watertemperatuur en verwarming regelen via Bluetooth.",
+    "de": "Wassertemperatur und Heizung über Bluetooth steuern.",
+    "fr": "Réglez la température de l’eau et le chauffage via Bluetooth.",
+    "it": "Controlla temperatura dell’acqua e riscaldamento via Bluetooth.",
+    "sv": "Styr vattentemperatur och uppvärmning via Bluetooth.",
+    "no": "Styr vanntemperatur og oppvarming via Bluetooth.",
+    "es": "Controla la temperatura del agua y el calentamiento por Bluetooth.",
+    "da": "Styr vandtemperatur og opvarmning via Bluetooth.",
+    "ru": "Управление температурой воды и нагревом по Bluetooth.",
+    "pl": "Steruj temperaturą wody i grzaniem przez Bluetooth.",
+    "ko": "Bluetooth로 수온과 가열을 제어하세요.",
+    "ar": "تحكّم في درجة حرارة الماء والتسخين عبر Bluetooth."
   },
   "category": ["climate"],
   "permissions": ["homey:wireless:ble"],

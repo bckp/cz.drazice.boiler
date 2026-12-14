@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Reported faults",
-    "cs": "Hlášené závady"
+    "cs": "Hlášené závady",
+    "nl": "Gemelde storingen",
+    "de": "Gemeldete Störungen",
+    "fr": "Défauts signalés",
+    "it": "Guasti segnalati",
+    "sv": "Rapporterade fel",
+    "no": "Rapporterte feil",
+    "es": "Averías notificadas",
+    "da": "Rapporterede fejl",
+    "ru": "Обнаруженные неисправности",
+    "pl": "Zgłoszone usterki",
+    "ko": "보고된 오류",
+    "ar": "الأعطال المبلّغ عنها"
   },
   "getable": true,
   "setable": false,

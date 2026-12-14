@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "Low tariff available",
-    "cs": "Nízký tarif dostupný"
+    "cs": "Nízký tarif dostupný",
+    "nl": "Laag tarief beschikbaar",
+    "de": "Niedertarif verfügbar",
+    "fr": "Tarif réduit disponible",
+    "it": "Tariffa ridotta disponibile",
+    "sv": "Lågtaxa tillgänglig",
+    "no": "Lavtariff tilgjengelig",
+    "es": "Tarifa reducida disponible",
+    "da": "Lav tarif tilgængelig",
+    "ru": "Доступен льготный тариф",
+    "pl": "Dostępna niska taryfa",
+    "ko": "저렴한 전기 요금 적용 중",
+    "ar": "التعرفة المخفضة متاحة"
   },
   "getable": true,
   "setable": false,

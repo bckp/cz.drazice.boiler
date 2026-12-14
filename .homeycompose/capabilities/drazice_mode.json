@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Operating mode",
-    "cs": "Provozní režim"
+    "cs": "Provozní režim",
+    "nl": "Bedrijfsmodus",
+    "de": "Betriebsart",
+    "fr": "Mode de fonctionnement",
+    "it": "Modalità di funzionamento",
+    "sv": "Driftläge",
+    "no": "Driftsmodus",
+    "es": "Modo de funcionamiento",
+    "da": "Driftstilstand",
+    "ru": "Режим работы",
+    "pl": "Tryb pracy",
+    "ko": "작동 모드",
+    "ar": "وضع التشغيل"
   },
   "getable": true,
   "setable": false,

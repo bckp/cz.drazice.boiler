@@ -80,9 +80,9 @@
     "partial": "Neúplná",
     "stale": "Neaktuální údaje",
     "under_one_minute": "<1 min stará",
-    "minutes_old": "min stará",
-    "hours_old": "h stará",
-    "days_old": "d stará"
+    "minutes_old": "%n min stará",
+    "hours_old": "%n h stará",
+    "days_old": "%n d stará"
   },
   "diagnostic": {
     "failures": "Neúspěšné požadavky",

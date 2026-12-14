@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Board revision",
-    "cs": "Revize desky"
+    "cs": "Revize desky",
+    "nl": "Printplaatversie",
+    "de": "Platinenversion",
+    "fr": "Révision de la carte",
+    "it": "Revisione della scheda",
+    "sv": "Kretskortsversion",
+    "no": "Kretskortversjon",
+    "es": "Revisión de la placa",
+    "da": "Printkortversion",
+    "ru": "Ревизия платы",
+    "pl": "Wersja płytki",
+    "ko": "기판 버전",
+    "ar": "إصدار اللوحة"
   },
   "getable": true,
   "setable": false,

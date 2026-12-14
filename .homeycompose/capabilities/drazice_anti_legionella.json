@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "Anti-legionella enabled",
-    "cs": "Ochrana proti legionelle zapnutá"
+    "cs": "Ochrana proti legionelle zapnutá",
+    "nl": "Legionellapreventie ingeschakeld",
+    "de": "Legionellenschutz aktiviert",
+    "fr": "Protection anti-légionelles activée",
+    "it": "Antilegionella attiva",
+    "sv": "Legionellaskydd aktiverat",
+    "no": "Legionellabeskyttelse aktivert",
+    "es": "Antilegionela activada",
+    "da": "Legionellabeskyttelse aktiveret",
+    "ru": "Защита от легионеллы включена",
+    "pl": "Ochrona przed Legionellą włączona",
+    "ko": "레지오넬라 방지 기능 사용",
+    "ar": "الوقاية من الليجيونيلا مفعّلة"
   },
   "getable": true,
   "setable": false,

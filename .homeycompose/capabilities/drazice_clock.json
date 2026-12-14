@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Heater clock",
-    "cs": "Hodiny bojleru"
+    "cs": "Hodiny bojleru",
+    "nl": "Boilerklok",
+    "de": "Speicheruhr",
+    "fr": "Horloge du chauffe-eau",
+    "it": "Orologio dello scaldacqua",
+    "sv": "Beredarens klocka",
+    "no": "Berederens klokke",
+    "es": "Reloj del termo",
+    "da": "Vandvarmerens ur",
+    "ru": "Часы водонагревателя",
+    "pl": "Zegar podgrzewacza",
+    "ko": "온수기 시계",
+    "ar": "ساعة السخّان"
   },
   "getable": true,
   "setable": false,

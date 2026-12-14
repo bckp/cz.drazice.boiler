@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "HDO decoder enabled",
-    "cs": "Dekodér HDO zapnutý"
+    "cs": "Dekodér HDO zapnutý",
+    "nl": "HDO-decoder ingeschakeld",
+    "de": "HDO-Decoder aktiviert",
+    "fr": "Décodeur HDO activé",
+    "it": "Decodificatore HDO attivo",
+    "sv": "HDO-avkodare aktiverad",
+    "no": "HDO-dekoder aktivert",
+    "es": "Decodificador HDO activado",
+    "da": "HDO-dekoder aktiveret",
+    "ru": "Декодер HDO включён",
+    "pl": "Dekoder HDO włączony",
+    "ko": "HDO 디코더 사용",
+    "ar": "مفكك ترميز HDO مفعّل"
   },
   "getable": true,
   "setable": false,

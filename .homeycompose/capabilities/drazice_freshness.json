@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Telemetry freshness",
-    "cs": "Aktuálnost telemetrie"
+    "cs": "Aktuálnost telemetrie",
+    "nl": "Actualiteit van meetgegevens",
+    "de": "Aktualität der Messwerte",
+    "fr": "Actualité des mesures",
+    "it": "Aggiornamento delle letture",
+    "sv": "Mätvärdenas aktualitet",
+    "no": "Målingenes aktualitet",
+    "es": "Vigencia de los datos",
+    "da": "Målingernes aktualitet",
+    "ru": "Актуальность данных",
+    "pl": "Aktualność pomiarów",
+    "ko": "측정 데이터 경과 시간",
+    "ar": "حداثة بيانات القياس"
   },
   "getable": true,
   "setable": false,

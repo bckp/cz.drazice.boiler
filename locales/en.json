@@ -80,9 +80,9 @@
     "partial": "Incomplete",
     "stale": "Stale data",
     "under_one_minute": "<1 min old",
-    "minutes_old": "min old",
-    "hours_old": "h old",
-    "days_old": "d old"
+    "minutes_old": "%n min old",
+    "hours_old": "%n h old",
+    "days_old": "%n d old"
   },
   "diagnostic": {
     "failures": "Failed requests",

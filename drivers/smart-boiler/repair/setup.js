@@ -38,7 +38,8 @@
         option.value = candidate.id;
         const marker = candidate.likely ? ` · ${Homey.__("pair.likely")}` : "";
         const address = candidate.id.match(/../g).join(":").toUpperCase();
-        option.textContent = `${candidate.name} · ${address}${marker}`;
+        // Keep the address in byte order even in right-to-left text.
+        option.textContent = `${candidate.name} · \u2066${address}\u2069${marker}`;
         select.append(option);
       }
       select.hidden = !candidates.length;

@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "Manual / Frost protection",
-    "cs": "Ruční / Ochrana před mrazem"
+    "cs": "Ruční / Ochrana před mrazem",
+    "nl": "Handmatig / Vorstbeveiliging",
+    "de": "Manuell / Frostschutz",
+    "fr": "Manuel / Hors gel",
+    "it": "Manuale / Antigelo",
+    "sv": "Manuellt / Frostskydd",
+    "no": "Manuell / Frostsikring",
+    "es": "Manual / Antihielo",
+    "da": "Manuel / Frostsikring",
+    "ru": "Ручной / Защита от замерзания",
+    "pl": "Ręczny / Ochrona przed mrozem",
+    "ko": "수동 / 동파 방지",
+    "ar": "يدوي / الحماية من التجمد"
   },
   "getable": true,
   "setable": true,

@@ -4,6 +4,8 @@ Local Bluetooth LE monitoring and control for Dražice OKHE SMART water heaters.
 
 Homey reads the two water temperatures, the manual setpoint, the heating state, the operating mode, faults, and energy since reset. See [the protocol field table](docs/protocol.md) for other readings and units.
 
+The app includes translations for [all 13 Homey languages](https://support.homey.app/hc/en-us/articles/25187728752924-Supported-languages-in-Homey) and Czech. Homey controls which languages you can select.
+
 ## Install on a test Homey Pro
 
 Use a BLE-capable Homey Pro with firmware 13.5.0 or later. Use Node.js 24 LTS on the development computer. Homey runs the app on Node.js 22. Use the pinned Homey CLI from the lockfile. Run these commands in Fish.
@@ -31,7 +33,7 @@ For pairing logs, enable [pairing diagnostics](docs/troubleshooting.md) before y
 
 Run `npm run publish-app` to publish with the Homey CLI and synchronize the version files. If you update the version outside that command, run `npm run sync-version`. The script takes the version from `.homeycompose/app.json`.
 
-If Homey creates an English release note, add its Czech translation in `.homeychangelog.json`.
+If Homey creates an English release note, translate it into the other 13 languages in `.homeychangelog.json`.
 
 ## Pair a heater
 

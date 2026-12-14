@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Energy since reset",
-    "cs": "Spotřeba od resetu"
+    "cs": "Spotřeba od resetu",
+    "nl": "Energie sinds reset",
+    "de": "Energie seit dem Zurücksetzen",
+    "fr": "Énergie depuis la remise à zéro",
+    "it": "Energia dall’ultimo azzeramento",
+    "sv": "Energi sedan nollställning",
+    "no": "Energi siden nullstilling",
+    "es": "Energía desde el reinicio",
+    "da": "Energi siden nulstilling",
+    "ru": "Энергия с момента сброса",
+    "pl": "Energia od wyzerowania",
+    "ko": "초기화 이후 에너지 사용량",
+    "ar": "الطاقة المستهلكة منذ إعادة الضبط"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/energy.svg",
   "units": {
     "en": "kWh",
-    "cs": "kWh"
+    "cs": "kWh",
+    "nl": "kWh",
+    "de": "kWh",
+    "fr": "kWh",
+    "it": "kWh",
+    "sv": "kWh",
+    "no": "kWh",
+    "es": "kWh",
+    "da": "kWh",
+    "ru": "kWh",
+    "pl": "kWh",
+    "ko": "kWh",
+    "ar": "kWh"
   },
   "decimals": 3
 }

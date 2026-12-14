@@ -1,17 +1,38 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { capabilityValues } from "../src/presentation";
 
 const read = (name: string) => readFileSync(name, "utf8");
-type LanguageTree = { [key: string]: string | LanguageTree };
-function keys(tree: LanguageTree, prefix = ""): string[] {
-  return Object.entries(tree)
-    .flatMap(([key, value]) =>
-      typeof value === "string"
-        ? [prefix + key]
-        : keys(value, prefix + key + "."),
-    )
-    .sort();
+const languages = "en nl de fr it sv no es da ru pl ko ar cs".split(" ");
+
+function placeholders(text: string) {
+  const args = text.match(/\[\[\w+\]\]|%n/g) ?? [];
+  const conditions = text.match(/!\{\{[^|{}]+\|[^|{}]+\}\}/g) ?? [];
+  return { args: args.sort(), conditions: conditions.length };
+}
+
+function localeStructure(language: string) {
+  return JSON.parse(read(`locales/${language}.json`), (key, value) => {
+    if (typeof value !== "string") return value;
+    expect(value, `${language}: ${key}`).toMatch(/\S/);
+    return placeholders(value);
+  });
+}
+
+function checkLabels(value: unknown, path: string) {
+  if (!value || typeof value !== "object") return;
+  if ("en" in value && typeof value.en === "string") {
+    const expected = placeholders(value.en);
+    for (const language of languages) {
+      const label = (value as Record<string, string>)[language];
+      const location = `${path}.${language}`;
+      expect(label, location).toMatch(/\S/);
+      expect(placeholders(label!), location).toEqual(expected);
+    }
+    return;
+  }
+  for (const [key, child] of Object.entries(value))
+    checkLabels(child, `${path}.${key}`);
 }
 
 it("defines every projected capability and keeps custom sensors read-only", () => {
@@ -104,7 +125,7 @@ it("offers frost protection and keeps manual controls at 40–80 °C", () => {
   ).toMatchObject({ min: 40, max: 80, step: 1 });
   expect(
     driver.capabilitiesOptions["heater_operation_mode.drazice"].values,
-  ).toContainEqual({ id: "antifreeze", title: label });
+  ).toContainEqual({ id: "antifreeze", title: expect.objectContaining(label) });
   const action = (id: string) =>
     flow.actions.find((card: { id: string }) => card.id === id);
   expect(action("set_target_temperature").args[0]).toMatchObject({
@@ -113,7 +134,7 @@ it("offers frost protection and keeps manual controls at 40–80 °C", () => {
   });
   expect(action("set_operating_mode").args[0].values).toContainEqual({
     id: "antifreeze",
-    label,
+    label: expect.objectContaining(label),
   });
 });
 
@@ -174,10 +195,33 @@ it("places the system mode picker after the temperature control with the same ch
   );
 });
 
-it("keeps matching locale keys and pairing and repair scripts", () => {
-  const en = JSON.parse(read("locales/en.json")) as LanguageTree;
-  const cs = JSON.parse(read("locales/cs.json")) as LanguageTree;
-  expect(keys(en)).toEqual(keys(cs));
+it("includes matching app messages and store descriptions in all languages", () => {
+  const en = localeStructure("en");
+  for (const language of languages) {
+    expect(localeStructure(language), language).toEqual(en);
+    expect(
+      read(language === "en" ? "README.txt" : `README.${language}.txt`),
+    ).toMatch(/\S/);
+  }
+});
+
+it("preserves translated labels, Flow arguments and condition variants", () => {
+  const capabilities = ".homeycompose/capabilities";
+  for (const file of [
+    ".homeychangelog.json",
+    ".homeycompose/app.json",
+    "drivers/smart-boiler/driver.compose.json",
+    "drivers/smart-boiler/driver.settings.compose.json",
+    "drivers/smart-boiler/driver.flow.compose.json",
+    ...readdirSync(capabilities)
+      .filter((name) => name.endsWith(".json"))
+      .map((name) => `${capabilities}/${name}`),
+    "app.json",
+  ])
+    checkLabels(JSON.parse(read(file)), file);
+});
+
+it("keeps matching pairing and repair scripts", () => {
   expect(read("drivers/smart-boiler/pair/setup.js")).toBe(
     read("drivers/smart-boiler/repair/setup.js"),
   );

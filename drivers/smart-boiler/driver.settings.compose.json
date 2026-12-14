@@ -4,14 +4,38 @@
     "type": "number",
     "label": {
       "en": "Polling interval",
-      "cs": "Interval dotazování"
+      "cs": "Interval dotazování",
+      "nl": "Uitleesinterval",
+      "de": "Abfrageintervall",
+      "fr": "Intervalle de lecture",
+      "it": "Intervallo di lettura",
+      "sv": "Avläsningsintervall",
+      "no": "Avlesningsintervall",
+      "es": "Intervalo de consulta",
+      "da": "Aflæsningsinterval",
+      "ru": "Интервал опроса",
+      "pl": "Odstęp między odczytami",
+      "ko": "조회 간격",
+      "ar": "فترة الاستعلام"
     },
     "value": 10,
     "min": 5,
     "max": 300,
     "units": {
       "en": "s",
-      "cs": "s"
+      "cs": "s",
+      "nl": "s",
+      "de": "s",
+      "fr": "s",
+      "it": "s",
+      "sv": "s",
+      "no": "s",
+      "es": "s",
+      "da": "s",
+      "ru": "с",
+      "pl": "s",
+      "ko": "s",
+      "ar": "s"
     }
   },
   {
@@ -19,18 +43,54 @@
     "type": "number",
     "label": {
       "en": "Telemetry age limit",
-      "cs": "Maximální stáří telemetrie"
+      "cs": "Maximální stáří telemetrie",
+      "nl": "Maximale leeftijd van meetgegevens",
+      "de": "Höchstalter der Messwerte",
+      "fr": "Âge maximal des mesures",
+      "it": "Età massima delle letture",
+      "sv": "Högsta ålder på mätvärden",
+      "no": "Aldersgrense for målinger",
+      "es": "Antigüedad máxima de los datos",
+      "da": "Maksimal alder på målinger",
+      "ru": "Срок актуальности данных",
+      "pl": "Maksymalny wiek pomiarów",
+      "ko": "측정 데이터 유효 시간",
+      "ar": "مدة صلاحية بيانات القياس"
     },
     "hint": {
       "en": "Use at least twice the polling interval.",
-      "cs": "Použijte alespoň dvojnásobek intervalu dotazování."
+      "cs": "Použijte alespoň dvojnásobek intervalu dotazování.",
+      "nl": "Kies minstens tweemaal het uitleesinterval.",
+      "de": "Wähle mindestens das doppelte Abfrageintervall.",
+      "fr": "Utilisez au moins le double de l’intervalle de lecture.",
+      "it": "Usa almeno il doppio dell’intervallo di lettura.",
+      "sv": "Ange minst det dubbla avläsningsintervallet.",
+      "no": "Bruk minst det dobbelte av avlesningsintervallet.",
+      "es": "Usa al menos el doble del intervalo de consulta.",
+      "da": "Angiv mindst det dobbelte af aflæsningsintervallet.",
+      "ru": "Задайте время не менее двух интервалов опроса.",
+      "pl": "Podaj co najmniej dwukrotność odstępu między odczytami.",
+      "ko": "조회 간격의 두 배 이상으로 설정하세요.",
+      "ar": "حدّد مدة لا تقل عن ضعف فترة الاستعلام."
     },
     "value": 60,
     "min": 15,
     "max": 1800,
     "units": {
       "en": "s",
-      "cs": "s"
+      "cs": "s",
+      "nl": "s",
+      "de": "s",
+      "fr": "s",
+      "it": "s",
+      "sv": "s",
+      "no": "s",
+      "es": "s",
+      "da": "s",
+      "ru": "с",
+      "pl": "s",
+      "ko": "s",
+      "ar": "s"
     }
   },
   {
@@ -38,7 +98,19 @@
     "type": "checkbox",
     "label": {
       "en": "Pause monitoring for the manufacturer app",
-      "cs": "Pozastavit monitoring pro aplikaci výrobce"
+      "cs": "Pozastavit monitoring pro aplikaci výrobce",
+      "nl": "Bewaking pauzeren voor de app van de fabrikant",
+      "de": "Überwachung für die Hersteller-App pausieren",
+      "fr": "Suspendre le suivi pour utiliser l’application du fabricant",
+      "it": "Sospendi il monitoraggio per usare l’app del produttore",
+      "sv": "Pausa övervakningen för tillverkarens app",
+      "no": "Sett overvåkingen på pause for produsentens app",
+      "es": "Pausar la supervisión para usar la aplicación del fabricante",
+      "da": "Sæt overvågningen på pause for producentens app",
+      "ru": "Приостановить мониторинг для приложения производителя",
+      "pl": "Wstrzymaj monitorowanie na czas używania aplikacji producenta",
+      "ko": "제조사 앱을 사용하기 위해 모니터링 일시 중지",
+      "ar": "إيقاف المراقبة مؤقتًا لاستخدام تطبيق الشركة المصنّعة"
     },
     "value": false
   },
@@ -47,11 +119,35 @@
     "type": "checkbox",
     "label": {
       "en": "Apply changes after reconnecting",
-      "cs": "Použít změny po obnovení spojení"
+      "cs": "Použít změny po obnovení spojení",
+      "nl": "Wijzigingen toepassen na opnieuw verbinden",
+      "de": "Änderungen nach Wiederverbindung anwenden",
+      "fr": "Appliquer les modifications à la reconnexion",
+      "it": "Applica le modifiche alla riconnessione",
+      "sv": "Tillämpa ändringar vid återanslutning",
+      "no": "Bruk endringer ved ny tilkobling",
+      "es": "Aplicar los cambios al reconectar",
+      "da": "Anvend ændringer ved genoprettet forbindelse",
+      "ru": "Применить изменения после восстановления связи",
+      "pl": "Zastosuj zmiany po ponownym połączeniu",
+      "ko": "다시 연결한 후 변경 사항 적용",
+      "ar": "تطبيق التغييرات بعد إعادة الاتصال"
     },
     "hint": {
       "en": "Homey keeps the last mode and target temperature from the device screen for up to 5 minutes. This excludes Flow and Quick Action.",
-      "cs": "Homey si nejvýše 5 minut pamatuje poslední režim a cílovou teplotu z obrazovky bojleru. Netýká se Flow ani rychlé akce."
+      "cs": "Homey si nejvýše 5 minut pamatuje poslední režim a cílovou teplotu z obrazovky bojleru. Netýká se Flow ani rychlé akce.",
+      "nl": "Homey bewaart de laatste modus en streeftemperatuur van het apparaatscherm maximaal 5 minuten. Dit geldt niet voor Flow en snelle acties.",
+      "de": "Homey merkt sich Betriebsart und Solltemperatur vom Gerätebildschirm bis zu 5 Minuten lang. Dies gilt nicht für Flow und Schnellaktionen.",
+      "fr": "Homey conserve le dernier mode et la consigne de l’écran de l’appareil pendant 5 minutes maximum. Flow et les actions rapides sont exclus.",
+      "it": "Homey conserva per 5 minuti al massimo le ultime scelte di modalità e temperatura nella schermata del dispositivo. Sono esclusi Flow e le azioni rapide.",
+      "sv": "Homey sparar det senaste läget och måltemperaturen från enhetsskärmen i högst 5 minuter. Gäller inte Flow eller snabbåtgärder.",
+      "no": "Homey husker siste modus og måltemperatur fra enhetsskjermen i opptil 5 minutter. Gjelder ikke Flow eller hurtighandlinger.",
+      "es": "Homey conserva el último modo y la temperatura objetivo de la pantalla del dispositivo hasta 5 minutos. No se aplica a Flow ni a las acciones rápidas.",
+      "da": "Homey gemmer den seneste tilstand og måltemperatur fra enhedens skærm i op til 5 minutter. Gælder ikke Flow og hurtige handlinger.",
+      "ru": "Homey хранит последние выбранные на экране устройства режим и температуру до 5 минут. Это не касается Flow и быстрых действий.",
+      "pl": "Homey przechowuje ostatni tryb i temperaturę zadaną z ekranu urządzenia przez maksymalnie 5 minut. Nie dotyczy Flow ani szybkich akcji.",
+      "ko": "Homey는 기기 화면에서 마지막으로 설정한 모드와 목표 온도를 최대 5분 동안 보관합니다. Flow와 빠른 작업에는 적용되지 않습니다.",
+      "ar": "يحتفظ Homey بآخر وضع ودرجة حرارة مطلوبة من شاشة الجهاز لمدة تصل إلى 5 دقائق. لا ينطبق ذلك على Flow أو الإجراء السريع."
     },
     "value": false
   },
@@ -60,11 +156,35 @@
     "type": "checkbox",
     "label": {
       "en": "Synchronize heater clock",
-      "cs": "Synchronizovat hodiny bojleru"
+      "cs": "Synchronizovat hodiny bojleru",
+      "nl": "Boilerklok synchroniseren",
+      "de": "Speicheruhr synchronisieren",
+      "fr": "Synchroniser l’horloge du chauffe-eau",
+      "it": "Sincronizza l’orologio dello scaldacqua",
+      "sv": "Synkronisera beredarens klocka",
+      "no": "Synkroniser berederens klokke",
+      "es": "Sincronizar el reloj del termo",
+      "da": "Synkroniser vandvarmerens ur",
+      "ru": "Синхронизировать часы водонагревателя",
+      "pl": "Synchronizuj zegar podgrzewacza",
+      "ko": "온수기 시계 동기화",
+      "ar": "مزامنة ساعة السخّان"
     },
     "hint": {
       "en": "Homey corrects the heater clock when it differs by more than 30 seconds.",
-      "cs": "Homey srovná hodiny bojleru, když se rozcházejí o více než 30 sekund."
+      "cs": "Homey srovná hodiny bojleru, když se rozcházejí o více než 30 sekund.",
+      "nl": "Homey corrigeert de boilerklok bij een afwijking van meer dan 30 seconden.",
+      "de": "Homey korrigiert die Uhr bei einer Abweichung von mehr als 30 Sekunden.",
+      "fr": "Homey corrige l’horloge si l’écart dépasse 30 secondes.",
+      "it": "Homey corregge l’orologio se lo scarto supera 30 secondi.",
+      "sv": "Homey justerar klockan om den avviker med mer än 30 sekunder.",
+      "no": "Homey justerer klokken ved et avvik på mer enn 30 sekunder.",
+      "es": "Homey corrige el reloj si la diferencia supera los 30 segundos.",
+      "da": "Homey justerer uret ved en afvigelse på mere end 30 sekunder.",
+      "ru": "Homey корректирует часы при расхождении более 30 секунд.",
+      "pl": "Homey koryguje zegar, gdy różnica przekracza 30 sekund.",
+      "ko": "시차가 30초를 초과하면 Homey가 온수기 시계를 조정합니다.",
+      "ar": "يضبط Homey ساعة السخّان عندما يتجاوز الفارق 30 ثانية."
     },
     "value": false
   },
@@ -72,7 +192,19 @@
     "id": "clock_sync_interval",
     "label": {
       "en": "Clock check interval",
-      "cs": "Interval kontroly hodin"
+      "cs": "Interval kontroly hodin",
+      "nl": "Interval voor klokcontrole",
+      "de": "Prüfintervall der Uhr",
+      "fr": "Intervalle de contrôle de l’horloge",
+      "it": "Intervallo di controllo dell’orologio",
+      "sv": "Intervall för klockkontroll",
+      "no": "Intervall for klokkekontroll",
+      "es": "Intervalo de comprobación del reloj",
+      "da": "Interval for kontrol af uret",
+      "ru": "Интервал проверки часов",
+      "pl": "Częstotliwość kontroli zegara",
+      "ko": "시계 확인 간격",
+      "ar": "الفترة بين عمليات التحقق من الساعة"
     },
     "type": "dropdown",
     "value": "6",
@@ -81,21 +213,57 @@
         "id": "1",
         "label": {
           "en": "Every hour",
-          "cs": "Každou hodinu"
+          "cs": "Každou hodinu",
+          "nl": "Elk uur",
+          "de": "Stündlich",
+          "fr": "Toutes les heures",
+          "it": "Ogni ora",
+          "sv": "Varje timme",
+          "no": "Hver time",
+          "es": "Cada hora",
+          "da": "Hver time",
+          "ru": "Каждый час",
+          "pl": "Co godzinę",
+          "ko": "매시간",
+          "ar": "كل ساعة"
         }
       },
       {
         "id": "6",
         "label": {
           "en": "Every 6 hours",
-          "cs": "Každých 6 hodin"
+          "cs": "Každých 6 hodin",
+          "nl": "Elke 6 uur",
+          "de": "Alle 6 Stunden",
+          "fr": "Toutes les 6 heures",
+          "it": "Ogni 6 ore",
+          "sv": "Var sjätte timme",
+          "no": "Hver 6. time",
+          "es": "Cada 6 horas",
+          "da": "Hver 6. time",
+          "ru": "Каждые 6 часов",
+          "pl": "Co 6 godzin",
+          "ko": "6시간마다",
+          "ar": "كل 6 ساعات"
         }
       },
       {
         "id": "24",
         "label": {
           "en": "Once a day",
-          "cs": "Jednou denně"
+          "cs": "Jednou denně",
+          "nl": "Eenmaal per dag",
+          "de": "Einmal täglich",
+          "fr": "Une fois par jour",
+          "it": "Una volta al giorno",
+          "sv": "En gång per dag",
+          "no": "Én gang om dagen",
+          "es": "Una vez al día",
+          "da": "En gang om dagen",
+          "ru": "Раз в день",
+          "pl": "Raz dziennie",
+          "ko": "하루에 한 번",
+          "ar": "مرة في اليوم"
         }
       }
     ]
@@ -105,7 +273,19 @@
     "type": "checkbox",
     "label": {
       "en": "Detailed communication diagnostics",
-      "cs": "Podrobná diagnostika komunikace"
+      "cs": "Podrobná diagnostika komunikace",
+      "nl": "Gedetailleerde communicatiediagnose",
+      "de": "Ausführliche Kommunikationsdiagnose",
+      "fr": "Diagnostic détaillé de la communication",
+      "it": "Diagnostica dettagliata della comunicazione",
+      "sv": "Detaljerad kommunikationsdiagnostik",
+      "no": "Detaljert kommunikasjonsdiagnostikk",
+      "es": "Diagnóstico detallado de comunicación",
+      "da": "Detaljeret kommunikationsdiagnostik",
+      "ru": "Подробная диагностика связи",
+      "pl": "Szczegółowa diagnostyka komunikacji",
+      "ko": "상세 통신 진단",
+      "ar": "تشخيص الاتصال بالتفصيل"
     },
     "value": false
   },
@@ -113,37 +293,133 @@
     "type": "group",
     "label": {
       "en": "Power consumption",
-      "cs": "Příkon"
+      "cs": "Příkon",
+      "nl": "Stroomverbruik",
+      "de": "Leistungsaufnahme",
+      "fr": "Puissance consommée",
+      "it": "Potenza assorbita",
+      "sv": "Effektförbrukning",
+      "no": "Effektforbruk",
+      "es": "Potencia consumida",
+      "da": "Effektforbrug",
+      "ru": "Потребляемая мощность",
+      "pl": "Pobór mocy",
+      "ko": "소비 전력",
+      "ar": "استهلاك الطاقة"
     },
     "children": [
       {
         "id": "heating_power_w",
         "type": "number",
-        "label": { "en": "Power while heating", "cs": "Příkon při ohřevu" },
+        "label": {
+          "en": "Power while heating",
+          "cs": "Příkon při ohřevu",
+          "nl": "Vermogen tijdens verwarming",
+          "de": "Leistung im Heizbetrieb",
+          "fr": "Puissance en chauffe",
+          "it": "Potenza durante il riscaldamento",
+          "sv": "Effekt vid uppvärmning",
+          "no": "Effekt under oppvarming",
+          "es": "Potencia de calentamiento",
+          "da": "Effekt under opvarmning",
+          "ru": "Мощность при нагреве",
+          "pl": "Moc podczas grzania",
+          "ko": "가열 중 소비 전력",
+          "ar": "القدرة أثناء التسخين"
+        },
         "value": 2200,
         "min": 1,
         "max": 10000,
-        "units": { "en": "W", "cs": "W" }
+        "units": {
+          "en": "W",
+          "cs": "W",
+          "nl": "W",
+          "de": "W",
+          "fr": "W",
+          "it": "W",
+          "sv": "W",
+          "no": "W",
+          "es": "W",
+          "da": "W",
+          "ru": "Вт",
+          "pl": "W",
+          "ko": "W",
+          "ar": "W"
+        }
       },
       {
         "id": "standby_power_w",
         "type": "number",
-        "label": { "en": "Standby power", "cs": "Příkon v klidu" },
+        "label": {
+          "en": "Standby power",
+          "cs": "Příkon v klidu",
+          "nl": "Stand-byvermogen",
+          "de": "Leistung im Standby",
+          "fr": "Puissance en veille",
+          "it": "Potenza in standby",
+          "sv": "Effekt i viloläge",
+          "no": "Effekt i hvilemodus",
+          "es": "Potencia en espera",
+          "da": "Effekt i standby",
+          "ru": "Мощность в режиме ожидания",
+          "pl": "Moc w trybie czuwania",
+          "ko": "대기 전력",
+          "ar": "القدرة في وضع الاستعداد"
+        },
         "value": 1,
         "min": 0,
         "max": 100,
-        "units": { "en": "W", "cs": "W" }
+        "units": {
+          "en": "W",
+          "cs": "W",
+          "nl": "W",
+          "de": "W",
+          "fr": "W",
+          "it": "W",
+          "sv": "W",
+          "no": "W",
+          "es": "W",
+          "da": "W",
+          "ru": "Вт",
+          "pl": "W",
+          "ko": "W",
+          "ar": "W"
+        }
       },
       {
         "id": "average_power",
         "type": "label",
         "label": {
           "en": "Average from energy counter",
-          "cs": "Průměr z počítadla spotřeby"
+          "cs": "Průměr z počítadla spotřeby",
+          "nl": "Gemiddelde volgens de energieteller",
+          "de": "Mittelwert aus dem Energiezähler",
+          "fr": "Moyenne selon le compteur d’énergie",
+          "it": "Media dal contatore di energia",
+          "sv": "Medelvärde från energimätaren",
+          "no": "Gjennomsnitt fra energimåleren",
+          "es": "Media según el contador de energía",
+          "da": "Gennemsnit fra energimåleren",
+          "ru": "Среднее по счётчику энергии",
+          "pl": "Średnia z licznika energii",
+          "ko": "에너지 계량기 기준 평균",
+          "ar": "المتوسط من عدّاد الطاقة"
         },
         "hint": {
           "en": "Average power and time between the last two energy readings.",
-          "cs": "Průměrný příkon a doba mezi posledními dvěma odečty spotřeby."
+          "cs": "Průměrný příkon a doba mezi posledními dvěma odečty spotřeby.",
+          "nl": "Gemiddeld vermogen en tijd tussen de laatste twee meterstanden.",
+          "de": "Mittlere Leistung und Zeit zwischen den letzten beiden Zählerständen.",
+          "fr": "Puissance moyenne et durée entre les deux derniers relevés d’énergie.",
+          "it": "Potenza media e tempo tra le ultime due letture del contatore.",
+          "sv": "Medeleffekt och tid mellan de två senaste energiavläsningarna.",
+          "no": "Gjennomsnittlig effekt og tid mellom de to siste energiavlesningene.",
+          "es": "Potencia media y tiempo entre las dos últimas lecturas de energía.",
+          "da": "Gennemsnitlig effekt og tid mellem de to seneste energiaflæsninger.",
+          "ru": "Средняя мощность и время между двумя последними показаниями счётчика.",
+          "pl": "Średnia moc i czas między dwoma ostatnimi odczytami energii.",
+          "ko": "최근 두 에너지 측정 시점 사이의 평균 전력과 경과 시간입니다.",
+          "ar": "متوسط القدرة والوقت المنقضي بين آخر قراءتين للطاقة."
         },
         "value": ""
       }
@@ -153,14 +429,38 @@
     "type": "group",
     "label": {
       "en": "Weekly program",
-      "cs": "Týdenní program"
+      "cs": "Týdenní program",
+      "nl": "Weekprogramma",
+      "de": "Wochenprogramm",
+      "fr": "Programme hebdomadaire",
+      "it": "Programma settimanale",
+      "sv": "Veckoprogram",
+      "no": "Ukeprogram",
+      "es": "Programa semanal",
+      "da": "Ugeprogram",
+      "ru": "Недельная программа",
+      "pl": "Program tygodniowy",
+      "ko": "주간 프로그램",
+      "ar": "البرنامج الأسبوعي"
     },
     "children": [
       {
         "id": "show_program_endpoints",
         "label": {
           "en": "Show program temperatures",
-          "cs": "Zobrazit teploty programu"
+          "cs": "Zobrazit teploty programu",
+          "nl": "Programmatemperaturen tonen",
+          "de": "Programmtemperaturen anzeigen",
+          "fr": "Afficher les températures du programme",
+          "it": "Mostra le temperature del programma",
+          "sv": "Visa programtemperaturer",
+          "no": "Vis programtemperaturer",
+          "es": "Mostrar temperaturas del programa",
+          "da": "Vis programtemperaturer",
+          "ru": "Показать температуры программы",
+          "pl": "Pokaż temperatury programu",
+          "ko": "프로그램 온도 표시",
+          "ar": "عرض درجات حرارة البرنامج"
         },
         "type": "checkbox",
         "value": false
@@ -169,7 +469,19 @@
         "id": "program_endpoints",
         "label": {
           "en": "Program temperatures",
-          "cs": "Teploty programu"
+          "cs": "Teploty programu",
+          "nl": "Programmatemperaturen",
+          "de": "Programmtemperaturen",
+          "fr": "Températures du programme",
+          "it": "Temperature del programma",
+          "sv": "Programtemperaturer",
+          "no": "Programtemperaturer",
+          "es": "Temperaturas del programa",
+          "da": "Programtemperaturer",
+          "ru": "Температуры программы",
+          "pl": "Temperatury programu",
+          "ko": "프로그램 온도",
+          "ar": "درجات حرارة البرنامج"
         },
         "type": "label",
         "value": ""
@@ -180,14 +492,38 @@
     "type": "group",
     "label": {
       "en": "Diagnostics",
-      "cs": "Diagnostika"
+      "cs": "Diagnostika",
+      "nl": "Diagnose",
+      "de": "Diagnose",
+      "fr": "Diagnostic",
+      "it": "Diagnostica",
+      "sv": "Diagnostik",
+      "no": "Diagnostikk",
+      "es": "Diagnóstico",
+      "da": "Diagnostik",
+      "ru": "Диагностика",
+      "pl": "Diagnostyka",
+      "ko": "진단",
+      "ar": "التشخيص"
     },
     "children": [
       {
         "id": "heater_model",
         "label": {
           "en": "Reported model",
-          "cs": "Hlášený model"
+          "cs": "Hlášený model",
+          "nl": "Gemeld model",
+          "de": "Gemeldetes Modell",
+          "fr": "Modèle déclaré",
+          "it": "Modello rilevato",
+          "sv": "Rapporterad modell",
+          "no": "Rapportert modell",
+          "es": "Modelo indicado",
+          "da": "Rapporteret model",
+          "ru": "Модель по данным устройства",
+          "pl": "Zgłoszony model",
+          "ko": "기기에서 보고한 모델",
+          "ar": "الطراز الذي أبلغ عنه السخّان"
         },
         "type": "label",
         "value": ""
@@ -196,7 +532,19 @@
         "id": "heater_fault",
         "label": {
           "en": "Heater fault status",
-          "cs": "Stav poruch bojleru"
+          "cs": "Stav poruch bojleru",
+          "nl": "Storingsstatus van de boiler",
+          "de": "Störungsstatus des Speichers",
+          "fr": "État des défauts du chauffe-eau",
+          "it": "Stato dei guasti dello scaldacqua",
+          "sv": "Beredarens felstatus",
+          "no": "Berederens feilstatus",
+          "es": "Estado de averías del termo",
+          "da": "Vandvarmerens fejlstatus",
+          "ru": "Состояние неисправностей водонагревателя",
+          "pl": "Stan usterek podgrzewacza",
+          "ko": "온수기 오류 상태",
+          "ar": "حالة أعطال السخّان"
         },
         "type": "label",
         "value": ""
@@ -205,7 +553,19 @@
         "id": "last_error",
         "label": {
           "en": "Last communication error",
-          "cs": "Poslední chyba komunikace"
+          "cs": "Poslední chyba komunikace",
+          "nl": "Laatste communicatiefout",
+          "de": "Letzter Kommunikationsfehler",
+          "fr": "Dernière erreur de communication",
+          "it": "Ultimo errore di comunicazione",
+          "sv": "Senaste kommunikationsfel",
+          "no": "Siste kommunikasjonsfeil",
+          "es": "Último error de comunicación",
+          "da": "Seneste kommunikationsfejl",
+          "ru": "Последняя ошибка связи",
+          "pl": "Ostatni błąd komunikacji",
+          "ko": "마지막 통신 오류",
+          "ar": "آخر خطأ في الاتصال"
         },
         "type": "label",
         "value": ""
@@ -214,7 +574,19 @@
         "id": "communication_diagnostics",
         "label": {
           "en": "Communication details",
-          "cs": "Podrobnosti komunikace"
+          "cs": "Podrobnosti komunikace",
+          "nl": "Verbindingsdetails",
+          "de": "Verbindungsdetails",
+          "fr": "Détails de communication",
+          "it": "Dettagli della comunicazione",
+          "sv": "Kommunikationsuppgifter",
+          "no": "Kommunikasjonsdetaljer",
+          "es": "Detalles de comunicación",
+          "da": "Kommunikationsoplysninger",
+          "ru": "Сведения о связи",
+          "pl": "Szczegóły komunikacji",
+          "ko": "통신 세부 정보",
+          "ar": "تفاصيل الاتصال"
         },
         "type": "label",
         "value": ""

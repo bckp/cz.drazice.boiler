@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Firmware version",
-    "cs": "Verze firmwaru"
+    "cs": "Verze firmwaru",
+    "nl": "Firmwareversie",
+    "de": "Firmwareversion",
+    "fr": "Version du micrologiciel",
+    "it": "Versione firmware",
+    "sv": "Version av fast programvara",
+    "no": "Fastvareversjon",
+    "es": "Versión del firmware",
+    "da": "Firmwareversion",
+    "ru": "Версия прошивки",
+    "pl": "Wersja oprogramowania",
+    "ko": "펌웨어 버전",
+    "ar": "إصدار البرنامج الثابت"
   },
   "getable": true,
   "setable": false,

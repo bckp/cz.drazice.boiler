@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Reported model",
-    "cs": "Hlášený model"
+    "cs": "Hlášený model",
+    "nl": "Gemeld model",
+    "de": "Gemeldetes Modell",
+    "fr": "Modèle déclaré",
+    "it": "Modello rilevato",
+    "sv": "Rapporterad modell",
+    "no": "Rapportert modell",
+    "es": "Modelo indicado",
+    "da": "Rapporteret model",
+    "ru": "Модель по данным устройства",
+    "pl": "Zgłoszony model",
+    "ko": "기기에서 보고한 모델",
+    "ar": "الطراز الذي أبلغ عنه السخّان"
   },
   "getable": true,
   "setable": false,

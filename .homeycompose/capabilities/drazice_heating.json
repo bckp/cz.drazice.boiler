@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "Water heating",
-    "cs": "Ohřev vody"
+    "cs": "Ohřev vody",
+    "nl": "Waterverwarming",
+    "de": "Wassererwärmung",
+    "fr": "Chauffage de l’eau",
+    "it": "Riscaldamento dell’acqua",
+    "sv": "Vattenuppvärmning",
+    "no": "Oppvarming av vann",
+    "es": "Calentamiento del agua",
+    "da": "Vandopvarmning",
+    "ru": "Нагрев воды",
+    "pl": "Podgrzewanie wody",
+    "ko": "물 가열",
+    "ar": "تسخين الماء"
   },
   "getable": true,
   "setable": false,

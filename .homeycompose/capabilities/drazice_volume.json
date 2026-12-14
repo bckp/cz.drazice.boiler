@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Configured tank volume",
-    "cs": "Nastavený objem nádrže"
+    "cs": "Nastavený objem nádrže",
+    "nl": "Ingestelde tankinhoud",
+    "de": "Eingestelltes Speichervolumen",
+    "fr": "Volume du ballon configuré",
+    "it": "Volume impostato del serbatoio",
+    "sv": "Inställd tankvolym",
+    "no": "Angitt tankvolum",
+    "es": "Volumen configurado del depósito",
+    "da": "Indstillet beholdervolumen",
+    "ru": "Заданный объём бака",
+    "pl": "Ustawiona pojemność zbiornika",
+    "ko": "설정된 탱크 용량",
+    "ar": "سعة الخزان المحددة"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/water.svg",
   "units": {
     "en": "L",
-    "cs": "L"
+    "cs": "L",
+    "nl": "L",
+    "de": "L",
+    "fr": "L",
+    "it": "L",
+    "sv": "L",
+    "no": "L",
+    "es": "L",
+    "da": "L",
+    "ru": "л",
+    "pl": "L",
+    "ko": "L",
+    "ar": "L"
   },
   "decimals": 0
 }

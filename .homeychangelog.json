@@ -1,13 +1,50 @@
 {
   "1.0.0": {
     "en": "First release for Dražice OKHE SMART. Read water temperature, heating activity, faults and energy use. Set the target temperature and operating mode from Homey.",
-    "cs": "První vydání pro Dražice OKHE SMART. Sledujte teplotu vody, ohřev, poruchy a spotřebu. Nastavte cílovou teplotu a provozní režim z Homey."
+    "cs": "První vydání pro Dražice OKHE SMART. Sledujte teplotu vody, ohřev, poruchy a spotřebu. Nastavte cílovou teplotu a provozní režim z Homey.",
+    "nl": "Eerste versie voor Dražice OKHE SMART. Bekijk de watertemperatuur, verwarming, storingen en het energieverbruik. Stel de streeftemperatuur en bedrijfsmodus in via Homey.",
+    "de": "Erste Version für Dražice OKHE SMART. Zeigt Wassertemperatur, Heizaktivität, Störungen und Energieverbrauch an. Stelle Solltemperatur und Betriebsart über Homey ein.",
+    "fr": "Première version pour Dražice OKHE SMART. Suivez la température de l’eau, la chauffe, les défauts et la consommation. Réglez la consigne et le mode depuis Homey.",
+    "it": "Prima versione per Dražice OKHE SMART. Controlla temperatura, riscaldamento, guasti e consumi. Imposta temperatura e modalità da Homey.",
+    "sv": "Första versionen för Dražice OKHE SMART. Se vattentemperatur, uppvärmning, fel och energiförbrukning. Ställ in måltemperatur och driftläge via Homey.",
+    "no": "Første versjon for Dražice OKHE SMART. Se vanntemperatur, oppvarming, feil og energiforbruk. Angi måltemperatur og driftsmodus fra Homey.",
+    "es": "Primera versión para Dražice OKHE SMART. Consulta la temperatura, el calentamiento, las averías y el consumo. Ajusta la temperatura objetivo y el modo desde Homey.",
+    "da": "Første version til Dražice OKHE SMART. Se vandtemperatur, opvarmning, fejl og energiforbrug. Indstil måltemperatur og driftstilstand via Homey.",
+    "ru": "Первая версия для Dražice OKHE SMART. Следите за температурой воды, нагревом, неисправностями и энергопотреблением. Задавайте температуру и режим через Homey.",
+    "pl": "Pierwsza wersja dla Dražice OKHE SMART. Śledź temperaturę wody, grzanie, usterki i zużycie energii. Ustaw temperaturę i tryb pracy z Homey.",
+    "ko": "Dražice OKHE SMART 첫 출시 버전입니다. 수온, 가열 상태, 오류 및 에너지 사용량을 확인하세요. Homey에서 목표 온도와 작동 모드를 설정하세요.",
+    "ar": "الإصدار الأول لسخّان Dražice OKHE SMART. تابع درجة حرارة الماء وحالة التسخين والأعطال واستهلاك الطاقة. اضبط درجة الحرارة المطلوبة ووضع التشغيل من Homey."
   },
   "1.0.1": {
-    "en": "Optimalizations",
-    "cs": "Optimalizace"
+    "en": "Optimizations",
+    "cs": "Optimalizace",
+    "nl": "Optimalisaties",
+    "de": "Optimierungen",
+    "fr": "Optimisations",
+    "it": "Ottimizzazioni",
+    "sv": "Optimeringar",
+    "no": "Optimaliseringer",
+    "es": "Optimizaciones",
+    "da": "Optimeringer",
+    "ru": "Оптимизация",
+    "pl": "Optymalizacje",
+    "ko": "최적화",
+    "ar": "تحسينات"
   },
   "1.0.2": {
-    "en": "Optimalizations"
+    "en": "Optimizations",
+    "nl": "Optimalisaties",
+    "de": "Optimierungen",
+    "fr": "Optimisations",
+    "it": "Ottimizzazioni",
+    "sv": "Optimeringar",
+    "no": "Optimaliseringer",
+    "es": "Optimizaciones",
+    "da": "Optimeringer",
+    "ru": "Оптимизация",
+    "pl": "Optymalizacje",
+    "ko": "최적화",
+    "ar": "تحسينات",
+    "cs": "Optimalizace"
   }
 }

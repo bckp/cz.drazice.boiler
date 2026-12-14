@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Communication diagnostics",
-    "cs": "Diagnostika komunikace"
+    "cs": "Diagnostika komunikace",
+    "nl": "Communicatiediagnose",
+    "de": "Kommunikationsdiagnose",
+    "fr": "Diagnostic de communication",
+    "it": "Diagnostica della comunicazione",
+    "sv": "Kommunikationsdiagnostik",
+    "no": "Kommunikasjonsdiagnostikk",
+    "es": "Diagnóstico de comunicación",
+    "da": "Kommunikationsdiagnostik",
+    "ru": "Диагностика связи",
+    "pl": "Diagnostyka komunikacji",
+    "ko": "통신 진단",
+    "ar": "تشخيص الاتصال"
   },
   "getable": true,
   "setable": false,

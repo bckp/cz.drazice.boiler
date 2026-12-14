@@ -2,7 +2,19 @@
   "type": "string",
   "title": {
     "en": "Last complete update (UTC)",
-    "cs": "Poslední úplná aktualizace (UTC)"
+    "cs": "Poslední úplná aktualizace (UTC)",
+    "nl": "Laatste volledige update (UTC)",
+    "de": "Letzte vollständige Aktualisierung (UTC)",
+    "fr": "Dernière mise à jour complète (UTC)",
+    "it": "Ultimo aggiornamento completo (UTC)",
+    "sv": "Senaste fullständiga uppdatering (UTC)",
+    "no": "Siste fullstendige oppdatering (UTC)",
+    "es": "Última actualización completa (UTC)",
+    "da": "Seneste fulde opdatering (UTC)",
+    "ru": "Последнее полное обновление (UTC)",
+    "pl": "Ostatnia pełna aktualizacja (UTC)",
+    "ko": "마지막 전체 업데이트(UTC)",
+    "ar": "آخر تحديث كامل (UTC)"
   },
   "getable": true,
   "setable": false,

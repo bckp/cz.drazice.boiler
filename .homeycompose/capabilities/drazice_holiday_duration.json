@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Holiday duration",
-    "cs": "Délka dovolené"
+    "cs": "Délka dovolené",
+    "nl": "Vakantieduur",
+    "de": "Urlaubsdauer",
+    "fr": "Durée des vacances",
+    "it": "Durata della vacanza",
+    "sv": "Semesterns längd",
+    "no": "Feriens varighet",
+    "es": "Duración de las vacaciones",
+    "da": "Feriens varighed",
+    "ru": "Продолжительность отпуска",
+    "pl": "Czas trwania urlopu",
+    "ko": "휴가 기간",
+    "ar": "مدة العطلة"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/calendar.svg",
   "units": {
     "en": "days",
-    "cs": "dní"
+    "cs": "dní",
+    "nl": "dagen",
+    "de": "Tage",
+    "fr": "jours",
+    "it": "giorni",
+    "sv": "dagar",
+    "no": "dager",
+    "es": "días",
+    "da": "dage",
+    "ru": "дн.",
+    "pl": "dni",
+    "ko": "일",
+    "ar": "أيام"
   },
   "decimals": 0
 }

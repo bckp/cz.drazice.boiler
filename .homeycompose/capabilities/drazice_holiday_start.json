@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Holiday starts in",
-    "cs": "Začátek dovolené za"
+    "cs": "Začátek dovolené za",
+    "nl": "Vakantie begint over",
+    "de": "Urlaub beginnt in",
+    "fr": "Début des vacances dans",
+    "it": "Inizio vacanza tra",
+    "sv": "Semestern börjar om",
+    "no": "Ferien starter om",
+    "es": "Las vacaciones empiezan en",
+    "da": "Ferien starter om",
+    "ru": "До начала отпуска",
+    "pl": "Początek urlopu za",
+    "ko": "휴가 시작까지 남은 일수",
+    "ar": "الوقت المتبقي حتى بدء العطلة"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/calendar.svg",
   "units": {
     "en": "days",
-    "cs": "dní"
+    "cs": "dní",
+    "nl": "dagen",
+    "de": "Tage",
+    "fr": "jours",
+    "it": "giorni",
+    "sv": "dagar",
+    "no": "dager",
+    "es": "días",
+    "da": "dage",
+    "ru": "дн.",
+    "pl": "dni",
+    "ko": "일",
+    "ar": "أيام"
   },
   "decimals": 0
 }

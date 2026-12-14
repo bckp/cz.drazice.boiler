@@ -63,10 +63,14 @@ export function freshnessLabel(telemetry: Telemetry, t: Translate): string {
   const minutes = Math.floor(milliseconds / 60_000);
   let age: string;
   if (minutes === 0) age = t("freshness.under_one_minute");
-  else if (minutes < 60) age = `${minutes} ${t("freshness.minutes_old")}`;
-  else if (minutes < 1440)
-    age = `${Math.floor(minutes / 60)} ${t("freshness.hours_old")}`;
-  else age = `${Math.floor(minutes / 1440)} ${t("freshness.days_old")}`;
+  else {
+    const unit = minutes < 60 ? "minutes" : minutes < 1440 ? "hours" : "days";
+    const divisor = { minutes: 1, hours: 60, days: 1440 }[unit];
+    age = t(`freshness.${unit}_old`).replace(
+      "%n",
+      String(Math.floor(minutes / divisor)),
+    );
+  }
   return status === "partial" ? `${t("freshness.partial")} · ${age}` : age;
 }
 

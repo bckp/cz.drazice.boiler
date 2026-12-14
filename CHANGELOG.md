@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add translations for all 13 Homey languages and keep Czech translations.
 - Reuse the Bluetooth connection after pairing and repair. Keep valid readings when an individual reply times out.
 - Give controls priority over polling. Add a quick action for Manual and Frost protection.
 - Add an optional five-minute queue for device screen changes during a disconnection. The queue defaults to off.

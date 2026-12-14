@@ -2,7 +2,19 @@
   "type": "number",
   "title": {
     "en": "Last BLE signal strength",
-    "cs": "Poslední síla signálu BLE"
+    "cs": "Poslední síla signálu BLE",
+    "nl": "Laatste BLE-signaalsterkte",
+    "de": "Letzte BLE-Signalstärke",
+    "fr": "Dernière puissance du signal BLE",
+    "it": "Ultima intensità del segnale BLE",
+    "sv": "Senaste BLE-signalstyrka",
+    "no": "Siste BLE-signalstyrke",
+    "es": "Última intensidad de la señal BLE",
+    "da": "Seneste BLE-signalstyrke",
+    "ru": "Последний уровень сигнала BLE",
+    "pl": "Ostatnia siła sygnału BLE",
+    "ko": "마지막 BLE 신호 강도",
+    "ar": "آخر قراءة لقوة إشارة BLE"
   },
   "getable": true,
   "setable": false,
@@ -11,7 +23,19 @@
   "icon": "/assets/capabilities/signal.svg",
   "units": {
     "en": "dBm",
-    "cs": "dBm"
+    "cs": "dBm",
+    "nl": "dBm",
+    "de": "dBm",
+    "fr": "dBm",
+    "it": "dBm",
+    "sv": "dBm",
+    "no": "dBm",
+    "es": "dBm",
+    "da": "dBm",
+    "ru": "dBm",
+    "pl": "dBm",
+    "ko": "dBm",
+    "ar": "dBm"
   },
   "decimals": 0
 }

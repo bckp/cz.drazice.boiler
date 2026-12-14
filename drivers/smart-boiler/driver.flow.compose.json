@@ -4,7 +4,19 @@
       "id": "average_changed",
       "title": {
         "en": "Average temperature changed",
-        "cs": "Průměrná teplota se změnila"
+        "cs": "Průměrná teplota se změnila",
+        "nl": "De gemiddelde temperatuur is veranderd",
+        "de": "Die mittlere Temperatur hat sich geändert",
+        "fr": "La température moyenne a changé",
+        "it": "La temperatura media è cambiata",
+        "sv": "Medeltemperaturen ändrades",
+        "no": "Gjennomsnittstemperaturen ble endret",
+        "es": "Ha cambiado la temperatura media",
+        "da": "Gennemsnitstemperaturen ændrede sig",
+        "ru": "Средняя температура изменилась",
+        "pl": "Zmieniła się średnia temperatura",
+        "ko": "평균 수온이 변경됨",
+        "ar": "تغيّر متوسط درجة الحرارة"
       },
       "tokens": [
         {
@@ -12,7 +24,19 @@
           "type": "number",
           "title": {
             "en": "Average water temperature (°C)",
-            "cs": "Průměrná teplota vody (°C)"
+            "cs": "Průměrná teplota vody (°C)",
+            "nl": "Gemiddelde watertemperatuur (°C)",
+            "de": "Mittlere Wassertemperatur (°C)",
+            "fr": "Température moyenne de l’eau (°C)",
+            "it": "Temperatura media dell’acqua (°C)",
+            "sv": "Genomsnittlig vattentemperatur (°C)",
+            "no": "Gjennomsnittlig vanntemperatur (°C)",
+            "es": "Temperatura media del agua (°C)",
+            "da": "Gennemsnitlig vandtemperatur (°C)",
+            "ru": "Средняя температура воды (°C)",
+            "pl": "Średnia temperatura wody (°C)",
+            "ko": "평균 수온 (°C)",
+            "ar": "متوسط درجة حرارة الماء (°C)"
           },
           "example": 48.5
         }
@@ -22,7 +46,19 @@
       "id": "upper_changed",
       "title": {
         "en": "Upper temperature changed",
-        "cs": "Horní teplota se změnila"
+        "cs": "Horní teplota se změnila",
+        "nl": "De bovenste temperatuur is veranderd",
+        "de": "Die obere Temperatur hat sich geändert",
+        "fr": "La température en haut a changé",
+        "it": "La temperatura in alto è cambiata",
+        "sv": "Övre temperaturen ändrades",
+        "no": "Temperaturen øverst ble endret",
+        "es": "Ha cambiado la temperatura superior",
+        "da": "Temperaturen øverst ændrede sig",
+        "ru": "Температура вверху изменилась",
+        "pl": "Zmieniła się temperatura u góry",
+        "ko": "상부 수온이 변경됨",
+        "ar": "تغيّرت درجة الحرارة في الأعلى"
       },
       "tokens": [
         {
@@ -30,7 +66,19 @@
           "type": "number",
           "title": {
             "en": "Water temperature (°C)",
-            "cs": "Teplota vody (°C)"
+            "cs": "Teplota vody (°C)",
+            "nl": "Watertemperatuur (°C)",
+            "de": "Wassertemperatur (°C)",
+            "fr": "Température de l’eau (°C)",
+            "it": "Temperatura dell’acqua (°C)",
+            "sv": "Vattentemperatur (°C)",
+            "no": "Vanntemperatur (°C)",
+            "es": "Temperatura del agua (°C)",
+            "da": "Vandtemperatur (°C)",
+            "ru": "Температура воды (°C)",
+            "pl": "Temperatura wody (°C)",
+            "ko": "수온(°C)",
+            "ar": "درجة حرارة الماء (°C)"
           },
           "example": 55
         }
@@ -40,7 +88,19 @@
       "id": "lower_changed",
       "title": {
         "en": "Lower temperature changed",
-        "cs": "Spodní teplota se změnila"
+        "cs": "Spodní teplota se změnila",
+        "nl": "De onderste temperatuur is veranderd",
+        "de": "Die untere Temperatur hat sich geändert",
+        "fr": "La température en bas a changé",
+        "it": "La temperatura in basso è cambiata",
+        "sv": "Nedre temperaturen ändrades",
+        "no": "Temperaturen nederst ble endret",
+        "es": "Ha cambiado la temperatura inferior",
+        "da": "Temperaturen nederst ændrede sig",
+        "ru": "Температура внизу изменилась",
+        "pl": "Zmieniła się temperatura na dole",
+        "ko": "하부 수온이 변경됨",
+        "ar": "تغيّرت درجة الحرارة في الأسفل"
       },
       "tokens": [
         {
@@ -48,7 +108,19 @@
           "type": "number",
           "title": {
             "en": "Water temperature (°C)",
-            "cs": "Teplota vody (°C)"
+            "cs": "Teplota vody (°C)",
+            "nl": "Watertemperatuur (°C)",
+            "de": "Wassertemperatur (°C)",
+            "fr": "Température de l’eau (°C)",
+            "it": "Temperatura dell’acqua (°C)",
+            "sv": "Vattentemperatur (°C)",
+            "no": "Vanntemperatur (°C)",
+            "es": "Temperatura del agua (°C)",
+            "da": "Vandtemperatur (°C)",
+            "ru": "Температура воды (°C)",
+            "pl": "Temperatura wody (°C)",
+            "ko": "수온(°C)",
+            "ar": "درجة حرارة الماء (°C)"
           },
           "example": 55
         }
@@ -58,15 +130,51 @@
       "id": "temperature_above",
       "title": {
         "en": "Water temperature crossed above a limit",
-        "cs": "Teplota vody překročila hranici"
+        "cs": "Teplota vody překročila hranici",
+        "nl": "De watertemperatuur is boven een grens gestegen",
+        "de": "Die Wassertemperatur hat einen Grenzwert überschritten",
+        "fr": "La température de l’eau a dépassé un seuil",
+        "it": "La temperatura dell’acqua ha superato una soglia",
+        "sv": "Vattentemperaturen steg över en gräns",
+        "no": "Vanntemperaturen steg over en grense",
+        "es": "La temperatura del agua ha superado un límite",
+        "da": "Vandtemperaturen steg over en grænse",
+        "ru": "Температура воды поднялась выше порога",
+        "pl": "Temperatura wody wzrosła powyżej progu",
+        "ko": "수온이 기준값보다 높아짐",
+        "ar": "تجاوزت درجة حرارة الماء الحد المحدد"
       },
       "titleFormatted": {
         "en": "[[sensor]] crossed above [[limit]] °C",
-        "cs": "[[sensor]] překročilo [[limit]] °C"
+        "cs": "[[sensor]] překročilo [[limit]] °C",
+        "nl": "[[sensor]] is boven [[limit]] °C gestegen",
+        "de": "[[sensor]] hat [[limit]] °C überschritten",
+        "fr": "[[sensor]] a dépassé [[limit]] °C",
+        "it": "[[sensor]] ha superato [[limit]] °C",
+        "sv": "[[sensor]] steg över [[limit]] °C",
+        "no": "[[sensor]] steg over [[limit]] °C",
+        "es": "[[sensor]] ha superado [[limit]] °C",
+        "da": "[[sensor]] steg over [[limit]] °C",
+        "ru": "[[sensor]] показал рост выше [[limit]] °C",
+        "pl": "[[sensor]] wskazał wzrost powyżej [[limit]] °C",
+        "ko": "[[sensor]] 측정값이 [[limit]] °C보다 높아짐",
+        "ar": "ارتفعت قراءة [[sensor]] فوق [[limit]] °C"
       },
       "hint": {
         "en": "Crosses the threshold with a 0.5 °C margin on each side.",
-        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně."
+        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně.",
+        "nl": "De grens heeft aan beide kanten een marge van 0,5 °C.",
+        "de": "Der Schaltabstand beträgt auf beiden Seiten des Grenzwerts 0,5 °C.",
+        "fr": "Le seuil comporte une marge de 0,5 °C de chaque côté.",
+        "it": "La soglia ha un margine di 0,5 °C su ciascun lato.",
+        "sv": "Gränsen har en marginal på 0,5 °C på båda sidor.",
+        "no": "Grensen har en margin på 0,5 °C på hver side.",
+        "es": "Se aplica un margen de 0,5 °C a cada lado del umbral.",
+        "da": "Grænsen har en margen på 0,5 °C på hver side.",
+        "ru": "Учитывается запас в 0,5 °C с каждой стороны порога.",
+        "pl": "Po obu stronach progu obowiązuje margines 0,5 °C.",
+        "ko": "기준값의 위아래로 각각 0.5 °C의 여유를 두고 판단합니다.",
+        "ar": "يُحتسب تجاوز الحد بهامش 0.5 °C في كل اتجاه."
       },
       "args": [
         {
@@ -77,20 +185,56 @@
               "id": "upper",
               "label": {
                 "en": "Upper sensor",
-                "cs": "Horní čidlo"
+                "cs": "Horní čidlo",
+                "nl": "Bovenste sensor",
+                "de": "Oberer Sensor",
+                "fr": "Sonde haute",
+                "it": "Sensore superiore",
+                "sv": "Övre givare",
+                "no": "Øvre føler",
+                "es": "Sensor superior",
+                "da": "Øverste føler",
+                "ru": "Верхний датчик",
+                "pl": "Górny czujnik",
+                "ko": "상부 센서",
+                "ar": "المستشعر العلوي"
               }
             },
             {
               "id": "lower",
               "label": {
                 "en": "Lower sensor",
-                "cs": "Spodní čidlo"
+                "cs": "Spodní čidlo",
+                "nl": "Onderste sensor",
+                "de": "Unterer Sensor",
+                "fr": "Sonde basse",
+                "it": "Sensore inferiore",
+                "sv": "Nedre givare",
+                "no": "Nedre føler",
+                "es": "Sensor inferior",
+                "da": "Nederste føler",
+                "ru": "Нижний датчик",
+                "pl": "Dolny czujnik",
+                "ko": "하부 센서",
+                "ar": "المستشعر السفلي"
               }
             }
           ],
           "title": {
             "en": "Temperature sensor",
-            "cs": "Teplotní čidlo"
+            "cs": "Teplotní čidlo",
+            "nl": "Temperatuursensor",
+            "de": "Temperatursensor",
+            "fr": "Sonde de température",
+            "it": "Sensore di temperatura",
+            "sv": "Temperaturgivare",
+            "no": "Temperaturføler",
+            "es": "Sensor de temperatura",
+            "da": "Temperaturføler",
+            "ru": "Датчик температуры",
+            "pl": "Czujnik temperatury",
+            "ko": "온도 센서",
+            "ar": "مستشعر الحرارة"
           }
         },
         {
@@ -98,13 +242,37 @@
           "name": "limit",
           "placeholder": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           },
           "min": -40,
           "max": 150,
           "title": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           }
         }
       ],
@@ -114,7 +282,19 @@
           "type": "number",
           "title": {
             "en": "Water temperature (°C)",
-            "cs": "Teplota vody (°C)"
+            "cs": "Teplota vody (°C)",
+            "nl": "Watertemperatuur (°C)",
+            "de": "Wassertemperatur (°C)",
+            "fr": "Température de l’eau (°C)",
+            "it": "Temperatura dell’acqua (°C)",
+            "sv": "Vattentemperatur (°C)",
+            "no": "Vanntemperatur (°C)",
+            "es": "Temperatura del agua (°C)",
+            "da": "Vandtemperatur (°C)",
+            "ru": "Температура воды (°C)",
+            "pl": "Temperatura wody (°C)",
+            "ko": "수온(°C)",
+            "ar": "درجة حرارة الماء (°C)"
           },
           "example": 55
         }
@@ -124,15 +304,51 @@
       "id": "temperature_below",
       "title": {
         "en": "Water temperature crossed below a limit",
-        "cs": "Teplota vody klesla pod hranici"
+        "cs": "Teplota vody klesla pod hranici",
+        "nl": "De watertemperatuur is onder een grens gedaald",
+        "de": "Die Wassertemperatur hat einen Grenzwert unterschritten",
+        "fr": "La température de l’eau est passée sous un seuil",
+        "it": "La temperatura dell’acqua è scesa sotto una soglia",
+        "sv": "Vattentemperaturen sjönk under en gräns",
+        "no": "Vanntemperaturen falt under en grense",
+        "es": "La temperatura del agua ha caído por debajo de un límite",
+        "da": "Vandtemperaturen faldt under en grænse",
+        "ru": "Температура воды опустилась ниже порога",
+        "pl": "Temperatura wody spadła poniżej progu",
+        "ko": "수온이 기준값보다 낮아짐",
+        "ar": "انخفضت درجة حرارة الماء عن الحد المحدد"
       },
       "titleFormatted": {
         "en": "[[sensor]] crossed below [[limit]] °C",
-        "cs": "[[sensor]] kleslo pod [[limit]] °C"
+        "cs": "[[sensor]] kleslo pod [[limit]] °C",
+        "nl": "[[sensor]] is onder [[limit]] °C gedaald",
+        "de": "[[sensor]] hat [[limit]] °C unterschritten",
+        "fr": "[[sensor]] est passée sous [[limit]] °C",
+        "it": "[[sensor]] è sceso sotto [[limit]] °C",
+        "sv": "[[sensor]] sjönk under [[limit]] °C",
+        "no": "[[sensor]] falt under [[limit]] °C",
+        "es": "[[sensor]] ha bajado de [[limit]] °C",
+        "da": "[[sensor]] faldt under [[limit]] °C",
+        "ru": "[[sensor]] показал снижение ниже [[limit]] °C",
+        "pl": "[[sensor]] wskazał spadek poniżej [[limit]] °C",
+        "ko": "[[sensor]] 측정값이 [[limit]] °C보다 낮아짐",
+        "ar": "انخفضت قراءة [[sensor]] عن [[limit]] °C"
       },
       "hint": {
         "en": "Crosses the threshold with a 0.5 °C margin on each side.",
-        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně."
+        "cs": "Překročení hranice s odstupem 0,5 °C na každé straně.",
+        "nl": "De grens heeft aan beide kanten een marge van 0,5 °C.",
+        "de": "Der Schaltabstand beträgt auf beiden Seiten des Grenzwerts 0,5 °C.",
+        "fr": "Le seuil comporte une marge de 0,5 °C de chaque côté.",
+        "it": "La soglia ha un margine di 0,5 °C su ciascun lato.",
+        "sv": "Gränsen har en marginal på 0,5 °C på båda sidor.",
+        "no": "Grensen har en margin på 0,5 °C på hver side.",
+        "es": "Se aplica un margen de 0,5 °C a cada lado del umbral.",
+        "da": "Grænsen har en margen på 0,5 °C på hver side.",
+        "ru": "Учитывается запас в 0,5 °C с каждой стороны порога.",
+        "pl": "Po obu stronach progu obowiązuje margines 0,5 °C.",
+        "ko": "기준값의 위아래로 각각 0.5 °C의 여유를 두고 판단합니다.",
+        "ar": "يُحتسب تجاوز الحد بهامش 0.5 °C في كل اتجاه."
       },
       "args": [
         {
@@ -143,20 +359,56 @@
               "id": "upper",
               "label": {
                 "en": "Upper sensor",
-                "cs": "Horní čidlo"
+                "cs": "Horní čidlo",
+                "nl": "Bovenste sensor",
+                "de": "Oberer Sensor",
+                "fr": "Sonde haute",
+                "it": "Sensore superiore",
+                "sv": "Övre givare",
+                "no": "Øvre føler",
+                "es": "Sensor superior",
+                "da": "Øverste føler",
+                "ru": "Верхний датчик",
+                "pl": "Górny czujnik",
+                "ko": "상부 센서",
+                "ar": "المستشعر العلوي"
               }
             },
             {
               "id": "lower",
               "label": {
                 "en": "Lower sensor",
-                "cs": "Spodní čidlo"
+                "cs": "Spodní čidlo",
+                "nl": "Onderste sensor",
+                "de": "Unterer Sensor",
+                "fr": "Sonde basse",
+                "it": "Sensore inferiore",
+                "sv": "Nedre givare",
+                "no": "Nedre føler",
+                "es": "Sensor inferior",
+                "da": "Nederste føler",
+                "ru": "Нижний датчик",
+                "pl": "Dolny czujnik",
+                "ko": "하부 센서",
+                "ar": "المستشعر السفلي"
               }
             }
           ],
           "title": {
             "en": "Temperature sensor",
-            "cs": "Teplotní čidlo"
+            "cs": "Teplotní čidlo",
+            "nl": "Temperatuursensor",
+            "de": "Temperatursensor",
+            "fr": "Sonde de température",
+            "it": "Sensore di temperatura",
+            "sv": "Temperaturgivare",
+            "no": "Temperaturføler",
+            "es": "Sensor de temperatura",
+            "da": "Temperaturføler",
+            "ru": "Датчик температуры",
+            "pl": "Czujnik temperatury",
+            "ko": "온도 센서",
+            "ar": "مستشعر الحرارة"
           }
         },
         {
@@ -164,13 +416,37 @@
           "name": "limit",
           "placeholder": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           },
           "min": -40,
           "max": 150,
           "title": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           }
         }
       ],
@@ -180,7 +456,19 @@
           "type": "number",
           "title": {
             "en": "Water temperature (°C)",
-            "cs": "Teplota vody (°C)"
+            "cs": "Teplota vody (°C)",
+            "nl": "Watertemperatuur (°C)",
+            "de": "Wassertemperatur (°C)",
+            "fr": "Température de l’eau (°C)",
+            "it": "Temperatura dell’acqua (°C)",
+            "sv": "Vattentemperatur (°C)",
+            "no": "Vanntemperatur (°C)",
+            "es": "Temperatura del agua (°C)",
+            "da": "Vandtemperatur (°C)",
+            "ru": "Температура воды (°C)",
+            "pl": "Temperatura wody (°C)",
+            "ko": "수온(°C)",
+            "ar": "درجة حرارة الماء (°C)"
           },
           "example": 55
         }
@@ -190,25 +478,73 @@
       "id": "heating_started",
       "title": {
         "en": "Heating became active",
-        "cs": "Ohřev byl zahájen"
+        "cs": "Ohřev byl zahájen",
+        "nl": "De verwarming is gestart",
+        "de": "Der Heizvorgang hat begonnen",
+        "fr": "La chauffe a démarré",
+        "it": "Il riscaldamento è iniziato",
+        "sv": "Uppvärmningen startade",
+        "no": "Oppvarmingen startet",
+        "es": "Se ha iniciado el calentamiento",
+        "da": "Opvarmningen startede",
+        "ru": "Нагрев начался",
+        "pl": "Grzanie rozpoczęte",
+        "ko": "가열이 시작됨",
+        "ar": "بدأ التسخين"
       }
     },
     {
       "id": "heating_stopped",
       "title": {
         "en": "Heating became inactive",
-        "cs": "Ohřev byl ukončen"
+        "cs": "Ohřev byl ukončen",
+        "nl": "De verwarming is gestopt",
+        "de": "Der Heizvorgang ist beendet",
+        "fr": "La chauffe s’est arrêtée",
+        "it": "Il riscaldamento si è fermato",
+        "sv": "Uppvärmningen upphörde",
+        "no": "Oppvarmingen stoppet",
+        "es": "Se ha detenido el calentamiento",
+        "da": "Opvarmningen stoppede",
+        "ru": "Нагрев прекратился",
+        "pl": "Grzanie zakończone",
+        "ko": "가열이 중지됨",
+        "ar": "توقف التسخين"
       }
     },
     {
       "id": "heating_duration",
       "title": {
         "en": "Continuous heating reached a duration",
-        "cs": "Nepřetržitý ohřev dosáhl zadané doby"
+        "cs": "Nepřetržitý ohřev dosáhl zadané doby",
+        "nl": "De boiler heeft een bepaalde tijd onafgebroken verwarmd",
+        "de": "Die ununterbrochene Heizdauer wurde erreicht",
+        "fr": "La durée de chauffe continue est atteinte",
+        "it": "Il riscaldamento continuo ha raggiunto la durata prevista",
+        "sv": "Oavbruten uppvärmning nådde en viss tid",
+        "no": "Sammenhengende oppvarming nådde en bestemt varighet",
+        "es": "El calentamiento continuo ha alcanzado la duración prevista",
+        "da": "Den uafbrudte opvarmning nåede en bestemt varighed",
+        "ru": "Достигнута заданная длительность непрерывного нагрева",
+        "pl": "Osiągnięto określony czas ciągłego grzania",
+        "ko": "연속 가열 시간이 설정값에 도달함",
+        "ar": "بلغ التسخين المستمر المدة المحددة"
       },
       "titleFormatted": {
         "en": "Heating continued for [[minutes]] min",
-        "cs": "Ohřev trval souvisle [[minutes]] min"
+        "cs": "Ohřev trval souvisle [[minutes]] min",
+        "nl": "De boiler heeft [[minutes]] min onafgebroken verwarmd",
+        "de": "Der Speicher hat [[minutes]] Min. durchgehend geheizt",
+        "fr": "La chauffe a duré [[minutes]] min sans interruption",
+        "it": "Il riscaldamento è rimasto attivo per [[minutes]] min",
+        "sv": "Uppvärmningen pågick i [[minutes]] min utan avbrott",
+        "no": "Oppvarmingen varte i [[minutes]] min uten avbrudd",
+        "es": "El calentamiento ha durado [[minutes]] min sin interrupción",
+        "da": "Opvarmningen varede [[minutes]] min. uden afbrydelse",
+        "ru": "Нагрев шёл непрерывно [[minutes]] мин",
+        "pl": "Grzanie trwało bez przerwy przez [[minutes]] min",
+        "ko": "가열이 [[minutes]]분 동안 계속됨",
+        "ar": "استمر التسخين لمدة [[minutes]] دقيقة"
       },
       "args": [
         {
@@ -216,13 +552,37 @@
           "name": "minutes",
           "placeholder": {
             "en": "Minutes",
-            "cs": "Minuty"
+            "cs": "Minuty",
+            "nl": "Minuten",
+            "de": "Minuten",
+            "fr": "Minutes",
+            "it": "Minuti",
+            "sv": "Minuter",
+            "no": "Minutter",
+            "es": "Minutos",
+            "da": "Minutter",
+            "ru": "Минуты",
+            "pl": "Minuty",
+            "ko": "분",
+            "ar": "الدقائق"
           },
           "min": 1,
           "max": 1440,
           "title": {
             "en": "Minutes",
-            "cs": "Minuty"
+            "cs": "Minuty",
+            "nl": "Minuten",
+            "de": "Minuten",
+            "fr": "Minutes",
+            "it": "Minuti",
+            "sv": "Minuter",
+            "no": "Minutter",
+            "es": "Minutos",
+            "da": "Minutter",
+            "ru": "Минуты",
+            "pl": "Minuty",
+            "ko": "분",
+            "ar": "الدقائق"
           }
         }
       ],
@@ -232,7 +592,19 @@
           "type": "number",
           "title": {
             "en": "Observed heating duration (min)",
-            "cs": "Sledovaná doba ohřevu (min)"
+            "cs": "Sledovaná doba ohřevu (min)",
+            "nl": "Gemeten verwarmingsduur (min)",
+            "de": "Gemessene Heizdauer (Min.)",
+            "fr": "Durée de chauffe mesurée (min)",
+            "it": "Durata del riscaldamento rilevata (min)",
+            "sv": "Uppmätt uppvärmningstid (min)",
+            "no": "Målt oppvarmingstid (min)",
+            "es": "Duración del calentamiento observada (min)",
+            "da": "Målt opvarmningstid (min.)",
+            "ru": "Измеренная длительность нагрева (мин)",
+            "pl": "Zmierzony czas grzania (min)",
+            "ko": "관측된 가열 시간(분)",
+            "ar": "مدة التسخين المرصودة بالدقائق"
           },
           "example": 60
         }
@@ -242,7 +614,19 @@
       "id": "mode_changed",
       "title": {
         "en": "Operating mode changed",
-        "cs": "Provozní režim se změnil"
+        "cs": "Provozní režim se změnil",
+        "nl": "De bedrijfsmodus is veranderd",
+        "de": "Die Betriebsart hat sich geändert",
+        "fr": "Le mode de fonctionnement a changé",
+        "it": "La modalità è cambiata",
+        "sv": "Driftläget ändrades",
+        "no": "Driftsmodusen ble endret",
+        "es": "Ha cambiado el modo de funcionamiento",
+        "da": "Driftstilstanden blev ændret",
+        "ru": "Режим работы изменился",
+        "pl": "Tryb pracy się zmienił",
+        "ko": "작동 모드가 변경됨",
+        "ar": "تغيّر وضع التشغيل"
       },
       "tokens": [
         {
@@ -250,7 +634,19 @@
           "type": "string",
           "title": {
             "en": "Operating mode",
-            "cs": "Provozní režim"
+            "cs": "Provozní režim",
+            "nl": "Bedrijfsmodus",
+            "de": "Betriebsart",
+            "fr": "Mode de fonctionnement",
+            "it": "Modalità di funzionamento",
+            "sv": "Driftläge",
+            "no": "Driftsmodus",
+            "es": "Modo de funcionamiento",
+            "da": "Driftstilstand",
+            "ru": "Режим работы",
+            "pl": "Tryb pracy",
+            "ko": "작동 모드",
+            "ar": "وضع التشغيل"
           },
           "example": "SMART"
         }
@@ -260,7 +656,19 @@
       "id": "error_reported",
       "title": {
         "en": "Heater reported a fault",
-        "cs": "Bojler ohlásil závadu"
+        "cs": "Bojler ohlásil závadu",
+        "nl": "De boiler heeft een storing gemeld",
+        "de": "Der Speicher hat eine Störung gemeldet",
+        "fr": "Le chauffe-eau a signalé un défaut",
+        "it": "Lo scaldacqua ha segnalato un guasto",
+        "sv": "Beredaren rapporterade ett fel",
+        "no": "Berederen rapporterte en feil",
+        "es": "El termo ha notificado una avería",
+        "da": "Vandvarmeren rapporterede en fejl",
+        "ru": "Водонагреватель сообщил о неисправности",
+        "pl": "Podgrzewacz zgłosił usterkę",
+        "ko": "온수기가 오류를 보고함",
+        "ar": "أبلغ السخّان عن عطل"
       },
       "tokens": [
         {
@@ -268,7 +676,19 @@
           "type": "string",
           "title": {
             "en": "Reported faults",
-            "cs": "Hlášené závady"
+            "cs": "Hlášené závady",
+            "nl": "Gemelde storingen",
+            "de": "Gemeldete Störungen",
+            "fr": "Défauts signalés",
+            "it": "Guasti segnalati",
+            "sv": "Rapporterade fel",
+            "no": "Rapporterte feil",
+            "es": "Averías notificadas",
+            "da": "Rapporterede fejl",
+            "ru": "Обнаруженные неисправности",
+            "pl": "Zgłoszone usterki",
+            "ko": "보고된 오류",
+            "ar": "الأعطال المبلّغ عنها"
           },
           "example": "Er02"
         }
@@ -278,7 +698,19 @@
       "id": "error_changed",
       "title": {
         "en": "Heater fault status changed",
-        "cs": "Chybový stav bojleru se změnil"
+        "cs": "Chybový stav bojleru se změnil",
+        "nl": "De storingsstatus van de boiler is veranderd",
+        "de": "Der Störungsstatus hat sich geändert",
+        "fr": "L’état des défauts du chauffe-eau a changé",
+        "it": "Lo stato dei guasti è cambiato",
+        "sv": "Beredarens felstatus ändrades",
+        "no": "Feilstatusen til berederen ble endret",
+        "es": "Ha cambiado el estado de averías del termo",
+        "da": "Vandvarmerens fejlstatus ændrede sig",
+        "ru": "Состояние неисправностей изменилось",
+        "pl": "Stan usterek podgrzewacza się zmienił",
+        "ko": "온수기 오류 상태가 변경됨",
+        "ar": "تغيّرت حالة أعطال السخّان"
       },
       "tokens": [
         {
@@ -286,7 +718,19 @@
           "type": "string",
           "title": {
             "en": "Reported faults",
-            "cs": "Hlášené závady"
+            "cs": "Hlášené závady",
+            "nl": "Gemelde storingen",
+            "de": "Gemeldete Störungen",
+            "fr": "Défauts signalés",
+            "it": "Guasti segnalati",
+            "sv": "Rapporterade fel",
+            "no": "Rapporterte feil",
+            "es": "Averías notificadas",
+            "da": "Rapporterede fejl",
+            "ru": "Обнаруженные неисправности",
+            "pl": "Zgłoszone usterki",
+            "ko": "보고된 오류",
+            "ar": "الأعطال المبلّغ عنها"
           },
           "example": "Er02"
         }
@@ -296,43 +740,127 @@
       "id": "link_lost",
       "title": {
         "en": "BLE connection was lost",
-        "cs": "BLE spojení bylo ztraceno"
+        "cs": "BLE spojení bylo ztraceno",
+        "nl": "De BLE-verbinding is verbroken",
+        "de": "Die BLE-Verbindung ist abgebrochen",
+        "fr": "La connexion BLE a été perdue",
+        "it": "Connessione BLE persa",
+        "sv": "BLE-anslutningen bröts",
+        "no": "BLE-tilkoblingen ble brutt",
+        "es": "Se ha perdido la conexión BLE",
+        "da": "BLE-forbindelsen blev afbrudt",
+        "ru": "Соединение BLE потеряно",
+        "pl": "Utracono połączenie BLE",
+        "ko": "BLE 연결이 끊어짐",
+        "ar": "انقطع اتصال BLE"
       }
     },
     {
       "id": "link_restored",
       "title": {
         "en": "BLE connection was restored",
-        "cs": "BLE spojení bylo obnoveno"
+        "cs": "BLE spojení bylo obnoveno",
+        "nl": "De BLE-verbinding is hersteld",
+        "de": "Die BLE-Verbindung wurde wiederhergestellt",
+        "fr": "La connexion BLE a été rétablie",
+        "it": "Connessione BLE ripristinata",
+        "sv": "BLE-anslutningen återställdes",
+        "no": "BLE-tilkoblingen ble gjenopprettet",
+        "es": "Se ha recuperado la conexión BLE",
+        "da": "BLE-forbindelsen blev genoprettet",
+        "ru": "Соединение BLE восстановлено",
+        "pl": "Przywrócono połączenie BLE",
+        "ko": "BLE 연결이 복구됨",
+        "ar": "عاد اتصال BLE"
       }
     },
     {
       "id": "telemetry_stale",
       "title": {
         "en": "Telemetry ceased to be fresh",
-        "cs": "Telemetrie přestala být aktuální"
+        "cs": "Telemetrie přestala být aktuální",
+        "nl": "De meetgegevens zijn verouderd",
+        "de": "Die Messwerte sind veraltet",
+        "fr": "Les mesures ne sont plus à jour",
+        "it": "Le letture non sono più aggiornate",
+        "sv": "Mätvärdena blev inaktuella",
+        "no": "Målingene ble utdaterte",
+        "es": "Los datos han quedado obsoletos",
+        "da": "Målingerne blev forældede",
+        "ru": "Данные устарели",
+        "pl": "Pomiary straciły aktualność",
+        "ko": "측정 데이터의 유효 시간이 지남",
+        "ar": "انتهت صلاحية بيانات القياس"
       }
     },
     {
       "id": "telemetry_restored",
       "title": {
         "en": "Telemetry is fresh again",
-        "cs": "Telemetrie je opět aktuální"
+        "cs": "Telemetrie je opět aktuální",
+        "nl": "De meetgegevens zijn weer actueel",
+        "de": "Die Messwerte sind wieder aktuell",
+        "fr": "Les mesures sont à nouveau à jour",
+        "it": "Le letture sono di nuovo aggiornate",
+        "sv": "Mätvärdena är aktuella igen",
+        "no": "Målingene er oppdatert igjen",
+        "es": "Los datos vuelven a estar al día",
+        "da": "Målingerne er aktuelle igen",
+        "ru": "Данные снова актуальны",
+        "pl": "Pomiary są ponownie aktualne",
+        "ko": "측정 데이터가 다시 최신 상태가 됨",
+        "ar": "عادت بيانات القياس حديثة"
       }
     },
     {
       "id": "signal_low",
       "title": {
         "en": "Observed BLE signal fell below a limit",
-        "cs": "Zjištěný BLE signál klesl pod hranici"
+        "cs": "Zjištěný BLE signál klesl pod hranici",
+        "nl": "Het BLE-signaal is onder een grens gedaald",
+        "de": "Das BLE-Signal ist unter einen Grenzwert gefallen",
+        "fr": "Le signal BLE est passé sous un seuil",
+        "it": "Il segnale BLE è sceso sotto una soglia",
+        "sv": "BLE-signalen sjönk under en gräns",
+        "no": "BLE-signalet falt under en grense",
+        "es": "La señal BLE ha bajado de un límite",
+        "da": "BLE-signalet faldt under en grænse",
+        "ru": "Уровень сигнала BLE упал ниже порога",
+        "pl": "Siła sygnału BLE spadła poniżej progu",
+        "ko": "BLE 신호 강도가 기준값보다 낮아짐",
+        "ar": "انخفضت قوة إشارة BLE عن الحد المحدد"
       },
       "hint": {
-        "en": "Compares signal readings at consecutive successful connections.",
-        "cs": "Porovnává signál při po sobě jdoucích úspěšných připojeních."
+        "en": "Compares consecutive fresh signal readings.",
+        "cs": "Porovnává po sobě jdoucí aktuální hodnoty signálu.",
+        "nl": "Vergelijkt opeenvolgende actuele signaalmetingen.",
+        "de": "Vergleicht aufeinanderfolgende aktuelle Signalwerte.",
+        "fr": "Compare deux mesures récentes et consécutives du signal.",
+        "it": "Confronta letture recenti consecutive del segnale.",
+        "sv": "Jämför aktuella signalvärden i följd.",
+        "no": "Sammenligner påfølgende ferske signalmålinger.",
+        "es": "Compara mediciones recientes consecutivas de la señal.",
+        "da": "Sammenligner på hinanden følgende aktuelle signalmålinger.",
+        "ru": "Сравниваются последовательные актуальные измерения сигнала.",
+        "pl": "Porównuje kolejne aktualne pomiary siły sygnału.",
+        "ko": "연속으로 수신한 최신 신호 측정값을 비교합니다.",
+        "ar": "يقارن بين قراءتين حديثتين متتاليتين لقوة الإشارة."
       },
       "titleFormatted": {
         "en": "BLE signal fell below [[limit]] dBm",
-        "cs": "BLE signál klesl pod [[limit]] dBm"
+        "cs": "BLE signál klesl pod [[limit]] dBm",
+        "nl": "Het BLE-signaal is onder [[limit]] dBm gedaald",
+        "de": "Das BLE-Signal ist unter [[limit]] dBm gefallen",
+        "fr": "Le signal BLE est passé sous [[limit]] dBm",
+        "it": "Il segnale BLE è sceso sotto [[limit]] dBm",
+        "sv": "BLE-signalen sjönk under [[limit]] dBm",
+        "no": "BLE-signalet falt under [[limit]] dBm",
+        "es": "La señal BLE ha bajado de [[limit]] dBm",
+        "da": "BLE-signalet faldt under [[limit]] dBm",
+        "ru": "Уровень сигнала BLE упал ниже [[limit]] dBm",
+        "pl": "Siła sygnału BLE spadła poniżej [[limit]] dBm",
+        "ko": "BLE 신호 강도가 [[limit]] dBm보다 낮아짐",
+        "ar": "انخفضت قوة إشارة BLE عن [[limit]] dBm"
       },
       "args": [
         {
@@ -340,13 +868,37 @@
           "name": "limit",
           "placeholder": {
             "en": "Signal (dBm)",
-            "cs": "Signál (dBm)"
+            "cs": "Signál (dBm)",
+            "nl": "Signaal (dBm)",
+            "de": "Signal (dBm)",
+            "fr": "Signal (dBm)",
+            "it": "Segnale (dBm)",
+            "sv": "Signal (dBm)",
+            "no": "Signal (dBm)",
+            "es": "Señal (dBm)",
+            "da": "Signal (dBm)",
+            "ru": "Сигнал (dBm)",
+            "pl": "Sygnał (dBm)",
+            "ko": "신호 강도(dBm)",
+            "ar": "قوة الإشارة (dBm)"
           },
           "min": -127,
           "max": -1,
           "title": {
             "en": "Signal (dBm)",
-            "cs": "Signál (dBm)"
+            "cs": "Signál (dBm)",
+            "nl": "Signaal (dBm)",
+            "de": "Signal (dBm)",
+            "fr": "Signal (dBm)",
+            "it": "Segnale (dBm)",
+            "sv": "Signal (dBm)",
+            "no": "Signal (dBm)",
+            "es": "Señal (dBm)",
+            "da": "Signal (dBm)",
+            "ru": "Сигнал (dBm)",
+            "pl": "Sygnał (dBm)",
+            "ko": "신호 강도(dBm)",
+            "ar": "قوة الإشارة (dBm)"
           }
         }
       ],
@@ -356,7 +908,19 @@
           "type": "number",
           "title": {
             "en": "BLE signal strength",
-            "cs": "Síla signálu BLE"
+            "cs": "Síla signálu BLE",
+            "nl": "BLE-signaalsterkte",
+            "de": "BLE-Signalstärke",
+            "fr": "Puissance du signal BLE",
+            "it": "Intensità del segnale BLE",
+            "sv": "BLE-signalstyrka",
+            "no": "BLE-signalstyrke",
+            "es": "Intensidad de la señal BLE",
+            "da": "BLE-signalstyrke",
+            "ru": "Уровень сигнала BLE",
+            "pl": "Siła sygnału BLE",
+            "ko": "BLE 신호 강도",
+            "ar": "قوة إشارة BLE"
           },
           "example": -82
         }
@@ -368,18 +932,54 @@
       "id": "is_heating",
       "title": {
         "en": "The heater !{{is|is not}} heating",
-        "cs": "Bojler !{{ohřívá|neohřívá}} vodu"
+        "cs": "Bojler !{{ohřívá|neohřívá}} vodu",
+        "nl": "De boiler !{{verwarmt|verwarmt niet}}",
+        "de": "Der Speicher !{{heizt|heizt nicht}}",
+        "fr": "Le chauffe-eau !{{chauffe|ne chauffe pas}}",
+        "it": "Lo scaldacqua !{{sta riscaldando|non sta riscaldando}}",
+        "sv": "Beredaren !{{värmer|värmer inte}} vattnet",
+        "no": "Berederen !{{varmer|varmer ikke}} vannet",
+        "es": "El termo !{{está|no está}} calentando",
+        "da": "Vandvarmeren !{{opvarmer|opvarmer ikke}} vandet",
+        "ru": "Водонагреватель !{{нагревает|не нагревает}} воду",
+        "pl": "Podgrzewacz !{{grzeje|nie grzeje}}",
+        "ko": "온수기가 !{{가열 중임|가열 중이 아님}}",
+        "ar": "السخّان !{{يسخّن الماء|لا يسخّن الماء}}"
       }
     },
     {
       "id": "is_temperature_above",
       "title": {
         "en": "A water temperature is above a limit",
-        "cs": "Teplota vody je vyšší než hranice"
+        "cs": "Teplota vody je vyšší než hranice",
+        "nl": "Een watertemperatuur ligt boven een grens",
+        "de": "Eine Wassertemperatur liegt über einem Grenzwert",
+        "fr": "Une température de l’eau dépasse un seuil",
+        "it": "Una temperatura dell’acqua supera una soglia",
+        "sv": "En vattentemperatur ligger över en gräns",
+        "no": "En vanntemperatur er over en grense",
+        "es": "Una temperatura del agua supera un límite",
+        "da": "En vandtemperatur er over en grænse",
+        "ru": "Температура воды выше порога",
+        "pl": "Temperatura wody jest powyżej progu",
+        "ko": "수온이 기준값보다 높음",
+        "ar": "درجة حرارة الماء أعلى من الحد المحدد"
       },
       "titleFormatted": {
         "en": "[[sensor]] !{{is|is not}} above [[limit]] °C",
-        "cs": "[[sensor]] !{{je|není}} nad [[limit]] °C"
+        "cs": "[[sensor]] !{{je|není}} nad [[limit]] °C",
+        "nl": "[[sensor]] !{{ligt|ligt niet}} boven [[limit]] °C",
+        "de": "[[sensor]] !{{liegt|liegt nicht}} über [[limit]] °C",
+        "fr": "[[sensor]] !{{dépasse|ne dépasse pas}} [[limit]] °C",
+        "it": "[[sensor]] !{{supera|non supera}} [[limit]] °C",
+        "sv": "[[sensor]] !{{ligger|ligger inte}} över [[limit]] °C",
+        "no": "[[sensor]] !{{er|er ikke}} over [[limit]] °C",
+        "es": "[[sensor]] !{{supera|no supera}} [[limit]] °C",
+        "da": "[[sensor]] !{{er|er ikke}} over [[limit]] °C",
+        "ru": "[[sensor]] !{{показывает|не показывает}} температуру выше [[limit]] °C",
+        "pl": "[[sensor]] !{{wskazuje temperaturę|nie wskazuje temperatury}} powyżej [[limit]] °C",
+        "ko": "[[sensor]] 측정값이 [[limit]] °C보다 !{{높음|높지 않음}}",
+        "ar": "قراءة [[sensor]] !{{أعلى من|ليست أعلى من}} [[limit]] °C"
       },
       "args": [
         {
@@ -390,20 +990,56 @@
               "id": "upper",
               "label": {
                 "en": "Upper sensor",
-                "cs": "Horní čidlo"
+                "cs": "Horní čidlo",
+                "nl": "Bovenste sensor",
+                "de": "Oberer Sensor",
+                "fr": "Sonde haute",
+                "it": "Sensore superiore",
+                "sv": "Övre givare",
+                "no": "Øvre føler",
+                "es": "Sensor superior",
+                "da": "Øverste føler",
+                "ru": "Верхний датчик",
+                "pl": "Górny czujnik",
+                "ko": "상부 센서",
+                "ar": "المستشعر العلوي"
               }
             },
             {
               "id": "lower",
               "label": {
                 "en": "Lower sensor",
-                "cs": "Spodní čidlo"
+                "cs": "Spodní čidlo",
+                "nl": "Onderste sensor",
+                "de": "Unterer Sensor",
+                "fr": "Sonde basse",
+                "it": "Sensore inferiore",
+                "sv": "Nedre givare",
+                "no": "Nedre føler",
+                "es": "Sensor inferior",
+                "da": "Nederste føler",
+                "ru": "Нижний датчик",
+                "pl": "Dolny czujnik",
+                "ko": "하부 센서",
+                "ar": "المستشعر السفلي"
               }
             }
           ],
           "title": {
             "en": "Temperature sensor",
-            "cs": "Teplotní čidlo"
+            "cs": "Teplotní čidlo",
+            "nl": "Temperatuursensor",
+            "de": "Temperatursensor",
+            "fr": "Sonde de température",
+            "it": "Sensore di temperatura",
+            "sv": "Temperaturgivare",
+            "no": "Temperaturføler",
+            "es": "Sensor de temperatura",
+            "da": "Temperaturføler",
+            "ru": "Датчик температуры",
+            "pl": "Czujnik temperatury",
+            "ko": "온도 센서",
+            "ar": "مستشعر الحرارة"
           }
         },
         {
@@ -411,13 +1047,37 @@
           "name": "limit",
           "placeholder": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           },
           "min": -40,
           "max": 150,
           "title": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           }
         }
       ]
@@ -426,11 +1086,35 @@
       "id": "is_temperature_below",
       "title": {
         "en": "A water temperature is below a limit",
-        "cs": "Teplota vody je nižší než hranice"
+        "cs": "Teplota vody je nižší než hranice",
+        "nl": "Een watertemperatuur ligt onder een grens",
+        "de": "Eine Wassertemperatur liegt unter einem Grenzwert",
+        "fr": "Une température de l’eau est sous un seuil",
+        "it": "Una temperatura dell’acqua è sotto una soglia",
+        "sv": "En vattentemperatur ligger under en gräns",
+        "no": "En vanntemperatur er under en grense",
+        "es": "Una temperatura del agua está por debajo de un límite",
+        "da": "En vandtemperatur er under en grænse",
+        "ru": "Температура воды ниже порога",
+        "pl": "Temperatura wody jest poniżej progu",
+        "ko": "수온이 기준값보다 낮음",
+        "ar": "درجة حرارة الماء أقل من الحد المحدد"
       },
       "titleFormatted": {
         "en": "[[sensor]] !{{is|is not}} below [[limit]] °C",
-        "cs": "[[sensor]] !{{je|není}} pod [[limit]] °C"
+        "cs": "[[sensor]] !{{je|není}} pod [[limit]] °C",
+        "nl": "[[sensor]] !{{ligt|ligt niet}} onder [[limit]] °C",
+        "de": "[[sensor]] !{{liegt|liegt nicht}} unter [[limit]] °C",
+        "fr": "[[sensor]] !{{est|n’est pas}} sous [[limit]] °C",
+        "it": "[[sensor]] !{{è|non è}} sotto [[limit]] °C",
+        "sv": "[[sensor]] !{{ligger|ligger inte}} under [[limit]] °C",
+        "no": "[[sensor]] !{{er|er ikke}} under [[limit]] °C",
+        "es": "[[sensor]] !{{está|no está}} por debajo de [[limit]] °C",
+        "da": "[[sensor]] !{{er|er ikke}} under [[limit]] °C",
+        "ru": "[[sensor]] !{{показывает|не показывает}} температуру ниже [[limit]] °C",
+        "pl": "[[sensor]] !{{wskazuje temperaturę|nie wskazuje temperatury}} poniżej [[limit]] °C",
+        "ko": "[[sensor]] 측정값이 [[limit]] °C보다 !{{낮음|낮지 않음}}",
+        "ar": "قراءة [[sensor]] !{{أقل من|ليست أقل من}} [[limit]] °C"
       },
       "args": [
         {
@@ -441,20 +1125,56 @@
               "id": "upper",
               "label": {
                 "en": "Upper sensor",
-                "cs": "Horní čidlo"
+                "cs": "Horní čidlo",
+                "nl": "Bovenste sensor",
+                "de": "Oberer Sensor",
+                "fr": "Sonde haute",
+                "it": "Sensore superiore",
+                "sv": "Övre givare",
+                "no": "Øvre føler",
+                "es": "Sensor superior",
+                "da": "Øverste føler",
+                "ru": "Верхний датчик",
+                "pl": "Górny czujnik",
+                "ko": "상부 센서",
+                "ar": "المستشعر العلوي"
               }
             },
             {
               "id": "lower",
               "label": {
                 "en": "Lower sensor",
-                "cs": "Spodní čidlo"
+                "cs": "Spodní čidlo",
+                "nl": "Onderste sensor",
+                "de": "Unterer Sensor",
+                "fr": "Sonde basse",
+                "it": "Sensore inferiore",
+                "sv": "Nedre givare",
+                "no": "Nedre føler",
+                "es": "Sensor inferior",
+                "da": "Nederste føler",
+                "ru": "Нижний датчик",
+                "pl": "Dolny czujnik",
+                "ko": "하부 센서",
+                "ar": "المستشعر السفلي"
               }
             }
           ],
           "title": {
             "en": "Temperature sensor",
-            "cs": "Teplotní čidlo"
+            "cs": "Teplotní čidlo",
+            "nl": "Temperatuursensor",
+            "de": "Temperatursensor",
+            "fr": "Sonde de température",
+            "it": "Sensore di temperatura",
+            "sv": "Temperaturgivare",
+            "no": "Temperaturføler",
+            "es": "Sensor de temperatura",
+            "da": "Temperaturføler",
+            "ru": "Датчик температуры",
+            "pl": "Czujnik temperatury",
+            "ko": "온도 센서",
+            "ar": "مستشعر الحرارة"
           }
         },
         {
@@ -462,13 +1182,37 @@
           "name": "limit",
           "placeholder": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           },
           "min": -40,
           "max": 150,
           "title": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           }
         }
       ]
@@ -477,32 +1221,92 @@
       "id": "is_available",
       "title": {
         "en": "The heater !{{is|is not}} available via BLE",
-        "cs": "Bojler !{{je|není}} dostupný přes BLE"
+        "cs": "Bojler !{{je|není}} dostupný přes BLE",
+        "nl": "De boiler !{{is|is niet}} bereikbaar via BLE",
+        "de": "Der Speicher !{{ist|ist nicht}} über BLE erreichbar",
+        "fr": "Le chauffe-eau !{{est|n’est pas}} accessible via BLE",
+        "it": "Lo scaldacqua !{{è|non è}} raggiungibile via BLE",
+        "sv": "Beredaren !{{är|är inte}} tillgänglig via BLE",
+        "no": "Berederen !{{er|er ikke}} tilgjengelig via BLE",
+        "es": "El termo !{{está|no está}} disponible por BLE",
+        "da": "Vandvarmeren !{{er|er ikke}} tilgængelig via BLE",
+        "ru": "Водонагреватель !{{доступен|недоступен}} по BLE",
+        "pl": "Podgrzewacz !{{jest|nie jest}} dostępny przez BLE",
+        "ko": "BLE로 온수기에 !{{연결할 수 있음|연결할 수 없음}}",
+        "ar": "السخّان !{{متاح|غير متاح}} عبر BLE"
       }
     },
     {
       "id": "is_fresh",
       "title": {
         "en": "Telemetry !{{is|is not}} fresh",
-        "cs": "Telemetrie !{{je|není}} aktuální"
+        "cs": "Telemetrie !{{je|není}} aktuální",
+        "nl": "De meetgegevens !{{zijn|zijn niet}} actueel",
+        "de": "Die Messwerte !{{sind|sind nicht}} aktuell",
+        "fr": "Les mesures !{{sont|ne sont pas}} à jour",
+        "it": "Le letture !{{sono|non sono}} aggiornate",
+        "sv": "Mätvärdena !{{är|är inte}} aktuella",
+        "no": "Målingene !{{er|er ikke}} oppdatert",
+        "es": "Los datos !{{están|no están}} al día",
+        "da": "Målingerne !{{er|er ikke}} aktuelle",
+        "ru": "Данные !{{актуальны|неактуальны}}",
+        "pl": "Pomiary !{{są|nie są}} aktualne",
+        "ko": "측정 데이터가 !{{최신 상태임|최신 상태가 아님}}",
+        "ar": "بيانات القياس !{{حديثة|غير حديثة}}"
       }
     },
     {
       "id": "has_error",
       "title": {
         "en": "The heater !{{reports|does not report}} a fault",
-        "cs": "Bojler !{{hlásí|nehlásí}} závadu"
+        "cs": "Bojler !{{hlásí|nehlásí}} závadu",
+        "nl": "De boiler meldt !{{een|geen}} storing",
+        "de": "Der Speicher meldet !{{eine|keine}} Störung",
+        "fr": "Le chauffe-eau !{{signale un défaut|ne signale aucun défaut}}",
+        "it": "Lo scaldacqua !{{segnala un guasto|non segnala guasti}}",
+        "sv": "Beredaren !{{rapporterar ett fel|rapporterar inget fel}}",
+        "no": "Berederen !{{rapporterer en feil|rapporterer ingen feil}}",
+        "es": "El termo !{{notifica una avería|no notifica ninguna avería}}",
+        "da": "Vandvarmeren !{{rapporterer en fejl|rapporterer ingen fejl}}",
+        "ru": "Водонагреватель !{{сообщает|не сообщает}} о неисправности",
+        "pl": "Podgrzewacz !{{zgłasza usterkę|nie zgłasza usterki}}",
+        "ko": "온수기가 오류를 !{{보고함|보고하지 않음}}",
+        "ar": "السخّان !{{يبلّغ|لا يبلّغ}} عن عطل"
       }
     },
     {
       "id": "in_mode",
       "title": {
         "en": "The heater is in an operating mode",
-        "cs": "Bojler je v provozním režimu"
+        "cs": "Bojler je v provozním režimu",
+        "nl": "De boiler staat in een bepaalde modus",
+        "de": "Der Speicher ist in einer bestimmten Betriebsart",
+        "fr": "Le chauffe-eau est dans un mode donné",
+        "it": "Lo scaldacqua è in una modalità specifica",
+        "sv": "Beredaren är i ett visst driftläge",
+        "no": "Berederen er i en bestemt driftsmodus",
+        "es": "El termo está en un modo determinado",
+        "da": "Vandvarmeren er i en bestemt driftstilstand",
+        "ru": "Водонагреватель работает в заданном режиме",
+        "pl": "Podgrzewacz działa w określonym trybie",
+        "ko": "온수기가 특정 모드로 작동 중임",
+        "ar": "السخّان في وضع تشغيل محدد"
       },
       "titleFormatted": {
         "en": "The heater !{{is|is not}} in [[mode]] mode",
-        "cs": "Bojler !{{je|není}} v režimu [[mode]]"
+        "cs": "Bojler !{{je|není}} v režimu [[mode]]",
+        "nl": "De boiler staat !{{wel|niet}} in de modus [[mode]]",
+        "de": "Der Speicher !{{ist|ist nicht}} in der Betriebsart [[mode]]",
+        "fr": "Le chauffe-eau !{{est|n’est pas}} en mode [[mode]]",
+        "it": "Lo scaldacqua !{{è|non è}} in modalità [[mode]]",
+        "sv": "Beredaren !{{är|är inte}} i läget [[mode]]",
+        "no": "Berederen !{{er|er ikke}} i modusen [[mode]]",
+        "es": "El termo !{{está|no está}} en modo [[mode]]",
+        "da": "Vandvarmeren !{{er|er ikke}} i tilstanden [[mode]]",
+        "ru": "Водонагреватель !{{работает|не работает}} в режиме «[[mode]]»",
+        "pl": "Podgrzewacz !{{działa|nie działa}} w trybie [[mode]]",
+        "ko": "온수기가 [[mode]] 모드로 !{{작동 중임|작동 중이 아님}}",
+        "ar": "السخّان !{{في وضع|ليس في وضع}} [[mode]]"
       },
       "args": [
         {
@@ -513,69 +1317,189 @@
               "id": "stop",
               "label": {
                 "en": "Stopped",
-                "cs": "Zastaveno"
+                "cs": "Zastaveno",
+                "nl": "Gestopt",
+                "de": "Gestoppt",
+                "fr": "Arrêt",
+                "it": "Arrestato",
+                "sv": "Stoppad",
+                "no": "Stoppet",
+                "es": "Detenido",
+                "da": "Stoppet",
+                "ru": "Остановлен",
+                "pl": "Zatrzymany",
+                "ko": "정지",
+                "ar": "متوقف"
               }
             },
             {
               "id": "manual",
               "label": {
                 "en": "Manual",
-                "cs": "Ruční"
+                "cs": "Ruční",
+                "nl": "Handmatig",
+                "de": "Manuell",
+                "fr": "Manuel",
+                "it": "Manuale",
+                "sv": "Manuellt",
+                "no": "Manuell",
+                "es": "Manual",
+                "da": "Manuel",
+                "ru": "Ручной",
+                "pl": "Ręczny",
+                "ko": "수동",
+                "ar": "يدوي"
               }
             },
             {
               "id": "hdo",
               "label": {
                 "en": "Manual with HDO",
-                "cs": "Ruční s HDO"
+                "cs": "Ruční s HDO",
+                "nl": "Handmatig met HDO",
+                "de": "Manuell mit HDO",
+                "fr": "Manuel avec HDO",
+                "it": "Manuale con HDO",
+                "sv": "Manuellt med HDO",
+                "no": "Manuell med HDO",
+                "es": "Manual con HDO",
+                "da": "Manuel med HDO",
+                "ru": "Ручной с HDO",
+                "pl": "Ręczny z HDO",
+                "ko": "수동(HDO)",
+                "ar": "يدوي مع HDO"
               }
             },
             {
               "id": "smart",
               "label": {
                 "en": "Smart",
-                "cs": "SMART"
+                "cs": "SMART",
+                "nl": "Slim",
+                "de": "Smart",
+                "fr": "Intelligent",
+                "it": "Smart",
+                "sv": "Smart",
+                "no": "Smart",
+                "es": "Inteligente",
+                "da": "Smart",
+                "ru": "Умный",
+                "pl": "Inteligentny",
+                "ko": "스마트",
+                "ar": "ذكي"
               }
             },
             {
               "id": "smart_hdo",
               "label": {
                 "en": "Smart with HDO",
-                "cs": "SMART s HDO"
+                "cs": "SMART s HDO",
+                "nl": "Slim met HDO",
+                "de": "Smart mit HDO",
+                "fr": "Intelligent avec HDO",
+                "it": "Smart con HDO",
+                "sv": "Smart med HDO",
+                "no": "Smart med HDO",
+                "es": "Inteligente con HDO",
+                "da": "Smart med HDO",
+                "ru": "Умный с HDO",
+                "pl": "Inteligentny z HDO",
+                "ko": "스마트(HDO)",
+                "ar": "ذكي مع HDO"
               }
             },
             {
               "id": "antifreeze",
               "label": {
                 "en": "Frost protection",
-                "cs": "Ochrana před mrazem"
+                "cs": "Ochrana před mrazem",
+                "nl": "Vorstbeveiliging",
+                "de": "Frostschutz",
+                "fr": "Hors gel",
+                "it": "Antigelo",
+                "sv": "Frostskydd",
+                "no": "Frostsikring",
+                "es": "Antihielo",
+                "da": "Frostsikring",
+                "ru": "Защита от замерзания",
+                "pl": "Ochrona przed mrozem",
+                "ko": "동파 방지",
+                "ar": "الحماية من التجمد"
               }
             },
             {
               "id": "program",
               "label": {
                 "en": "Program",
-                "cs": "Program"
+                "cs": "Program",
+                "nl": "Programma",
+                "de": "Programm",
+                "fr": "Programme",
+                "it": "Programma",
+                "sv": "Program",
+                "no": "Program",
+                "es": "Programa",
+                "da": "Program",
+                "ru": "Программа",
+                "pl": "Program",
+                "ko": "프로그램",
+                "ar": "البرنامج"
               }
             },
             {
               "id": "test",
               "label": {
                 "en": "Test",
-                "cs": "Test"
+                "cs": "Test",
+                "nl": "Test",
+                "de": "Test",
+                "fr": "Test",
+                "it": "Test",
+                "sv": "Test",
+                "no": "Test",
+                "es": "Prueba",
+                "da": "Test",
+                "ru": "Тест",
+                "pl": "Test",
+                "ko": "테스트",
+                "ar": "اختبار"
               }
             },
             {
               "id": "holiday",
               "label": {
                 "en": "Holiday",
-                "cs": "Dovolená"
+                "cs": "Dovolená",
+                "nl": "Vakantie",
+                "de": "Urlaub",
+                "fr": "Vacances",
+                "it": "Vacanza",
+                "sv": "Semester",
+                "no": "Ferie",
+                "es": "Vacaciones",
+                "da": "Ferie",
+                "ru": "Отпуск",
+                "pl": "Urlop",
+                "ko": "휴가",
+                "ar": "عطلة"
               }
             }
           ],
           "title": {
             "en": "Operating mode",
-            "cs": "Provozní režim"
+            "cs": "Provozní režim",
+            "nl": "Bedrijfsmodus",
+            "de": "Betriebsart",
+            "fr": "Mode de fonctionnement",
+            "it": "Modalità di funzionamento",
+            "sv": "Driftläge",
+            "no": "Driftsmodus",
+            "es": "Modo de funcionamiento",
+            "da": "Driftstilstand",
+            "ru": "Режим работы",
+            "pl": "Tryb pracy",
+            "ko": "작동 모드",
+            "ar": "وضع التشغيل"
           }
         }
       ]
@@ -586,15 +1510,51 @@
       "id": "set_target_temperature",
       "title": {
         "en": "Set target temperature",
-        "cs": "Nastavit cílovou teplotu"
+        "cs": "Nastavit cílovou teplotu",
+        "nl": "Streeftemperatuur instellen",
+        "de": "Solltemperatur einstellen",
+        "fr": "Régler la température de consigne",
+        "it": "Imposta la temperatura desiderata",
+        "sv": "Ställ in måltemperatur",
+        "no": "Angi måltemperatur",
+        "es": "Ajustar la temperatura objetivo",
+        "da": "Indstil måltemperatur",
+        "ru": "Задать температуру",
+        "pl": "Ustaw temperaturę zadaną",
+        "ko": "목표 온도 설정",
+        "ar": "ضبط درجة الحرارة المطلوبة"
       },
       "titleFormatted": {
         "en": "Set target temperature to [[temperature]] °C",
-        "cs": "Nastavit cílovou teplotu na [[temperature]] °C"
+        "cs": "Nastavit cílovou teplotu na [[temperature]] °C",
+        "nl": "Streeftemperatuur instellen op [[temperature]] °C",
+        "de": "Solltemperatur auf [[temperature]] °C einstellen",
+        "fr": "Régler la consigne à [[temperature]] °C",
+        "it": "Imposta la temperatura a [[temperature]] °C",
+        "sv": "Ställ in måltemperaturen på [[temperature]] °C",
+        "no": "Sett måltemperaturen til [[temperature]] °C",
+        "es": "Ajustar la temperatura objetivo a [[temperature]] °C",
+        "da": "Indstil måltemperaturen til [[temperature]] °C",
+        "ru": "Задать температуру [[temperature]] °C",
+        "pl": "Ustaw temperaturę zadaną na [[temperature]] °C",
+        "ko": "목표 온도를 [[temperature]] °C로 설정",
+        "ar": "ضبط درجة الحرارة المطلوبة على [[temperature]] °C"
       },
       "hint": {
         "en": "Enter a whole number from 40 to 80. Use MANUAL or MANUAL HDO mode.",
-        "cs": "Zadejte celé číslo od 40 do 80. Použijte ruční režim nebo ruční režim s HDO."
+        "cs": "Zadejte celé číslo od 40 do 80. Použijte ruční režim nebo ruční režim s HDO.",
+        "nl": "Voer een geheel getal van 40 tot 80 in. Kies Handmatig of Handmatig met HDO.",
+        "de": "Gib eine ganze Zahl von 40 bis 80 ein. Wähle Manuell oder Manuell mit HDO.",
+        "fr": "Saisissez un entier de 40 à 80. Utilisez le mode Manuel ou Manuel avec HDO.",
+        "it": "Inserisci un intero da 40 a 80. Usa Manuale o Manuale con HDO.",
+        "sv": "Ange ett heltal mellan 40 och 80. Välj Manuellt eller Manuellt med HDO.",
+        "no": "Angi et heltall fra 40 til 80. Bruk Manuell eller Manuell med HDO.",
+        "es": "Introduce un entero de 40 a 80. Usa el modo Manual o Manual con HDO.",
+        "da": "Indtast et heltal fra 40 til 80. Vælg Manuel eller Manuel med HDO.",
+        "ru": "Введите целое число от 40 до 80. Выберите режим «Ручной» или «Ручной с HDO».",
+        "pl": "Podaj liczbę całkowitą od 40 do 80. Użyj trybu Ręczny lub Ręczny z HDO.",
+        "ko": "40~80 사이의 정수를 입력하세요. 수동(MANUAL) 또는 수동 HDO(MANUAL HDO) 모드를 사용하세요.",
+        "ar": "أدخل عددًا صحيحًا من 40 إلى 80. استخدم الوضع اليدوي (MANUAL) أو اليدوي مع HDO‏ (MANUAL HDO)."
       },
       "args": [
         {
@@ -602,13 +1562,37 @@
           "type": "number",
           "placeholder": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           },
           "min": 40,
           "max": 80,
           "title": {
             "en": "Temperature (°C)",
-            "cs": "Teplota (°C)"
+            "cs": "Teplota (°C)",
+            "nl": "Temperatuur (°C)",
+            "de": "Temperatur (°C)",
+            "fr": "Température (°C)",
+            "it": "Temperatura (°C)",
+            "sv": "Temperatur (°C)",
+            "no": "Temperatur (°C)",
+            "es": "Temperatura (°C)",
+            "da": "Temperatur (°C)",
+            "ru": "Температура (°C)",
+            "pl": "Temperatura (°C)",
+            "ko": "온도(°C)",
+            "ar": "درجة الحرارة (°C)"
           }
         }
       ]
@@ -617,11 +1601,35 @@
       "id": "set_operating_mode",
       "title": {
         "en": "Set operating mode",
-        "cs": "Nastavit provozní režim"
+        "cs": "Nastavit provozní režim",
+        "nl": "Bedrijfsmodus instellen",
+        "de": "Betriebsart einstellen",
+        "fr": "Choisir le mode de fonctionnement",
+        "it": "Imposta la modalità",
+        "sv": "Ställ in driftläge",
+        "no": "Velg driftsmodus",
+        "es": "Ajustar el modo de funcionamiento",
+        "da": "Vælg driftstilstand",
+        "ru": "Выбрать режим работы",
+        "pl": "Ustaw tryb pracy",
+        "ko": "작동 모드 설정",
+        "ar": "ضبط وضع التشغيل"
       },
       "titleFormatted": {
         "en": "Set operating mode to [[mode]]",
-        "cs": "Nastavit režim na [[mode]]"
+        "cs": "Nastavit režim na [[mode]]",
+        "nl": "Bedrijfsmodus instellen op [[mode]]",
+        "de": "Betriebsart auf [[mode]] einstellen",
+        "fr": "Activer le mode [[mode]]",
+        "it": "Imposta la modalità [[mode]]",
+        "sv": "Välj driftläget [[mode]]",
+        "no": "Sett driftsmodusen til [[mode]]",
+        "es": "Seleccionar el modo [[mode]]",
+        "da": "Skift driftstilstand til [[mode]]",
+        "ru": "Выбрать режим «[[mode]]»",
+        "pl": "Ustaw tryb pracy na [[mode]]",
+        "ko": "작동 모드를 [[mode]] 모드로 설정",
+        "ar": "ضبط وضع التشغيل على [[mode]]"
       },
       "args": [
         {
@@ -632,34 +1640,94 @@
               "id": "manual",
               "label": {
                 "en": "Manual",
-                "cs": "Ruční"
+                "cs": "Ruční",
+                "nl": "Handmatig",
+                "de": "Manuell",
+                "fr": "Manuel",
+                "it": "Manuale",
+                "sv": "Manuellt",
+                "no": "Manuell",
+                "es": "Manual",
+                "da": "Manuel",
+                "ru": "Ручной",
+                "pl": "Ręczny",
+                "ko": "수동",
+                "ar": "يدوي"
               }
             },
             {
               "id": "smart",
               "label": {
                 "en": "Smart",
-                "cs": "SMART"
+                "cs": "SMART",
+                "nl": "Slim",
+                "de": "Smart",
+                "fr": "Intelligent",
+                "it": "Smart",
+                "sv": "Smart",
+                "no": "Smart",
+                "es": "Inteligente",
+                "da": "Smart",
+                "ru": "Умный",
+                "pl": "Inteligentny",
+                "ko": "스마트",
+                "ar": "ذكي"
               }
             },
             {
               "id": "antifreeze",
               "label": {
                 "en": "Frost protection",
-                "cs": "Ochrana před mrazem"
+                "cs": "Ochrana před mrazem",
+                "nl": "Vorstbeveiliging",
+                "de": "Frostschutz",
+                "fr": "Hors gel",
+                "it": "Antigelo",
+                "sv": "Frostskydd",
+                "no": "Frostsikring",
+                "es": "Antihielo",
+                "da": "Frostsikring",
+                "ru": "Защита от замерзания",
+                "pl": "Ochrona przed mrozem",
+                "ko": "동파 방지",
+                "ar": "الحماية من التجمد"
               }
             },
             {
               "id": "program",
               "label": {
                 "en": "Program",
-                "cs": "Program"
+                "cs": "Program",
+                "nl": "Programma",
+                "de": "Programm",
+                "fr": "Programme",
+                "it": "Programma",
+                "sv": "Program",
+                "no": "Program",
+                "es": "Programa",
+                "da": "Program",
+                "ru": "Программа",
+                "pl": "Program",
+                "ko": "프로그램",
+                "ar": "البرنامج"
               }
             }
           ],
           "title": {
             "en": "Operating mode",
-            "cs": "Provozní režim"
+            "cs": "Provozní režim",
+            "nl": "Bedrijfsmodus",
+            "de": "Betriebsart",
+            "fr": "Mode de fonctionnement",
+            "it": "Modalità di funzionamento",
+            "sv": "Driftläge",
+            "no": "Driftsmodus",
+            "es": "Modo de funcionamiento",
+            "da": "Driftstilstand",
+            "ru": "Режим работы",
+            "pl": "Tryb pracy",
+            "ko": "작동 모드",
+            "ar": "وضع التشغيل"
           }
         }
       ]
@@ -668,11 +1736,35 @@
       "id": "set_hdo_decoder",
       "title": {
         "en": "Set HDO decoder",
-        "cs": "Nastavit dekodér HDO"
+        "cs": "Nastavit dekodér HDO",
+        "nl": "HDO-decoder instellen",
+        "de": "HDO-Decoder einstellen",
+        "fr": "Régler le décodeur HDO",
+        "it": "Imposta il decodificatore HDO",
+        "sv": "Ställ in HDO-avkodaren",
+        "no": "Still inn HDO-dekoderen",
+        "es": "Configurar el decodificador HDO",
+        "da": "Indstil HDO-dekoder",
+        "ru": "Настроить декодер HDO",
+        "pl": "Ustaw dekoder HDO",
+        "ko": "HDO 디코더 설정",
+        "ar": "ضبط مفكك ترميز HDO"
       },
       "titleFormatted": {
         "en": "Set HDO decoder to [[state]]",
-        "cs": "Nastavit dekodér HDO na [[state]]"
+        "cs": "Nastavit dekodér HDO na [[state]]",
+        "nl": "HDO-decoder instellen op [[state]]",
+        "de": "HDO-Decoder auf [[state]] stellen",
+        "fr": "Régler le décodeur HDO sur [[state]]",
+        "it": "Imposta il decodificatore HDO su [[state]]",
+        "sv": "Ställ HDO-avkodaren på [[state]]",
+        "no": "Sett HDO-dekoderen til [[state]]",
+        "es": "Poner el decodificador HDO en [[state]]",
+        "da": "Indstil HDO-dekoderen til [[state]]",
+        "ru": "Декодер HDO: [[state]]",
+        "pl": "Ustaw dekoder HDO na [[state]]",
+        "ko": "HDO 디코더를 [[state]] 상태로 설정",
+        "ar": "ضبط مفكك ترميز HDO على [[state]]"
       },
       "args": [
         {
@@ -683,20 +1775,56 @@
               "id": "on",
               "label": {
                 "en": "On",
-                "cs": "Zapnuto"
+                "cs": "Zapnuto",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "Marche",
+                "it": "Acceso",
+                "sv": "På",
+                "no": "På",
+                "es": "Activado",
+                "da": "Til",
+                "ru": "Вкл.",
+                "pl": "Włączone",
+                "ko": "켜기",
+                "ar": "تشغيل"
               }
             },
             {
               "id": "off",
               "label": {
                 "en": "Off",
-                "cs": "Vypnuto"
+                "cs": "Vypnuto",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Arrêt",
+                "it": "Spento",
+                "sv": "Av",
+                "no": "Av",
+                "es": "Desactivado",
+                "da": "Fra",
+                "ru": "Выкл.",
+                "pl": "Wyłączone",
+                "ko": "끄기",
+                "ar": "إيقاف"
               }
             }
           ],
           "title": {
             "en": "State",
-            "cs": "Stav"
+            "cs": "Stav",
+            "nl": "Status",
+            "de": "Status",
+            "fr": "État",
+            "it": "Stato",
+            "sv": "Status",
+            "no": "Status",
+            "es": "Estado",
+            "da": "Status",
+            "ru": "Состояние",
+            "pl": "Stan",
+            "ko": "상태",
+            "ar": "الحالة"
           }
         }
       ]
@@ -705,15 +1833,51 @@
       "id": "set_program_temperatures",
       "title": {
         "en": "Set program temperatures",
-        "cs": "Nastavit teploty programu"
+        "cs": "Nastavit teploty programu",
+        "nl": "Programmatemperaturen instellen",
+        "de": "Programmtemperaturen einstellen",
+        "fr": "Régler les températures du programme",
+        "it": "Imposta le temperature del programma",
+        "sv": "Ställ in programtemperaturer",
+        "no": "Angi programtemperaturer",
+        "es": "Ajustar las temperaturas del programa",
+        "da": "Indstil programtemperaturer",
+        "ru": "Задать температуры программы",
+        "pl": "Ustaw temperatury programu",
+        "ko": "프로그램 온도 설정",
+        "ar": "ضبط درجات حرارة البرنامج"
       },
       "titleFormatted": {
         "en": "Set program temperatures to [[low]] and [[high]] °C",
-        "cs": "Nastavit teploty programu na [[low]] a [[high]] °C"
+        "cs": "Nastavit teploty programu na [[low]] a [[high]] °C",
+        "nl": "Programmatemperaturen instellen op [[low]] en [[high]] °C",
+        "de": "Programmtemperaturen auf [[low]] und [[high]] °C einstellen",
+        "fr": "Régler les températures du programme à [[low]] et [[high]] °C",
+        "it": "Imposta le temperature del programma a [[low]] e [[high]] °C",
+        "sv": "Ställ in programtemperaturerna på [[low]] och [[high]] °C",
+        "no": "Sett programtemperaturene til [[low]] og [[high]] °C",
+        "es": "Ajustar las temperaturas del programa a [[low]] y [[high]] °C",
+        "da": "Indstil programtemperaturerne til [[low]] og [[high]] °C",
+        "ru": "Задать температуры программы [[low]] и [[high]] °C",
+        "pl": "Ustaw temperatury programu na [[low]] i [[high]] °C",
+        "ko": "프로그램 최저 온도를 [[low]] °C, 최고 온도를 [[high]] °C로 설정",
+        "ar": "ضبط درجتَي حرارة البرنامج على [[low]] و[[high]] °C"
       },
       "hint": {
         "en": "Enter two whole numbers from 10 to 80 °C. The low temperature must be lower than the high temperature.",
-        "cs": "Zadejte dvě celá čísla od 10 do 80 °C. Dolní teplota musí být nižší než horní."
+        "cs": "Zadejte dvě celá čísla od 10 do 80 °C. Dolní teplota musí být nižší než horní.",
+        "nl": "Voer twee gehele temperaturen van 10 tot 80 °C in. De lage waarde moet kleiner zijn dan de hoge.",
+        "de": "Gib zwei ganze Temperaturen von 10 bis 80 °C ein. Die untere muss kleiner als die obere sein.",
+        "fr": "Saisissez deux températures entières de 10 à 80 °C. La valeur basse doit être inférieure à la valeur haute.",
+        "it": "Inserisci due temperature intere da 10 a 80 °C. La minima deve essere inferiore alla massima.",
+        "sv": "Ange två heltal mellan 10 och 80 °C. Den lägre temperaturen måste vara mindre än den högre.",
+        "no": "Angi to heltall fra 10 til 80 °C. Den lave temperaturen må være lavere enn den høye.",
+        "es": "Introduce dos temperaturas enteras de 10 a 80 °C. La baja debe ser inferior a la alta.",
+        "da": "Angiv to heltal fra 10 til 80 °C. Den lave temperatur skal være lavere end den høje.",
+        "ru": "Введите две целые температуры от 10 до 80 °C. Нижняя температура должна быть меньше верхней.",
+        "pl": "Podaj dwie temperatury w pełnych stopniach od 10 do 80 °C. Dolna musi być niższa od górnej.",
+        "ko": "프로그램 온도를 10~80 °C 사이의 정수로 입력하세요. 최저 온도는 최고 온도보다 낮아야 합니다.",
+        "ar": "أدخل درجات حرارة البرنامج كأعداد صحيحة من 10 إلى 80 °C. يجب أن تكون درجة الحرارة الدنيا أقل من القصوى."
       },
       "args": [
         {
@@ -721,13 +1885,37 @@
           "name": "low",
           "placeholder": {
             "en": "Low temperature (°C)",
-            "cs": "Dolní teplota (°C)"
+            "cs": "Dolní teplota (°C)",
+            "nl": "Lage temperatuur (°C)",
+            "de": "Untere Temperatur (°C)",
+            "fr": "Température basse (°C)",
+            "it": "Temperatura minima (°C)",
+            "sv": "Låg temperatur (°C)",
+            "no": "Lav temperatur (°C)",
+            "es": "Temperatura baja (°C)",
+            "da": "Lav temperatur (°C)",
+            "ru": "Нижняя температура (°C)",
+            "pl": "Dolna temperatura (°C)",
+            "ko": "최저 온도(°C)",
+            "ar": "درجة الحرارة الدنيا (°C)"
           },
           "min": 10,
           "max": 80,
           "title": {
             "en": "Low temperature (°C)",
-            "cs": "Dolní teplota (°C)"
+            "cs": "Dolní teplota (°C)",
+            "nl": "Lage temperatuur (°C)",
+            "de": "Untere Temperatur (°C)",
+            "fr": "Température basse (°C)",
+            "it": "Temperatura minima (°C)",
+            "sv": "Låg temperatur (°C)",
+            "no": "Lav temperatur (°C)",
+            "es": "Temperatura baja (°C)",
+            "da": "Lav temperatur (°C)",
+            "ru": "Нижняя температура (°C)",
+            "pl": "Dolna temperatura (°C)",
+            "ko": "최저 온도(°C)",
+            "ar": "درجة الحرارة الدنيا (°C)"
           }
         },
         {
@@ -735,13 +1923,37 @@
           "name": "high",
           "placeholder": {
             "en": "High temperature (°C)",
-            "cs": "Horní teplota (°C)"
+            "cs": "Horní teplota (°C)",
+            "nl": "Hoge temperatuur (°C)",
+            "de": "Obere Temperatur (°C)",
+            "fr": "Température haute (°C)",
+            "it": "Temperatura massima (°C)",
+            "sv": "Hög temperatur (°C)",
+            "no": "Høy temperatur (°C)",
+            "es": "Temperatura alta (°C)",
+            "da": "Høj temperatur (°C)",
+            "ru": "Верхняя температура (°C)",
+            "pl": "Górna temperatura (°C)",
+            "ko": "최고 온도(°C)",
+            "ar": "درجة الحرارة القصوى (°C)"
           },
           "min": 10,
           "max": 80,
           "title": {
             "en": "High temperature (°C)",
-            "cs": "Horní teplota (°C)"
+            "cs": "Horní teplota (°C)",
+            "nl": "Hoge temperatuur (°C)",
+            "de": "Obere Temperatur (°C)",
+            "fr": "Température haute (°C)",
+            "it": "Temperatura massima (°C)",
+            "sv": "Hög temperatur (°C)",
+            "no": "Høy temperatur (°C)",
+            "es": "Temperatura alta (°C)",
+            "da": "Høj temperatur (°C)",
+            "ru": "Верхняя температура (°C)",
+            "pl": "Górna temperatura (°C)",
+            "ko": "최고 온도(°C)",
+            "ar": "درجة الحرارة القصوى (°C)"
           }
         }
       ]
@@ -750,15 +1962,51 @@
       "id": "schedule_holiday",
       "title": {
         "en": "Schedule holiday",
-        "cs": "Naplánovat dovolenou"
+        "cs": "Naplánovat dovolenou",
+        "nl": "Vakantie plannen",
+        "de": "Urlaub planen",
+        "fr": "Planifier les vacances",
+        "it": "Pianifica la vacanza",
+        "sv": "Schemalägg semester",
+        "no": "Planlegg ferie",
+        "es": "Programar vacaciones",
+        "da": "Planlæg ferie",
+        "ru": "Запланировать отпуск",
+        "pl": "Zaplanuj urlop",
+        "ko": "휴가 일정 설정",
+        "ar": "جدولة عطلة"
       },
       "titleFormatted": {
         "en": "Start holiday in [[startsIn]] days for [[duration]] days",
-        "cs": "Naplánovat dovolenou za [[startsIn]] dnů na [[duration]] dnů"
+        "cs": "Naplánovat dovolenou za [[startsIn]] dnů na [[duration]] dnů",
+        "nl": "Vakantie over [[startsIn]] dagen starten voor [[duration]] dagen",
+        "de": "Urlaub in [[startsIn]] Tagen für [[duration]] Tage starten",
+        "fr": "Activer le mode vacances dans [[startsIn]] j pour [[duration]] j",
+        "it": "Avvia la vacanza tra [[startsIn]] giorni per [[duration]] giorni",
+        "sv": "Starta semesterläget om [[startsIn]] dagar i [[duration]] dagar",
+        "no": "Start feriemodus om [[startsIn]] dager i [[duration]] dager",
+        "es": "Iniciar vacaciones dentro de [[startsIn]] días durante [[duration]] días",
+        "da": "Start ferietilstand om [[startsIn]] dage i [[duration]] dage",
+        "ru": "Включить отпуск через [[startsIn]] дн. на [[duration]] дн.",
+        "pl": "Rozpocznij urlop za [[startsIn]] dni na [[duration]] dni",
+        "ko": "[[startsIn]]일 후부터 [[duration]]일 동안 휴가 모드 사용",
+        "ar": "بدء العطلة بعد [[startsIn]] يومًا لمدة [[duration]] يومًا"
       },
       "hint": {
         "en": "Use 0 to start today. Enter the duration in days.",
-        "cs": "Pro začátek dnes zadejte 0. Délku zadejte ve dnech."
+        "cs": "Pro začátek dnes zadejte 0. Délku zadejte ve dnech.",
+        "nl": "Gebruik 0 om vandaag te beginnen. Voer de duur in dagen in.",
+        "de": "Gib 0 ein, um heute zu beginnen. Gib die Dauer in Tagen an.",
+        "fr": "Saisissez 0 pour commencer aujourd’hui. Indiquez la durée en jours.",
+        "it": "Usa 0 per iniziare oggi. Inserisci la durata in giorni.",
+        "sv": "Ange 0 för att börja idag. Ange längden i dagar.",
+        "no": "Bruk 0 for å starte i dag. Angi varigheten i dager.",
+        "es": "Usa 0 para empezar hoy. Indica la duración en días.",
+        "da": "Angiv 0 for at starte i dag. Angiv varigheden i dage.",
+        "ru": "Укажите 0, чтобы начать сегодня. Задайте длительность в днях.",
+        "pl": "Wpisz 0, aby rozpocząć dzisiaj. Podaj czas trwania w dniach.",
+        "ko": "오늘 시작하려면 0을 입력하세요. 기간은 일 단위로 입력하세요.",
+        "ar": "أدخل 0 للبدء اليوم. أدخل المدة بالأيام."
       },
       "args": [
         {
@@ -766,13 +2014,37 @@
           "name": "startsIn",
           "placeholder": {
             "en": "Days until start",
-            "cs": "Počet dnů do začátku"
+            "cs": "Počet dnů do začátku",
+            "nl": "Dagen tot de start",
+            "de": "Tage bis zum Beginn",
+            "fr": "Jours avant le début",
+            "it": "Giorni all’inizio",
+            "sv": "Dagar till start",
+            "no": "Dager til start",
+            "es": "Días hasta el inicio",
+            "da": "Dage til start",
+            "ru": "Дней до начала",
+            "pl": "Dni do rozpoczęcia",
+            "ko": "시작까지 남은 일수",
+            "ar": "الأيام المتبقية حتى البدء"
           },
           "min": 0,
           "max": 365,
           "title": {
             "en": "Days until start",
-            "cs": "Počet dnů do začátku"
+            "cs": "Počet dnů do začátku",
+            "nl": "Dagen tot de start",
+            "de": "Tage bis zum Beginn",
+            "fr": "Jours avant le début",
+            "it": "Giorni all’inizio",
+            "sv": "Dagar till start",
+            "no": "Dager til start",
+            "es": "Días hasta el inicio",
+            "da": "Dage til start",
+            "ru": "Дней до начала",
+            "pl": "Dni do rozpoczęcia",
+            "ko": "시작까지 남은 일수",
+            "ar": "الأيام المتبقية حتى البدء"
           }
         },
         {
@@ -780,13 +2052,37 @@
           "name": "duration",
           "placeholder": {
             "en": "Duration in days",
-            "cs": "Délka ve dnech"
+            "cs": "Délka ve dnech",
+            "nl": "Duur in dagen",
+            "de": "Dauer in Tagen",
+            "fr": "Durée en jours",
+            "it": "Durata in giorni",
+            "sv": "Antal dagar",
+            "no": "Varighet i dager",
+            "es": "Duración en días",
+            "da": "Varighed i dage",
+            "ru": "Длительность в днях",
+            "pl": "Czas trwania w dniach",
+            "ko": "기간(일)",
+            "ar": "المدة بالأيام"
           },
           "min": 1,
           "max": 365,
           "title": {
             "en": "Duration in days",
-            "cs": "Délka ve dnech"
+            "cs": "Délka ve dnech",
+            "nl": "Duur in dagen",
+            "de": "Dauer in Tagen",
+            "fr": "Durée en jours",
+            "it": "Durata in giorni",
+            "sv": "Antal dagar",
+            "no": "Varighet i dager",
+            "es": "Duración en días",
+            "da": "Varighed i dage",
+            "ru": "Длительность в днях",
+            "pl": "Czas trwania w dniach",
+            "ko": "기간(일)",
+            "ar": "المدة بالأيام"
           }
         }
       ]
@@ -795,22 +2091,70 @@
       "id": "cancel_holiday",
       "title": {
         "en": "Cancel holiday",
-        "cs": "Zrušit dovolenou"
+        "cs": "Zrušit dovolenou",
+        "nl": "Vakantie annuleren",
+        "de": "Urlaub abbrechen",
+        "fr": "Annuler les vacances",
+        "it": "Annulla la vacanza",
+        "sv": "Avbryt semester",
+        "no": "Avbryt ferie",
+        "es": "Cancelar vacaciones",
+        "da": "Annuller ferie",
+        "ru": "Отменить отпуск",
+        "pl": "Anuluj urlop",
+        "ko": "휴가 취소",
+        "ar": "إلغاء العطلة"
       }
     },
     {
       "id": "set_anti_legionella",
       "title": {
         "en": "Set anti-legionella",
-        "cs": "Nastavit antilegionellu"
+        "cs": "Nastavit antilegionellu",
+        "nl": "Legionellapreventie instellen",
+        "de": "Legionellenschutz einstellen",
+        "fr": "Régler la protection anti-légionelles",
+        "it": "Imposta il trattamento antilegionella",
+        "sv": "Ställ in legionellaskydd",
+        "no": "Still inn legionellabeskyttelse",
+        "es": "Configurar el tratamiento antilegionela",
+        "da": "Indstil legionellabeskyttelse",
+        "ru": "Настроить защиту от легионеллы",
+        "pl": "Ustaw ochronę przed Legionellą",
+        "ko": "레지오넬라 방지 기능 설정",
+        "ar": "ضبط الوقاية من الليجيونيلا"
       },
       "titleFormatted": {
         "en": "Set anti-legionella to [[state]]",
-        "cs": "Nastavit antilegionellu na [[state]]"
+        "cs": "Nastavit antilegionellu na [[state]]",
+        "nl": "Legionellapreventie instellen op [[state]]",
+        "de": "Legionellenschutz auf [[state]] stellen",
+        "fr": "Régler la protection anti-légionelles sur [[state]]",
+        "it": "Imposta il trattamento antilegionella su [[state]]",
+        "sv": "Ställ legionellaskyddet på [[state]]",
+        "no": "Sett legionellabeskyttelsen til [[state]]",
+        "es": "Poner el tratamiento antilegionela en [[state]]",
+        "da": "Indstil legionellabeskyttelsen til [[state]]",
+        "ru": "Защита от легионеллы: [[state]]",
+        "pl": "Ustaw ochronę przed Legionellą na [[state]]",
+        "ko": "레지오넬라 방지 기능을 [[state]] 상태로 설정",
+        "ar": "ضبط الوقاية من الليجيونيلا على [[state]]"
       },
       "hint": {
         "en": "Requires heater firmware 1.6 or later.",
-        "cs": "Vyžaduje firmware bojleru 1.6 nebo novější."
+        "cs": "Vyžaduje firmware bojleru 1.6 nebo novější.",
+        "nl": "Vereist boilerfirmware 1.6 of hoger.",
+        "de": "Erfordert Speicherfirmware 1.6 oder höher.",
+        "fr": "Nécessite le micrologiciel 1.6 ou ultérieur du chauffe-eau.",
+        "it": "Richiede il firmware 1.6 o successivo.",
+        "sv": "Kräver version 1.6 eller senare av beredarens fasta programvara.",
+        "no": "Krever fastvare 1.6 eller nyere på berederen.",
+        "es": "Requiere firmware 1.6 o posterior.",
+        "da": "Kræver firmware 1.6 eller nyere på vandvarmeren.",
+        "ru": "Требуется прошивка водонагревателя 1.6 или новее.",
+        "pl": "Wymaga oprogramowania podgrzewacza w wersji 1.6 lub nowszej.",
+        "ko": "온수기 펌웨어 버전 1.6 이상이 필요합니다.",
+        "ar": "يتطلب إصدار 1.6 أو أحدث من البرنامج الثابت للسخّان."
       },
       "args": [
         {
@@ -821,20 +2165,56 @@
               "id": "on",
               "label": {
                 "en": "On",
-                "cs": "Zapnuto"
+                "cs": "Zapnuto",
+                "nl": "Aan",
+                "de": "Ein",
+                "fr": "Marche",
+                "it": "Acceso",
+                "sv": "På",
+                "no": "På",
+                "es": "Activado",
+                "da": "Til",
+                "ru": "Вкл.",
+                "pl": "Włączone",
+                "ko": "켜기",
+                "ar": "تشغيل"
               }
             },
             {
               "id": "off",
               "label": {
                 "en": "Off",
-                "cs": "Vypnuto"
+                "cs": "Vypnuto",
+                "nl": "Uit",
+                "de": "Aus",
+                "fr": "Arrêt",
+                "it": "Spento",
+                "sv": "Av",
+                "no": "Av",
+                "es": "Desactivado",
+                "da": "Fra",
+                "ru": "Выкл.",
+                "pl": "Wyłączone",
+                "ko": "끄기",
+                "ar": "إيقاف"
               }
             }
           ],
           "title": {
             "en": "State",
-            "cs": "Stav"
+            "cs": "Stav",
+            "nl": "Status",
+            "de": "Status",
+            "fr": "État",
+            "it": "Stato",
+            "sv": "Status",
+            "no": "Status",
+            "es": "Estado",
+            "da": "Status",
+            "ru": "Состояние",
+            "pl": "Stan",
+            "ko": "상태",
+            "ar": "الحالة"
           }
         }
       ]
@@ -843,25 +2223,73 @@
       "id": "reset_energy_counter",
       "title": {
         "en": "Reset heater energy counter",
-        "cs": "Vynulovat počítadlo spotřeby bojleru"
+        "cs": "Vynulovat počítadlo spotřeby bojleru",
+        "nl": "Energieteller van de boiler resetten",
+        "de": "Energiezähler des Speichers zurücksetzen",
+        "fr": "Remettre le compteur d’énergie à zéro",
+        "it": "Azzera il contatore di energia dello scaldacqua",
+        "sv": "Nollställ beredarens energimätare",
+        "no": "Nullstill berederens energimåler",
+        "es": "Poner a cero el contador de energía del termo",
+        "da": "Nulstil vandvarmerens energimåler",
+        "ru": "Сбросить счётчик энергии водонагревателя",
+        "pl": "Wyzeruj licznik energii podgrzewacza",
+        "ko": "온수기 에너지 사용량 초기화",
+        "ar": "تصفير عدّاد طاقة السخّان"
       },
       "hint": {
         "en": "This clears the cumulative energy counter stored on the heater.",
-        "cs": "Tato akce vynuluje celkovou spotřebu uloženou v bojleru."
+        "cs": "Tato akce vynuluje celkovou spotřebu uloženou v bojleru.",
+        "nl": "Hiermee wis je de totale energiestand op de boiler.",
+        "de": "Löscht den gespeicherten Gesamtverbrauch am Gerät.",
+        "fr": "Cette action efface le total d’énergie enregistré sur le chauffe-eau.",
+        "it": "Cancella il totale di energia registrato sullo scaldacqua.",
+        "sv": "Raderar den sammanlagda energiförbrukningen i beredaren.",
+        "no": "Sletter det samlede energiforbruket som er lagret på berederen.",
+        "es": "Borra el total de energía acumulado en el termo.",
+        "da": "Sletter det samlede energiforbrug, som vandvarmeren har gemt.",
+        "ru": "Обнуляет суммарное потребление энергии в памяти водонагревателя.",
+        "pl": "Usuwa sumę zużytej energii zapisaną w podgrzewaczu.",
+        "ko": "온수기에 저장된 누적 에너지 사용량을 지웁니다.",
+        "ar": "يمسح هذا الإجراء قراءة عدّاد الطاقة التراكمية المحفوظة في السخّان."
       }
     },
     {
       "id": "refresh_telemetry",
       "title": {
         "en": "Refresh telemetry now",
-        "cs": "Aktualizovat telemetrii nyní"
+        "cs": "Aktualizovat telemetrii nyní",
+        "nl": "Meetgegevens nu vernieuwen",
+        "de": "Messwerte jetzt aktualisieren",
+        "fr": "Actualiser les mesures maintenant",
+        "it": "Aggiorna le letture adesso",
+        "sv": "Uppdatera mätvärden nu",
+        "no": "Oppdater målingene nå",
+        "es": "Actualizar datos ahora",
+        "da": "Opdater målinger nu",
+        "ru": "Обновить показания сейчас",
+        "pl": "Odśwież pomiary teraz",
+        "ko": "지금 측정 데이터 새로 고침",
+        "ar": "تحديث بيانات القياس الآن"
       }
     },
     {
       "id": "reconnect_ble",
       "title": {
         "en": "Reconnect over BLE",
-        "cs": "Obnovit BLE spojení"
+        "cs": "Obnovit BLE spojení",
+        "nl": "Opnieuw verbinden via BLE",
+        "de": "BLE-Verbindung wiederherstellen",
+        "fr": "Se reconnecter via BLE",
+        "it": "Riconnetti via BLE",
+        "sv": "Återanslut via BLE",
+        "no": "Koble til på nytt via BLE",
+        "es": "Volver a conectar por BLE",
+        "da": "Genopret BLE-forbindelsen",
+        "ru": "Повторно подключиться по BLE",
+        "pl": "Połącz ponownie przez BLE",
+        "ko": "BLE로 다시 연결",
+        "ar": "إعادة الاتصال عبر BLE"
       }
     }
   ]

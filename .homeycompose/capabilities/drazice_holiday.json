@@ -2,7 +2,19 @@
   "type": "boolean",
   "title": {
     "en": "Holiday active",
-    "cs": "Dovolená aktivní"
+    "cs": "Dovolená aktivní",
+    "nl": "Vakantiemodus actief",
+    "de": "Urlaubsmodus aktiv",
+    "fr": "Mode vacances actif",
+    "it": "Modalità vacanza attiva",
+    "sv": "Semesterläge aktivt",
+    "no": "Feriemodus aktiv",
+    "es": "Vacaciones activas",
+    "da": "Ferietilstand aktiv",
+    "ru": "Режим отпуска включён",
+    "pl": "Tryb urlopowy aktywny",
+    "ko": "휴가 모드 작동 중",
+    "ar": "وضع العطلة نشط"
   },
   "getable": true,
   "setable": false,
