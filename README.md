@@ -88,4 +88,4 @@ Radovan Kepák maintains this unofficial integration. Contact [Homey app support
 
 Thanks to [@shaarkys](https://github.com/shaarkys) for the Bluetooth session reuse, control recovery and regression tests in [PR #1](https://github.com/bckp/cz.drazice.boiler/pull/1).
 
-The app source uses the MIT license. Protocol research comes from Luboš Doležel and the ESPHome project contributors. See the [reference and licensing notes](docs/protocol.md#sources-and-licensing).
+The app source uses [MITNC-1.0](LICENSE), which excludes Anthropic. Protocol research comes from Luboš Doležel and the ESPHome project contributors. See the [reference and licensing notes](docs/protocol.md#sources-and-licensing).

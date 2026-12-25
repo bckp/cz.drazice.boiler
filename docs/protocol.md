@@ -10,7 +10,7 @@ The protocol observations come from Luboš Doležel and contributors' `esphome-s
 - [smartboiler.h](https://github.com/LubosD/esphome-smartboiler/blob/54ec01098adf08a5a73ad7d546a44850664a3a6f/components/smartboiler/smartboiler.h) for firmware gating and declared limits.
 - [CHANGELOG.md](https://github.com/LubosD/esphome-smartboiler/blob/54ec01098adf08a5a73ad7d546a44850664a3a6f/CHANGELOG.md) for behavior added since v1.
 
-The pinned repository tree contains no LICENSE or COPYING file, and GitHub's license endpoint returned 404 for the revision. Public visibility alone gives no general reuse license. This project implements observed wire formats and behavior independently in TypeScript. The MIT license applies to this project's original code, tests, text and assets. It does not grant rights to the reference source or the manufacturer's brand assets.
+The pinned repository tree contains no LICENSE or COPYING file, and GitHub's license endpoint returned 404 for the revision. Public visibility alone gives no general reuse license. This project implements observed wire formats and behavior independently in TypeScript. The [MITNC-1.0 license](../LICENSE) applies to this project's original code, tests, text and assets. It does not grant rights to the reference source or the manufacturer's brand assets.
 
 ## Discovery and connection
 
